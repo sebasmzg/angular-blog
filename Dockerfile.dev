@@ -1,0 +1,14 @@
+FROM node:20-alpine
+WORKDIR /app
+# Instalar Angular CLI localmente en el proyecto
+RUN npm install -g @angular/cli@latest
+# Copiar package files (se crearán después)
+COPY package*.json ./
+# Instalar dependencias
+RUN npm install
+# Copiar el resto del código
+COPY . .
+# Exponer puerto
+EXPOSE 4200
+# Comando por defecto
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]
