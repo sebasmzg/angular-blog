@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://blog-api:8000",
+    "secure": false,
+    "logLevel": "debug",
+    "changeOrigin": true,
+    "headers": {
+      "Host": "localhost:8000"
+    }
+  }
+}

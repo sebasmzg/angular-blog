@@ -37,3 +37,20 @@ export const registerForm: FieldConfig[] = [
     placeholder: 'Confirm your password'
   }
 ]
+
+export const loginForm: FieldConfig[] = [
+  {
+    name: 'email',
+    label: 'Email',
+    type: Fieldtype.Email,
+    required: true,
+    placeholder: 'Enter your email'
+  },
+  {
+    name: 'password',
+    label: 'Password',
+    type: Fieldtype.Password,
+    required: true,
+    placeholder: 'Enter your password'
+  }
+]
