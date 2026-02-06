@@ -1,3 +1,5 @@
+import { ValidatorFn } from "@angular/forms";
+
 export enum Fieldtype {
   Text = 'text',
   Email = 'email',
@@ -22,4 +24,5 @@ export interface FieldConfig {
   required: boolean;
   placeholder?: string;
   options?: Option[];
+  validators?: ValidatorFn[];
 }
