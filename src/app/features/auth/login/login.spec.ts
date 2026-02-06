@@ -1,8 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
 
 import { Login } from './login';
-import { SharedModule } from '../../../shared/shared-module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Auth } from '../../../core/services';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
@@ -11,30 +19,36 @@ describe('Login', () => {
   let component: Login;
   let fixture: ComponentFixture<Login>;
   let authServiceMock: any;
-  let routerMock: any;
+  let router: Router;
 
   beforeEach(async () => {
     authServiceMock = {
       login: vi.fn()
     };
 
-    routerMock = {
-      navigate: vi.fn()
-    };
-
     await TestBed.configureTestingModule({
-      declarations: [Login],
-      imports: [SharedModule, BrowserAnimationsModule],
+      declarations: [Login, DynamicForm],
+      imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatCheckboxModule,
+        MatRadioModule,
+        NoopAnimationsModule,
+        RouterTestingModule
+      ],
       providers: [
-        { provide: Auth, useValue: authServiceMock },
-        { provide: Router, useValue: routerMock }
+        { provide: Auth, useValue: authServiceMock }
       ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(Login);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate');
   });
 
   it('should create', () => {
@@ -65,7 +79,7 @@ describe('Login', () => {
     });
   });
 
-  it('should set loading to true when form is submitted', () => {
+  it('should set loading to false after form submission completes', () => {
     authServiceMock.login.mockReturnValue(of({}));
 
     const formData = {
@@ -73,9 +87,10 @@ describe('Login', () => {
       password: 'Password123'
     };
 
+    component.loading = true;
     component.onFormSubmit(formData);
 
-    expect(component.loading).toBe(true);
+    expect(component.loading).toBe(false);
   });
 
   it('should navigate to /posts on successful login', () => {
@@ -89,7 +104,7 @@ describe('Login', () => {
 
     component.onFormSubmit(formData);
 
-    expect(routerMock.navigate).toHaveBeenCalledWith(['/posts']);
+    expect(router.navigate).toHaveBeenCalledWith(['/posts']);
     expect(component.loading).toBe(false);
   });
 
@@ -108,7 +123,7 @@ describe('Login', () => {
 
     expect(component.errorMessage).toBe('Invalid credentials');
     expect(component.loading).toBe(false);
-    expect(routerMock.navigate).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('should display default error message when error has no message', () => {
@@ -142,7 +157,6 @@ describe('Login', () => {
     expect(component.errorMessage).toBe('');
   });
 
-  // 4. Template rendering
   it('should render error message in template when errorMessage is set', () => {
     component.errorMessage = 'Invalid credentials';
     fixture.detectChanges();

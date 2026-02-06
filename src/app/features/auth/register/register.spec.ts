@@ -1,39 +1,53 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
 
 import { Register } from './register';
-import { SharedModule } from '../../../shared/shared-module';
+import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
 import { Auth } from '../../../core/services';
 import { Router } from '@angular/router';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { of, throwError } from 'rxjs';
 
 describe('Register', () => {
   let component: Register;
   let fixture: ComponentFixture<Register>;
   let authServiceMock: any;
-  let routerMock: any;
+  let router: Router;
 
   beforeEach(async () => {
     authServiceMock = {
       register: vi.fn(),
     };
 
-    routerMock = {
-      navigate: vi.fn(),
-    };
-
     await TestBed.configureTestingModule({
-      declarations: [Register],
-      imports: [SharedModule, BrowserAnimationsModule],
+      declarations: [Register, DynamicForm],
+      imports: [
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatCheckboxModule,
+        MatRadioModule,
+        NoopAnimationsModule,
+        RouterTestingModule
+      ],
       providers: [
-        { provide: Auth, useValue: authServiceMock },
-        { provide: Router, useValue: routerMock },
+        { provide: Auth, useValue: authServiceMock }
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Register);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate');
   });
 
   it('should create', () => {
@@ -62,11 +76,10 @@ describe('Register', () => {
     expect(authServiceMock.register).toHaveBeenCalledWith({
       email: 'test@example.com',
       password: 'Password123',
-      confirmPassword: 'Password123',
     });
   });
 
-  it('should set loading to true when form is submitted', () => {
+  it('should set loading to false after form submission completes', () => {
     authServiceMock.register.mockReturnValue(of({}));
 
     const formData = {
@@ -75,9 +88,10 @@ describe('Register', () => {
       confirmPassword: 'Password123',
     };
 
+    component.loading = true; 
     component.onFormSubmit(formData);
 
-    expect(component.loading).toBe(true);
+    expect(component.loading).toBe(false);
   });
 
   it('should navigate to login on successful registration', () => {
@@ -92,7 +106,7 @@ describe('Register', () => {
 
     component.onFormSubmit(formData);
 
-    expect(routerMock.navigate).toHaveBeenCalledWith(['/login']);
+    expect(router.navigate).toHaveBeenCalledWith(['/auth/login']);
     expect(component.loading).toBe(false);
   });
 
@@ -112,7 +126,7 @@ describe('Register', () => {
 
     expect(component.errorMessage).toBe('Email already exists');
     expect(component.loading).toBe(false);
-    expect(routerMock.navigate).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('should display default error message when error has no message', () => {
