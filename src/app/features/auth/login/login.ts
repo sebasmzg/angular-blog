@@ -30,10 +30,8 @@ export class Login {
       password: formData.password
     };
 
-
     this.authService.login(loginData).subscribe({
       next: (response)=> {
-        console.log('Login successful:', response);
         this.loading = false;
         this.router.navigate(['/posts']);
       },
