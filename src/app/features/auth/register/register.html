@@ -1,0 +1,23 @@
+<div class="register">
+  <div class="register__container">
+    <h1 class="register__title">Sign up</h1>
+
+    <div class="register__error" *ngIf="errorMessage">
+      <mat-error>{{ errorMessage }}</mat-error>
+    </div>
+
+    <app-dynamic-form
+      [fields]="formFields"
+      [title]="'register'"
+      (formSubmit)="onFormSubmit($event)"
+    ></app-dynamic-form>
+
+    <div class="register__loading" *ngIf="loading">
+      <p>Signing up...</p>
+    </div>
+
+    <div class="register__footer">
+      <p>Already have an account? <a routerLink="/auth/login">Sign In</a></p>
+    </div>
+  </div>
+</div>
