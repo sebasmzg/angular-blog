@@ -51,7 +51,7 @@ export class Register implements AfterViewInit {
         this.loading = false;
         this.errorMessage =
           error.error?.message || 'Registration failed. Please check your details and try again.';
-      },
+      }
     });
   }
 }
