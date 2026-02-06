@@ -1,11 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FieldConfig, Fieldtype } from '../../models';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { getFormError } from '../../utils/form-errors.util';
 
 @Component({
@@ -17,6 +12,7 @@ import { getFormError } from '../../utils/form-errors.util';
 export class DynamicForm implements OnInit {
   @Input() fields: FieldConfig[] = [];
   @Input() title: string = '';
+  @Input() formValidators: ValidatorFn[] = [];
   @Output() formSubmit = new EventEmitter<any>();
 
   form!: FormGroup;
@@ -34,9 +30,12 @@ export class DynamicForm implements OnInit {
     this.fields.forEach((field) => {
       const validators = field.required ? [Validators.required] : [];
       if (field.type == 'email') validators.push(Validators.email);
+      if (field.validators) {
+        validators.push(...field.validators!);
+      }
       group[field.name] = new FormControl('', validators);
     });
-    this.form = this.fb.group(group);
+    this.form = this.fb.group(group, { validators: this.formValidators });
   }
 
   getFormControl(name: string): FormControl {
