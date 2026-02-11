@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/enviroment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -11,8 +11,11 @@ export class Api {
 
   constructor(private http: HttpClient) {}
 
-  get<T>(endpoint: string): Observable<T> {
-    return this.http.get<T>(`${this.apiUrl}${endpoint}`);
+  get<T>(endpoint: string, params?: HttpParams): Observable<T[]> {
+    return this.http.get<T[]>(`${this.apiUrl}${endpoint}`, { params });
+  }
+  getById<T>(endpoint: string, id: number): Observable<T> {
+    return this.http.get<T>(`${this.apiUrl}${endpoint}${id}/`);
   }
   post<T>(endpoint: string, body: any): Observable<T> {
     return this.http.post<T>(`${this.apiUrl}${endpoint}`, body);

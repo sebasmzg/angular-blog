@@ -7,7 +7,7 @@ import { environment } from '../../../environments/enviroment';
 describe('Api', () => {
   let service: Api;
   let httpMock: HttpTestingController;
-  interface Post {
+  interface TestPost {
     id: number;
     title: string;
   }
@@ -56,17 +56,17 @@ describe('Api', () => {
         statusText: 'Server Error',
       });
     });
-    it('should return typed response', () => {
-      const endpoint = '/posts/1';
-      const mockPost: Post = { id: 1, title: 'Hello' };
+    it('should return typed response array', () => {
+      const endpoint = '/posts';
+      const mockPosts: TestPost[] = [{ id: 1, title: 'Hello' }];
 
-      service.get<Post>(endpoint).subscribe((data) => {
-        expect(data.id).toBe(1);
-        expect(data.title).toBe('Hello');
+      service.get<TestPost>(endpoint).subscribe((data) => {
+        expect(data[0].id).toBe(1);
+        expect(data[0].title).toBe('Hello');
       });
 
       const req = httpMock.expectOne(`${environment.apiUrl}${endpoint}`);
-      req.flush(mockPost);
+      req.flush(mockPosts);
     });
     it('should call base apiUrl if endpoint is empty', () => {
       service.get('').subscribe();

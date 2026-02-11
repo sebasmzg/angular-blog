@@ -1,4 +1,4 @@
-import { User } from "./user.model";
+import { User } from './user.model';
 
 export type PermissionLevel = 'public' | 'authenticated' | 'team' | 'author';
 export type WritePermission = 'author' | 'team';
@@ -17,6 +17,16 @@ export interface Post {
   updated_at: string;
 }
 
-export type CreatePostDTO = Pick<Post, 'title' | 'content' | 'read_permission' | 'write_permission'>;
+export interface PostListResponse {
+  results: Post[];
+  count: number;
+  next: string | null;
+  previous: string | null;
+}
+
+export type CreatePostDTO = Pick<
+  Post,
+  'title' | 'content' | 'read_permission' | 'write_permission'
+>;
 
 export interface UpdatePostDTO extends Partial<CreatePostDTO> {}

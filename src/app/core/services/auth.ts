@@ -10,7 +10,7 @@ import { Observable, tap } from 'rxjs';
 export class Auth {
 
   constructor(
-    private apiservice: Api,
+    private apiService: Api,
     private storageService: Storage
   ){ }
 
@@ -20,7 +20,7 @@ export class Auth {
    * @return Observable with the registration response
    */
   register(data: RegisterRequest): Observable<User> {
-    return this.apiservice.post<User>('/register/', data);
+    return this.apiService.post<User>('/register/', data);
   }
 
   /**
@@ -30,7 +30,7 @@ export class Auth {
    * @return Observable with the login response
    */
   login(credentials: LoginRequest): Observable<LoginResponse>{
-    return this.apiservice.post<LoginResponse>('/login/', credentials).pipe(
+    return this.apiService.post<LoginResponse>('/login/', credentials).pipe(
       tap(response => {
         this.storageService.saveToken(response.token);
         this.storageService.saveUser(response.user);
@@ -44,7 +44,7 @@ export class Auth {
    * @return void
    */
   logout(): Observable<void> {
-    return this.apiservice.post<void>('/logout/', {}).pipe(
+    return this.apiService.post<void>('/logout/', {}).pipe(
       tap( {
         next: () => this.storageService.clear(),
         error: () => this.storageService.clear()
