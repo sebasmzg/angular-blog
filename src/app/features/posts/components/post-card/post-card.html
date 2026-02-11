@@ -1,0 +1,64 @@
+<mat-card class="post-card" [ngClass]="'post-card--' + post.read_permission">
+  <!-- Header: Autor y Fecha -->
+  <mat-card-header class="post-card__header">
+    <div mat-card-avatar class="post-card__avatar">
+      {{ post.author.email | slice:0:1 }}
+    </div>
+    <mat-card-title class="post-card__title">{{ post.title }}</mat-card-title>
+    <mat-card-subtitle class="post-card__subtitle">
+      <span class="post-card__author">{{ post.author.email }}</span>
+      <span class="post-card__separator">•</span>
+      <!-- <span class="post-card__team">{{ user.team.name }}</span> -->
+      <span class="post-card__separator">•</span>
+      <span class="post-card__date">{{ post.created_at | date:'mediumDate' }}</span>
+    </mat-card-subtitle>
+  </mat-card-header>
+  <!-- Badge de Permisos -->
+  <div class="post-card__permission-badge" [ngClass]="'post-card__permission-badge--' + post.read_permission">
+    {{ post.read_permission | titlecase }}
+  </div>
+  <!-- Contenido -->
+  <mat-card-content class="post-card__content">
+    <p class="post-card__excerpt">{{ post.excerpt }}</p>
+  </mat-card-content>
+  <!-- Acciones -->
+  <mat-card-actions class="post-card__actions" align="end">
+    <!-- Like -->
+    <button
+      mat-button
+      class="post-card__action-btn post-card__like-btn"
+      [class.post-card__like-btn--active]="post.likes_count > 0"
+      (click)="onLike()">
+      <!-- <mat-icon>{{ post.isLiked ? 'favorite' : 'favorite_border' }}</mat-icon> -->
+      <span class="post-card__count">{{ post.likes_count }}</span>
+    </button>
+    <!-- Comentarios -->
+    <button
+      mat-button
+      class="post-card__action-btn"
+      (click)="onComment()">
+      <mat-icon>comment</mat-icon>
+      <span class="post-card__count">{{ post.comments_count }}</span>
+    </button>
+    <!-- Spacer -->
+    <span class="post-card__spacer"></span>
+    <!-- Editar (solo si canEdit) -->
+    <button
+      *ngIf="canEdit"
+      mat-icon-button
+      class="post-card__edit-btn"
+      (click)="onEdit()"
+      aria-label="Editar post">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <!-- Eliminar (solo si canDelete) -->
+    <button
+      *ngIf="canDelete"
+      mat-icon-button
+      class="post-card__delete-btn"
+      (click)="onDelete()"
+      aria-label="Eliminar post">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

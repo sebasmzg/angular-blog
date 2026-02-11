@@ -1,0 +1,42 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Post } from '../../../../core/models';
+
+@Component({
+  selector: 'app-post-card',
+  standalone: false,
+  templateUrl: './post-card.html',
+  styleUrl: './post-card.scss',
+})
+export class PostCard {
+  @Input() post!: Post;
+  @Input() canEdit = false;
+  @Input() canDelete = false;
+
+  @Output() like = new EventEmitter<number>();
+  @Output() comment = new EventEmitter<number>();
+  @Output() edit = new EventEmitter<number>();
+  @Output() delete = new EventEmitter<number>();
+
+  onLike():void {
+    this.like.emit(this.post.id);
+  }
+  onComment():void {
+    this.comment.emit(this.post.id);
+  }
+  onEdit():void {
+    this.edit.emit(this.post.id);
+  }
+  onDelete():void {
+    this.delete.emit(this.post.id);
+  }
+
+  get isPublic(): boolean {
+    return this.post.read_permission === 'public';
+  }
+  get isTeam(): boolean {
+    return this.post.read_permission === 'team';
+  }
+  get isAuthor(): boolean {
+    return this.post.read_permission === 'author';
+  }
+}
