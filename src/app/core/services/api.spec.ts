@@ -60,7 +60,7 @@ describe('Api', () => {
       const endpoint = '/posts';
       const mockPosts: TestPost[] = [{ id: 1, title: 'Hello' }];
 
-      service.get<TestPost>(endpoint).subscribe((data) => {
+      service.get<TestPost[]>(endpoint).subscribe((data) => {
         expect(data[0].id).toBe(1);
         expect(data[0].title).toBe('Hello');
       });

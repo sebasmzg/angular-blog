@@ -1,0 +1,32 @@
+<div class="post-list">
+  <div *ngIf="loading$ | async" class="post-list__loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading posts...</p>
+  </div>
+
+  <div *ngIf="(error$ | async) && !(loading$ | async)" class="post-list__error">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error$ | async }}</p>
+    <button (click)="loadPosts()">Retry</button>
+  </div>
+
+  <ng-container *ngIf="posts$ | async as posts">
+    <div *ngIf="!(loading$ | async) && !(error$ | async)" class="post-list__grid">
+      <app-post-card
+        *ngFor="let post of posts"
+        [post]="post"
+        [canEdit]="canEditPost(post)"
+        [canDelete]="canDeletePost(post)"
+        (like)="onLike($event)"
+        (comment)="onComment($event)"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)">
+      </app-post-card>
+
+      <div *ngIf="posts.length === 0" class="post-list__empty" >
+        <mat-icon>article</mat-icon>
+        <p>No posts found</p>
+      </div>
+    </div>
+  </ng-container>
+</div>

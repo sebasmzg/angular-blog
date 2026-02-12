@@ -3,83 +3,22 @@ import { TestBed } from '@angular/core/testing';
 
 import { Posts } from './posts';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { CreatePostDTO, Post, Team, UpdatePostDTO, User } from '../../../core/models';
+import { CreatePostDTO, Post, PostListResponse, Team, UpdatePostDTO, User } from '../../../core/models';
 import { HttpParams } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
 import { Api } from '../../../core/services';
+import {
+  mockPosts,
+  mockUsers,
+  createMockPostListResponse,
+  createMockPost,
+} from '../../../testing/fixtures';
 
 describe('Posts Service', () => {
   let service: Posts;
   let apiService: any;
 
-  const mockTeam: Team[] = [
-    {
-      id: 1,
-      name: 'Default',
-      description: 'Default team for new users',
-      created_at: '2025-01-01T10:00:00Z',
-      updated_at: '2025-01-01T10:00:00Z',
-    },
-    {
-      id: 2,
-      name: 'Engineering',
-      description: 'Default team for new users',
-      created_at: '2025-01-01T10:00:00Z',
-      updated_at: '2025-01-01T10:00:00Z',
-    },
-  ];
-
-  const mockUser: User[] = [
-    {
-      id: 1,
-      email: 'john@example.com',
-      first_name: 'Sebas',
-      last_name: 'muñoz',
-      team: mockTeam[0],
-      date_joined: '2025-01-15T09:30:00Z',
-      is_superuser: false,
-      is_staff: false,
-    },
-    {
-      id: 2,
-      email: 'jane@example.com',
-      first_name: 'Yini',
-      last_name: 'Pao',
-      team: mockTeam[1],
-      date_joined: '2025-01-15T09:30:00Z',
-      is_superuser: false,
-      is_staff: false,
-    },
-  ];
-
-  const mockPosts: Post[] = [
-    {
-      id: 1,
-      title: 'Test Post 1',
-      content: 'Content 1',
-      excerpt: 'Excerpt 1',
-      read_permission: 'public',
-      write_permission: 'author',
-      author: mockUser[0],
-      created_at: '2024-01-01T00:00:00Z',
-      likes_count: 5,
-      comments_count: 2,
-      updated_at: '2024-01-01T00:00:00Z',
-    },
-    {
-      id: 2,
-      title: 'Test Post 2',
-      content: 'Content 2',
-      excerpt: 'Excerpt 2',
-      read_permission: 'public',
-      write_permission: 'author',
-      author: mockUser[1],
-      created_at: '2024-01-02T00:00:00Z',
-      likes_count: 3,
-      comments_count: 0,
-      updated_at: '2024-01-02T00:00:00Z',
-    },
-  ];
+  const mockPostListResponse = createMockPostListResponse(mockPosts);
 
   beforeEach(() => {
     apiService = {
@@ -103,15 +42,15 @@ describe('Posts Service', () => {
 
   describe('getPosts', () => {
     it('should return posts with default pagination', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
-      const response = await new Promise<Post[]>((resolve) => {
+      const response = await new Promise<PostListResponse>((resolve) => {
         service.getPosts().subscribe((data) => {
           resolve(data);
         });
       });
 
-      expect(response).toEqual(mockPosts);
+      expect(response).toEqual(mockPostListResponse);
       expect(apiService.get).toHaveBeenCalledWith('/posts/', expect.any(HttpParams));
     });
 
@@ -129,7 +68,7 @@ describe('Posts Service', () => {
     });
 
     it('should include page and page_size params', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
       await new Promise<void>((resolve) => {
         service.getPosts(2, 20).subscribe(() => {
@@ -142,7 +81,7 @@ describe('Posts Service', () => {
     });
 
     it('should trim and include search param', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '  angular  ').subscribe(() => {
@@ -154,7 +93,7 @@ describe('Posts Service', () => {
     });
 
     it('should not include search param when empty string', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '').subscribe(() => {
@@ -166,7 +105,7 @@ describe('Posts Service', () => {
     });
 
     it('should not include search param when only whitespace', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '   ').subscribe(() => {
@@ -219,7 +158,7 @@ describe('Posts Service', () => {
         ...newPost,
         id: 3,
         excerpt: 'Content',
-        author: mockUser[0],
+        author: mockUsers[0],
         likes_count: 0,
         comments_count: 0,
         created_at: '2024-01-03T00:00:00Z',
@@ -316,7 +255,7 @@ describe('Posts Service', () => {
 
   describe('searchPosts', () => {
     it('should call getPosts with search query', async () => {
-      apiService.get.mockReturnValue(of(mockPosts));
+      apiService.get.mockReturnValue(of(mockPostListResponse));
 
       await new Promise<void>((resolve) => {
         service.searchPosts('typescript').subscribe(() => {
@@ -329,16 +268,18 @@ describe('Posts Service', () => {
       });
     });
 
-    it('should return empty array when no results', async () => {
-      apiService.get.mockReturnValue(of([]));
+    it('should return empty results when no matches', async () => {
+      const emptyResponse = createMockPostListResponse([], 0);
+      apiService.get.mockReturnValue(of(emptyResponse));
 
-      const posts = await new Promise<Post[]>((resolve) => {
+      const response = await new Promise<PostListResponse>((resolve) => {
         service.searchPosts('nonexistent').subscribe((data) => {
           resolve(data);
         });
       });
 
-      expect(posts).toEqual([]);
+      expect(response.results).toEqual([]);
+      expect(response.count).toBe(0);
     });
   });
 });

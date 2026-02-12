@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Api } from '../../../core/services';
 import { Observable } from 'rxjs';
-import { CreatePostDTO, Post, UpdatePostDTO } from '../../../core/models';
+import { map } from 'rxjs/operators';
+import { CreatePostDTO, Post, PostListResponse, UpdatePostDTO } from '../../../core/models';
 import { HttpParams } from '@angular/common/http';
 
 
@@ -16,7 +17,7 @@ export class Posts {
   ){ }
 
 
-  getPosts(page: number = 1, page_size= 10, search?: string): Observable<Post[]>{
+  getPosts(page: number = 1, page_size= 10, search?: string): Observable<PostListResponse>{
     let params = new HttpParams()
       .set('page', page.toString())
       .set('page_size', page_size.toString());
@@ -25,7 +26,9 @@ export class Posts {
       params = params.set('search', search.trim());
     }
 
-    return this.apiService.get<Post>(this.endpoint, params)
+    return this.apiService.get<PostListResponse>(this.endpoint, params).pipe(
+      map((responses) => responses)
+    );
   }
 
   getPostById(id: number): Observable<Post>{
@@ -44,7 +47,7 @@ export class Posts {
     return this.apiService.delete<void>(`${this.endpoint}${id}/`);
   }
 
-  searchPosts(query: string): Observable<Post[]> {
+  searchPosts(query: string): Observable<PostListResponse> {
     return this.getPosts(1, 10, query);
   }
 }

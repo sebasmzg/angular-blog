@@ -8,7 +8,7 @@
     <mat-card-subtitle class="post-card__subtitle">
       <span class="post-card__author">{{ post.author.email }}</span>
       <span class="post-card__separator">•</span>
-      <!-- <span class="post-card__team">{{ user.team.name }}</span> -->
+      <span class="post-card__team">{{ post.author.team.name }}</span>
       <span class="post-card__separator">•</span>
       <span class="post-card__date">{{ post.created_at | date:'mediumDate' }}</span>
     </mat-card-subtitle>
