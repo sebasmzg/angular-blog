@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PostList } from './post-list';
 import { PostCard } from '../../components/post-card/post-card';
+import { Pagination } from '../../../../shared/components/pagination/pagination/pagination';
 import { of, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { Auth } from '../../../../core/services';
@@ -46,7 +47,7 @@ describe('PostList', () => {
     };
 
     await TestBed.configureTestingModule({
-      declarations: [PostList, PostCard],
+      declarations: [PostList, PostCard, Pagination],
       imports: [
         NoopAnimationsModule,
         ReactiveFormsModule,

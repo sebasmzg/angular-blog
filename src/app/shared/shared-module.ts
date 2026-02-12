@@ -10,10 +10,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
+import { Pagination } from './components/pagination/pagination/pagination';
+import { MatIconModule } from '@angular/material/icon';
 
 @NgModule({
   declarations: [
-    DynamicForm
+    DynamicForm,
+    Pagination
   ],
   imports: [
     CommonModule,
@@ -25,7 +28,8 @@ import { MatRadioModule } from '@angular/material/radio';
     MatFormFieldModule,
     MatButtonModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatIconModule
   ],
   exports: [
     CommonModule,
@@ -33,6 +37,7 @@ import { MatRadioModule } from '@angular/material/radio';
     ReactiveFormsModule,
     FormsModule,
     DynamicForm,
+    Pagination,
     MatInputModule,
     MatSelectModule,
     MatFormFieldModule,

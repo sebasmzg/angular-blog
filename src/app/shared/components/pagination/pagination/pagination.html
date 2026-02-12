@@ -1,0 +1,23 @@
+<div class="pagination">
+  <button
+    mat-button
+    [disabled]="currentPage === 1"
+    (click)="onPageChange(currentPage - 1)">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <button
+    mat-button
+    *ngFor="let page of pageNumbers"
+    [class.pagination__active]="page === currentPage"
+    (click)="onPageChange(page)">
+    {{ page }}
+  </button>
+
+  <button
+    mat-button
+    [disabled]="currentPage === totalPages"
+    (click)="onPageChange(currentPage + 1)">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>

@@ -28,5 +28,12 @@
         <p>No posts found</p>
       </div>
     </div>
+    <app-pagination
+      [currentPage]="currentPage$.value"
+      [totalPages]="totalPages"
+      [pageSize]="pageSize"
+      [totalItems]="totalPosts$.value"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
   </ng-container>
 </div>

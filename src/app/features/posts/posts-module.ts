@@ -10,10 +10,11 @@ import { PostsRoutingModule } from './posts-routing-module';
 import { PostCard } from './components/post-card/post-card';
 import { PostList } from './pages/post-list/post-list';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { SharedModule } from '../../shared/shared-module';
 
 
 @NgModule({
   declarations: [PostCard, PostList],
-  imports: [CommonModule, PostsRoutingModule, MatCardModule, MatButtonModule, MatIconModule,MatProgressSpinnerModule, MatFormFieldModule, MatSnackBarModule],
+  imports: [CommonModule, PostsRoutingModule, MatCardModule, MatButtonModule, MatIconModule,MatProgressSpinnerModule, MatFormFieldModule, MatSnackBarModule, SharedModule],
 })
 export class PostsModule  {}
