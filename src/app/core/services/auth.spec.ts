@@ -102,6 +102,8 @@ describe('Auth', () => {
         expect(res).toEqual(mockLoginResponse);
         expect(tokenSpy).toHaveBeenCalledWith(mockLoginResponse.token);
         expect(userSpy).toHaveBeenCalledWith(mockLoginResponse.user);
+        // Verify BehaviorSubject was updated
+        expect(service.getCurrentUser()).toEqual(mockLoginResponse.user);
       });
 
       const req = httpMock.expectOne(`${environment.apiUrl}/login/`);
@@ -133,6 +135,8 @@ describe('Auth', () => {
 
       service.logout().subscribe(() => {
         expect(clearSpy).toHaveBeenCalled();
+        // Verify BehaviorSubject was cleared
+        expect(service.getCurrentUser()).toBeNull();
       });
 
       const req = httpMock.expectOne(`${environment.apiUrl}/logout/`);
@@ -147,6 +151,8 @@ describe('Auth', () => {
         next: () => {},
         error: () => {
           expect(clearSpy).toHaveBeenCalled();
+          // Verify BehaviorSubject was cleared even on error
+          expect(service.getCurrentUser()).toBeNull();
         },
       });
 
@@ -161,13 +167,87 @@ describe('Auth', () => {
     expect(service.isAuthenticated()).toBe(true);
   });
 
-  it('getCurrentUser()', () => {
-    vi.spyOn(storageService, 'getUser').mockReturnValue(mockUser);
-    expect(service.getCurrentUser()).toEqual(mockUser);
+  describe('getCurrentUser()', () => {
+    it('should return null when no user is logged in', () => {
+      expect(service.getCurrentUser()).toBeNull();
+    });
+
+    it('should return user after login', () => {
+      service.login({ email: 'a', password: 'b' }).subscribe(() => {
+        expect(service.getCurrentUser()).toEqual(mockUser);
+      });
+
+      const req = httpMock.expectOne(`${environment.apiUrl}/login/`);
+      req.flush(mockLoginResponse);
+    });
+
+    it('should initialize with stored user from localStorage', () => {
+      // Save user to localStorage
+      storageService.saveUser(mockUser);
+      
+      // Create a new service instance (simulates app restart)
+      const newService = new Auth(TestBed.inject(Api), storageService);
+      
+      expect(newService.getCurrentUser()).toEqual(mockUser);
+    });
   });
 
   it('getToken()', () => {
     vi.spyOn(storageService, 'getToken').mockReturnValue('token');
     expect(service.getToken()).toBe('token');
+  });
+
+  describe('currentUser$ observable', () => {
+    it('should emit null initially', () => {
+      let emitted = false;
+      service.currentUser$.subscribe(user => {
+        if (!emitted) {
+          expect(user).toBeNull();
+          emitted = true;
+        }
+      });
+      expect(emitted).toBe(true);
+    });
+
+    it('should emit user after login', () => {
+      let emissions: any[] = [];
+
+      service.currentUser$.subscribe(user => {
+        emissions.push(user);
+      });
+
+      service.login({ email: 'a', password: 'b' }).subscribe();
+
+      const req = httpMock.expectOne(`${environment.apiUrl}/login/`);
+      req.flush(mockLoginResponse);
+
+      expect(emissions.length).toBe(2);
+      expect(emissions[0]).toBeNull(); // Initial
+      expect(emissions[1]).toEqual(mockUser); // After login
+    });
+
+    it('should emit null after logout', () => {
+      let emissions: any[] = [];
+
+      service.currentUser$.subscribe(user => {
+        emissions.push(user);
+      });
+
+      // First login
+      service.login({ email: 'a', password: 'b' }).subscribe(() => {
+        // Then logout
+        service.logout().subscribe();
+        const logoutReq = httpMock.expectOne(`${environment.apiUrl}/logout/`);
+        logoutReq.flush({});
+      });
+
+      const loginReq = httpMock.expectOne(`${environment.apiUrl}/login/`);
+      loginReq.flush(mockLoginResponse);
+
+      expect(emissions.length).toBe(3);
+      expect(emissions[0]).toBeNull(); // Initial
+      expect(emissions[1]).toEqual(mockUser); // After login
+      expect(emissions[2]).toBeNull(); // After logout
+    });
   });
 });
