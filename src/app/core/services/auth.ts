@@ -2,17 +2,24 @@ import { Injectable } from '@angular/core';
 import { Api } from './api';
 import { Storage } from './storage';
 import { LoginRequest, LoginResponse, RegisterRequest, User } from '../models';
-import { Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
+  private currentUserSubject = new BehaviorSubject<User | null>(null);
+  public currentUser$ = this.currentUserSubject.asObservable();
 
   constructor(
     private apiService: Api,
-    private storageService: Storage
-  ){ }
+    private storageService: Storage,
+  ) {
+    const storedUser = this.storageService.getUser();
+    if (storedUser) {
+      this.currentUserSubject.next(storedUser);
+    }
+  }
 
   /**
    * Register a new user
@@ -29,13 +36,14 @@ export class Auth {
    * @param password - User password
    * @return Observable with the login response
    */
-  login(credentials: LoginRequest): Observable<LoginResponse>{
+  login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.apiService.post<LoginResponse>('/login/', credentials).pipe(
-      tap(response => {
+      tap((response) => {
         this.storageService.saveToken(response.token);
         this.storageService.saveUser(response.user);
-      })
-    )
+        this.currentUserSubject.next(response.user);
+      }),
+    );
   }
 
   /**
@@ -45,11 +53,15 @@ export class Auth {
    */
   logout(): Observable<void> {
     return this.apiService.post<void>('/logout/', {}).pipe(
-      tap( {
-        next: () => this.storageService.clear(),
-        error: () => this.storageService.clear()
+      tap({
+        next: () => this.clearUserData(),
+        error: () => this.clearUserData()
       })
     );
+  }
+  private clearUserData(): void {
+    this.storageService.clear();
+    this.currentUserSubject.next(null);
   }
 
   /**
@@ -62,7 +74,7 @@ export class Auth {
    * Get current user
    */
   getCurrentUser(): User | null {
-    return this.storageService.getUser();
+    return this.currentUserSubject.value;
   }
   /**
    * Get stored token
