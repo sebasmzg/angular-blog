@@ -13,6 +13,9 @@ export class DynamicForm implements OnInit {
   @Input() fields: FieldConfig[] = [];
   @Input() title: string = '';
   @Input() formValidators: ValidatorFn[] = [];
+  @Input() submitButtonText: string = 'Submit';
+  @Input() isSubmitting: boolean = false;
+  @Input() showSubmitButton: boolean = true;
   @Output() formSubmit = new EventEmitter<any>();
 
   form!: FormGroup;
@@ -53,5 +56,9 @@ export class DynamicForm implements OnInit {
   getErrorMessage(fieldName: string): string {
     const control = this.form.get(fieldName);
     return getFormError(control);
+  }
+
+  resetForm(): void {
+    this.form.reset();
   }
 }

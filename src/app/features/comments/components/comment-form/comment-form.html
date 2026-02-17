@@ -1,0 +1,13 @@
+<div class="comment-form">
+  <div class="comment-form__auth-message">
+    <mat-icon>info</mat-icon>
+    <p>You must be logged in to post a comment.</p>
+  </div>
+  <app-dynamic-form
+    *ngIf="isAuthenticated"
+    [fields]="commentFormFields"
+    [submitButtonText]="'Post Comment'"
+    [isSubmitting]="isSubmitting"
+    (formSubmit)="onCommentSubmit($event)"
+  ></app-dynamic-form>
+</div>

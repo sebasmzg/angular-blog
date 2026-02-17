@@ -1,39 +1,56 @@
 <div class="post-list">
+  <div class="post-list__header">
+    <h1 class="post-list__title">Posts</h1>
+    <!-- Search -->
+    <!-- <mat-form-field appearance="outline" class="post-list__search">
+      <mat-label>Search posts...</mat-label>
+      <input matInput [formControl]="searchControl" placeholder="Type to search...">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field> -->
+  </div>
+
+  <!-- Loading State -->
   <div *ngIf="loading$ | async" class="post-list__loading">
     <mat-spinner diameter="40"></mat-spinner>
     <p>Loading posts...</p>
   </div>
 
+  <!---Error State -->
   <div *ngIf="(error$ | async) && !(loading$ | async)" class="post-list__error">
     <mat-icon color="warn">error</mat-icon>
     <p>{{ error$ | async }}</p>
     <button (click)="loadPosts()">Retry</button>
   </div>
 
-  <ng-container *ngIf="posts$ | async as posts">
-    <div *ngIf="!(loading$ | async) && !(error$ | async)" class="post-list__grid">
-      <app-post-card
-        *ngFor="let post of posts"
-        [post]="post"
-        [canEdit]="canEditPost(post)"
-        [canDelete]="canDeletePost(post)"
-        (like)="onLike($event)"
-        (comment)="onComment($event)"
-        (edit)="onEdit($event)"
-        (delete)="onDelete($event)">
-      </app-post-card>
+  <!-- Posts Grid -->
+  <div *ngIf="!(loading$ | async) && !(error$ | async)" class="post-list__grid">
+    <app-post-card
+      *ngFor="let post of posts$ | async"
+      [post]="post"
+      [canEdit]="canEditPost(post)"
+      [canDelete]="canDeletePost(post)"
+      [isAuthenticated]="isAuthenticated"
+      (likeToggled)="onLikeToggled($event)"
+      (likesCountClick)="onLikesCountClick($event)"
+      (comment)="onComment($event)"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)">
+    </app-post-card>
+  </div>
 
-      <div *ngIf="posts.length === 0" class="post-list__empty" >
-        <mat-icon>article</mat-icon>
-        <p>No posts found</p>
-      </div>
-    </div>
-    <app-pagination
-      [currentPage]="currentPage$.value"
-      [totalPages]="totalPages"
-      [pageSize]="pageSize"
-      [totalItems]="totalPosts$.value"
-      (pageChange)="onPageChange($event)">
-    </app-pagination>
-  </ng-container>
+  <!-- Empty State -->
+  <div *ngIf="!(loading$ | async) && !(error$ | async) && (posts$ | async)?.length === 0" class="post-list__empty">
+    <mat-icon>article</mat-icon>
+    <h2>No posts found</h2>
+    <p>There are no posts matching your search.</p>
+  </div>
+
+  <!-- Pagination -->
+  <app-pagination
+    *ngIf="totalPosts > pageSize"
+    [currentPage]="currentPage"
+    [totalItems]="totalPosts"
+    [pageSize]="pageSize"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
 </div>

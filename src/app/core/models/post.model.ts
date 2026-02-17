@@ -15,6 +15,7 @@ export interface Post {
   comments_count: number;
   created_at: string;
   updated_at: string;
+  is_liked?: boolean;
 }
 
 export interface PostListResponse {

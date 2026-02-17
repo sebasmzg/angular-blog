@@ -11,7 +11,7 @@ export class Api {
 
   constructor(private http: HttpClient) {}
 
-  get<T>(endpoint: string, params?: HttpParams): Observable<T> {
+  get<T>(endpoint: string, params?: Record<string, string>): Observable<T> {
     return this.http.get<T>(`${this.apiUrl}${endpoint}`, { params });
   }
   getById<T>(endpoint: string, id: number): Observable<T> {

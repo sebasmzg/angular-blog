@@ -1,0 +1,50 @@
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    &:hover:not(:disabled) {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    &--active {
+      mat-icon {
+        color: #e91e63; // Pink for liked state
+      }
+    }
+  }
+  &__icon {
+    transition: color 0.2s ease;
+    &--active {
+      color: #e91e63;
+    }
+  }
+  &__count {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    span {
+      font-weight: 500;
+    }
+  }
+}

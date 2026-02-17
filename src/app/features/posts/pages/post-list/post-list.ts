@@ -18,6 +18,9 @@ import { Router } from '@angular/router';
 import { Post, PostListResponse } from '../../../../core/models';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services';
+import { LikeService } from '../../../likes/services/likes';
+import { MatDialog } from '@angular/material/dialog';
+import { LikesList } from '../../../likes/components/likes-list/likes-list';
 
 @Component({
   selector: 'app-post-list',
@@ -42,18 +45,33 @@ export class PostList implements OnInit, OnDestroy {
     private postsService: Posts,
     private authService: Auth,
     private router: Router,
+    private likesService: LikeService,
 
+    private dialog: MatDialog,
     private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
     this.setupSearch();
     this.loadPosts();
+    this.setupAuthListener();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  private setupAuthListener(): void {
+    this.authService.currentUser$.pipe(
+      distinctUntilChanged((prev, curr)=>{
+        return (prev == null && curr == null) || (prev !== null && curr !== null);
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe(()=>{
+      this.currentPage$.next(1);
+      this.loadPosts(this.searchControl.value || undefined);
+    })
   }
 
   private setupSearch(): void {
@@ -69,10 +87,11 @@ export class PostList implements OnInit, OnDestroy {
     this.loading$.next(true);
     this.error$.next(null);
 
-    this.postsService.getPosts(this.currentPage$.value, this.pageSize, search).pipe(
-      takeUntil(this.destroy$))
+    this.postsService
+      .getPosts(this.currentPage$.value, this.pageSize, search)
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response: PostListResponse)=>{
+        next: (response: PostListResponse) => {
           this.posts$.next(response.results);
           this.totalPosts$.next(response.count);
           this.loading$.next(false);
@@ -81,8 +100,8 @@ export class PostList implements OnInit, OnDestroy {
           this.error$.next('Error loading posts. Please try again.');
           this.loading$.next(false);
           console.error('Error loading posts:', err);
-        }
-      })
+        },
+      });
   }
 
   onPageChange(page: number): void {
@@ -90,24 +109,70 @@ export class PostList implements OnInit, OnDestroy {
     this.loadPosts(this.searchControl.value || undefined);
   }
 
-  onLike(postId: number): void {
+  onLikeToggled(postId: number): void {
     if (!this.authService.isAuthenticated()) {
-      this.snackBar
-        .open('You must be logged in to like posts.', 'Close', {
-          duration: 3000,
-          horizontalPosition: 'center',
-          verticalPosition: 'top',
-        })
-        .onAction()
-        .subscribe(() => {
-          this.router.navigate(['/auth/login/']);
-        });
+      this.snackBar.open('You must be logged in to like posts.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
       return;
     }
-    console.log('Like post:', postId);
+    this.likesService
+      .toggleLike(postId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          const currentPosts = this.posts$.value;
+          const updatedPosts = currentPosts.map((post) => {
+            if (post.id === postId) {
+              return {
+                ...post,
+                is_liked: response.liked,
+                likes_count: response.liked ? post.likes_count + 1 : post.likes_count - 1,
+              };
+            }
+            return post;
+          });
+          this.posts$.next(updatedPosts);
+
+          this.snackBar.open(response.liked ? 'Post liked!' : 'Post unliked!', 'Close', {
+            duration: 2000,
+          });
+        },
+        error: (err) => {
+          console.error('Error toggling like:', err);
+          this.snackBar.open('Error toggling like. Please try again.', 'Close', {
+            duration: 3000,
+          });
+        },
+      });
+  }
+
+  onLikesCountClick(postId: number): void {
+    if (!this.authService.isAuthenticated()) {
+      this.snackBar.open('You must be logged in to see likes list.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+      return;
+    }
+    this.dialog.open(LikesList, {
+      width: '500px',
+      data: { postId },
+    });
   }
 
   onComment(postId: number): void {
+    if (!this.authService.isAuthenticated()) {
+      this.snackBar.open('You must be logged in to commment posts.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+      return;
+    }
     this.router.navigate(['/posts', postId]);
   }
 
@@ -146,6 +211,10 @@ export class PostList implements OnInit, OnDestroy {
     return post.author.id === currentUser.id || currentUser.is_staff;
   }
 
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated();
+  }
+
   get totalPages(): number {
     return Math.ceil(this.totalPosts$.getValue() / this.pageSize);
   }
@@ -156,5 +225,13 @@ export class PostList implements OnInit, OnDestroy {
       pages.push(i);
     }
     return pages;
+  }
+
+  get currentPage(): number {
+    return this.currentPage$.getValue();
+  }
+
+  get totalPosts(): number {
+    return this.totalPosts$.getValue();
   }
 }

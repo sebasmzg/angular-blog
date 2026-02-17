@@ -14,6 +14,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Pagination } from './components/pagination/pagination/pagination';
 import { MatIconModule } from '@angular/material/icon';
 import { Navbar } from './components/navbar/navbar';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,9 @@ import { Navbar } from './components/navbar/navbar';
     MatCheckboxModule,
     MatRadioModule,
     MatIconModule,
-    MatToolbarModule
+    MatToolbarModule,
+    MatProgressSpinnerModule,
+    MatDialogModule
   ],
   exports: [
     CommonModule,
@@ -48,7 +52,10 @@ import { Navbar } from './components/navbar/navbar';
     MatFormFieldModule,
     MatButtonModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatIconModule,
+    MatDialogModule,
+    MatProgressSpinnerModule
   ]
 })
 export class SharedModule { }

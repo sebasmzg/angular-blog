@@ -18,15 +18,12 @@ export class Posts {
 
 
   getPosts(page: number = 1, page_size= 10, search?: string): Observable<PostListResponse>{
-    let params = new HttpParams()
-      .set('page', page.toString())
-      .set('page_size', page_size.toString());
 
-    if(search && search.trim()){
-      params = params.set('search', search.trim());
-    }
-
-    return this.apiService.get<PostListResponse>(this.endpoint, params).pipe(
+    return this.apiService.get<PostListResponse>(this.endpoint, {
+      page: page.toString(),
+      page_size: page_size.toString(),
+      ...(search && search.trim() ? { search: search.trim() } : {}),
+    }).pipe(
       map((responses) => responses)
     );
   }
@@ -51,3 +48,5 @@ export class Posts {
     return this.getPosts(1, 10, query);
   }
 }
+
+

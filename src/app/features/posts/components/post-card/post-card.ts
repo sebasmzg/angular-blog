@@ -11,18 +11,25 @@ export class PostCard {
   @Input() post!: Post;
   @Input() canEdit = false;
   @Input() canDelete = false;
+  @Input() isAuthenticated = false;
 
-  @Output() like = new EventEmitter<number>();
-  @Output() comment = new EventEmitter<number>();
-  @Output() edit = new EventEmitter<number>();
-  @Output() delete = new EventEmitter<number>();
+  @Output() likeToggled: EventEmitter<number> = new EventEmitter<number>();
+  @Output() likesCountClick: EventEmitter<number> = new EventEmitter<number>();
+  @Output() comment: EventEmitter<number> = new EventEmitter<number>();
+  @Output() edit: EventEmitter<number> = new EventEmitter<number>();
+  @Output() delete: EventEmitter<number> = new EventEmitter<number>();
 
-  onLike():void {
-    this.like.emit(this.post.id);
+  onLikeToggled(postId:number):void {
+    this.likeToggled.emit(postId);
   }
+  onLikesCountClick(postId:number):void {
+    this.likesCountClick.emit(postId);
+  }
+
   onComment():void {
     this.comment.emit(this.post.id);
   }
+
   onEdit():void {
     this.edit.emit(this.post.id);
   }

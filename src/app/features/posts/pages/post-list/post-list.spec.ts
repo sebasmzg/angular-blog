@@ -237,12 +237,12 @@ describe('PostList', () => {
         onAction: () => of(undefined),
       } as any);
 
-      component.onLike(1);
+      component.onLikeToggled(1);
 
       expect(snackBarSpy).toHaveBeenCalledWith(
         'You must be logged in to like posts.',
         'Close',
-        expect.objectContaining({ duration: 3000 })
+        expect.objectContaining({ duration: 3000 }),
       );
     });
 
