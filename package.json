@@ -7,7 +7,8 @@
     "build": "ng build",
     "start:proxy": "ng serve --proxy-config proxy.config.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "seed": "tsx scripts/seed-data.ts"
   },
   "prettier": {
     "printWidth": 100,
@@ -43,6 +44,7 @@
     "@angular/compiler-cli": "^21.1.0",
     "@vitest/coverage-v8": "^4.0.18",
     "jsdom": "^27.1.0",
+    "tsx": "^4.21.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }
