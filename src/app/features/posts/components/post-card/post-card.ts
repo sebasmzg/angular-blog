@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Post } from '../../../../core/models';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-post-card',
@@ -19,6 +20,10 @@ export class PostCard {
   @Output() edit: EventEmitter<number> = new EventEmitter<number>();
   @Output() delete: EventEmitter<number> = new EventEmitter<number>();
 
+  constructor(
+    private router: Router
+  ){}
+  
   onLikeToggled(postId:number):void {
     this.likeToggled.emit(postId);
   }
@@ -28,6 +33,10 @@ export class PostCard {
 
   onComment():void {
     this.comment.emit(this.post.id);
+  }
+
+  onShowMore():void {
+    this.router.navigate(['/posts', this.post.id]);
   }
 
   onEdit():void {

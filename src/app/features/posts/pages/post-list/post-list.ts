@@ -165,14 +165,6 @@ export class PostList implements OnInit, OnDestroy {
   }
 
   onComment(postId: number): void {
-    if (!this.authService.isAuthenticated()) {
-      this.snackBar.open('You must be logged in to commment posts.', 'Close', {
-        duration: 3000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-      });
-      return;
-    }
     this.router.navigate(['/posts', postId]);
   }
 
