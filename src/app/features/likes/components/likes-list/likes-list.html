@@ -16,9 +16,6 @@
         <div class="likes-list__user">
           <mat-icon class="likes-list__avatar">account_circle</mat-icon>
           <div class="likes-list__user-info">
-            <p class="likes-list__user-name">
-              {{ like.user.first_name }} {{ like.user.last_name }}
-            </p>
             <p class="likes-list__user-email">{{ like.user.email }}</p>
             <p class="likes-list__user-team" *ngIf="like.user.team">
               Team: {{ like.user.team.name }}
@@ -35,7 +32,7 @@
     </div>
   </mat-dialog-content>
   <!-- Pagination -->
-  <mat-dialog-actions *ngIf="!isLoading && totalLikes > pageSize" class="likes-list__actions">
+  <div  class="likes-list__pagination">
     <app-pagination
       [currentPage]="currentPage"
       [totalItems]="totalLikes"
@@ -44,5 +41,8 @@
       [totalPages]="totalPages"
     >
     </app-pagination>
+  </div>
+  <mat-dialog-actions class="likes-list__actions">
+    <button mat-button (click)="onClose()">Close</button>
   </mat-dialog-actions>
 </div>

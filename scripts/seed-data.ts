@@ -1,17 +1,17 @@
 /**
  * Seed Data Script
- * 
+ *
  * This script populates the database with test users, likes, and comments
  * to test pagination and real-world scenarios.
- * 
+ *
  * What it does:
  * 1. Creates 25 users (user1@blog.com ... user25@blog.com)
  * 2. First 15 users like 2 specific posts (for testing likes pagination)
  * 3. All 25 users comment on 1 specific post (for testing comments pagination)
- * 
+ *
  * Usage:
  *   npm run seed
- * 
+ *
  * Requirements:
  * - Backend API running on http://localhost:8000
  * - At least 2 posts must exist in the database
@@ -116,7 +116,7 @@ async function createUsers(): Promise<User[]> {
 // Step 2: Get existing posts
 async function getPosts(token: string): Promise<Post[]> {
   console.log('📚 Fetching existing posts...');
-  
+
   try {
     const response = await apiRequest<{ results: Post[] }>('/posts/', {
       headers: {
@@ -205,7 +205,7 @@ async function createComments(users: User[], posts: Post[]): Promise<void> {
 
   for (let i = 0; i < users.length; i++) {
     const user = users[i];
-    const commentContent = `This is a test comment from ${user.email}. Testing pagination with real data! 🚀`;
+    const commentContent = `This is a test comment #${i + 1} from ${user.email}. Testing pagination with real data! 🚀`;
 
     try {
       await apiRequest(`/posts/${post.id}/comments/`, {
@@ -241,7 +241,7 @@ async function main() {
   try {
     // Step 1: Create users
     const users = await createUsers();
-    
+
     if (users.length === 0) {
       console.error('❌ No users created. Exiting...');
       process.exit(1);
@@ -249,7 +249,7 @@ async function main() {
 
     // Step 2: Get posts
     const posts = await getPosts(users[0].token);
-    
+
     if (posts.length < 2) {
       console.error('❌ Not enough posts found. Need at least 2 posts. Exiting...');
       process.exit(1);

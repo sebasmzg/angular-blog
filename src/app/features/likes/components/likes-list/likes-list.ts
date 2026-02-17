@@ -30,7 +30,7 @@ export class LikesList implements OnInit {
   currentPage: number = 1;
   totalPages: number = 1;
   totalLikes: number = 0;
-  pageSize: number = 20;
+  pageSize: number = 15;
   hasNext: boolean = false;
   hasPrevious: boolean = false;
 

@@ -1,13 +1,9 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import {  Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {
   BehaviorSubject,
-  catchError,
   debounceTime,
   distinctUntilChanged,
-  map,
-  Observable,
-  of,
   Subject,
   takeUntil,
   tap,
@@ -40,8 +36,6 @@ export class PostList implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
-    private cdr: ChangeDetectorRef,
-
     private postsService: Posts,
     private authService: Auth,
     private router: Router,

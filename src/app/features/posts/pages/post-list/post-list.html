@@ -50,6 +50,7 @@
     *ngIf="totalPosts > pageSize"
     [currentPage]="currentPage"
     [totalItems]="totalPosts"
+    [totalPages]="totalPages"
     [pageSize]="pageSize"
     (pageChange)="onPageChange($event)">
   </app-pagination>
