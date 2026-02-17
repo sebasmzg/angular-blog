@@ -9,9 +9,9 @@ import {
   createMockUpdateCommentDTO,
 } from '../../../testing/fixtures';
 import { environment } from '../../../../environments/enviroment';
+let service: CommentsService;
+let httpMock: HttpTestingController;
 describe('CommentsService', () => {
-  let service: CommentsService;
-  let httpMock: HttpTestingController;
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
@@ -141,56 +141,6 @@ describe('CommentsService', () => {
       });
       const req = httpMock.expectOne(`${environment.apiUrl}/posts/${commentData.post}/comments/`);
       req.flush({}, { status: 400, statusText: 'Validation error' });
-    });
-  });
-  describe('updateComment', () => {
-    it('should call API with correct endpoint and data', () => {
-      const postId = 5;
-      const commentId = 10;
-      const updateData = createMockUpdateCommentDTO({ content: 'Updated content' });
-      const mockResponse = createMockComment({ id: commentId, content: 'Updated content' });
-
-      service.updateComment(postId, commentId, updateData).subscribe((response) => {
-
-        expect(response).toEqual(mockResponse);
-      });
-
-      const req = httpMock.expectOne(`${environment.apiUrl}/posts/${postId}/comments/${commentId}/`);
-      expect(req.request.method).toBe('PUT');
-      expect(req.request.body).toEqual(updateData);
-      req.flush(mockResponse);
-    });
-    it('should return updated comment', () => {
-      const postId = 3;
-      const commentId = 7;
-      const updateData = createMockUpdateCommentDTO();
-      const mockResponse = createMockComment({ id: commentId });
-
-      service.updateComment(postId, commentId, updateData).subscribe((response) => {
-
-        expect(response.id).toBe(commentId);
-      });
-      const req = httpMock.expectOne(`${environment.apiUrl}/posts/${postId}/comments/${commentId}/`);
-      req.flush(mockResponse);
-    });
-    it('should handle API errors when updating comment', () => {
-      expect.assertions(1);
-
-      const postId = 5;
-      const commentId = 10;
-      const updateData = createMockUpdateCommentDTO();
-
-      service.updateComment(postId, commentId, updateData).subscribe({
-        next: () => {
-          throw new Error('should fail');
-        },
-        error: (error) => {
-
-          expect(error.status).toBe(403);
-        },
-      });
-      const req = httpMock.expectOne(`${environment.apiUrl}/posts/${postId}/comments/${commentId}/`);
-      req.flush({}, { status: 403, statusText: 'Permission denied' });
     });
   });
   describe('deleteComment', () => {

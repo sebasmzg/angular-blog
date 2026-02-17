@@ -12,9 +12,11 @@ import { PostList } from './pages/post-list/post-list';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { SharedModule } from '../../shared/shared-module';
 import { LikesModule } from '../likes/likes-module';
+import { CommentsModule } from '../comments/comments-module';
+import { PostDetail } from './pages/post-detail/post-detail';
 
 @NgModule({
-  declarations: [PostCard, PostList],
+  declarations: [PostCard, PostList, PostDetail],
   imports: [
     CommonModule,
     PostsRoutingModule,
@@ -25,7 +27,8 @@ import { LikesModule } from '../likes/likes-module';
     MatFormFieldModule,
     MatSnackBarModule,
     SharedModule,
-    LikesModule
+    LikesModule,
+    CommentsModule
   ],
 })
 export class PostsModule {}

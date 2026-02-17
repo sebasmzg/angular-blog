@@ -29,17 +29,6 @@ export class CommentsService {
     });
   }
 
-  updateComment(
-    postId: number,
-    commentId: number,
-    data: UpdateCommentDTO
-  ): Observable<Comment> {
-    return this.apiService.patch<Comment>(
-      `posts/${postId}/comments/${commentId}/`,
-      data
-    );
-  }
-
   /**
    * Delete a comment
    * @param commentId - The comment ID

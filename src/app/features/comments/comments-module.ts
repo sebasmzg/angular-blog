@@ -12,6 +12,9 @@ import { SharedModule } from '../../shared/shared-module';
   imports: [
     CommonModule,
     SharedModule
+  ],
+  exports: [
+    CommentForm
   ]
 })
 export class CommentsModule { }

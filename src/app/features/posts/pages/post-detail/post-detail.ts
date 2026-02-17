@@ -1,0 +1,148 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { BehaviorSubject, Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { Post, Comment } from '../../../../core/models';
+import { Posts } from '../../services/posts';
+import { CommentsService } from '../../../comments/services/comments';
+import { LikeService } from '../../../likes/services/likes';
+import { Auth } from '../../../../core/services';
+
+@Component({
+  selector: 'app-post-detail',
+  standalone: false,
+  templateUrl: './post-detail.html',
+  styleUrl: './post-detail.scss',
+})
+export class PostDetail implements OnInit, OnDestroy {
+  post$ = new BehaviorSubject<Post | null>(null);
+  comments$ = new BehaviorSubject<Comment[]>([]);
+  isLoadingPost$ = new BehaviorSubject<boolean>(true);
+  isLoadingComments$ = new BehaviorSubject<boolean>(false);
+  isSubmittingComment$ = new BehaviorSubject<boolean>(false);
+  currentPage$ = new BehaviorSubject<number>(1);
+  totalPages$ = new BehaviorSubject<number>(1);
+  totalComments$ = new BehaviorSubject<number>(0);
+  error$ = new BehaviorSubject<string | null>(null);
+
+  private destroy$ = new Subject<void>();
+  private postId: number = 0;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private postsService: Posts,
+    private commentsService: CommentsService,
+    private likeService: LikeService,
+    public authService: Auth
+  ) {}
+
+  ngOnInit(): void {
+    this.route.params.pipe(takeUntil(this.destroy$)).subscribe((params) => {
+      const id = +params['id'];
+      if (id) {
+        this.postId = id;
+        this.loadPost(id);
+        this.loadComments(id, 1);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  loadPost(id: number): void {
+    this.isLoadingPost$.next(true);
+    this.error$.next(null);
+
+    this.postsService
+      .getPostById(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (post) => {
+          this.post$.next(post);
+          this.isLoadingPost$.next(false);
+        },
+        error: (error) => {
+          console.error('Error loading post:', error);
+          this.error$.next('Post not found');
+          this.isLoadingPost$.next(false);
+        },
+      });
+  }
+
+  loadComments(postId: number, page: number): void {
+    this.isLoadingComments$.next(true);
+
+    this.commentsService
+      .getComments(postId, page)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          this.comments$.next(response.results);
+          this.currentPage$.next(response.current_page);
+          this.totalPages$.next(response.total_pages);
+          this.totalComments$.next(response.comments_count);
+          this.isLoadingComments$.next(false);
+        },
+        error: (error) => {
+          console.error('Error loading comments:', error);
+          this.isLoadingComments$.next(false);
+        },
+      });
+  }
+
+  onLikeToggle(): void {
+    const post = this.post$.value;
+    if (!post) return;
+
+    this.likeService
+      .toggleLike(post.id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          this.loadPost(post.id);
+        },
+        error: (error) => {
+          console.error('Error toggling like:', error);
+        },
+      });
+  }
+
+  onCommentSubmit(content: string): void {
+    if (!this.postId || !content.trim()) return;
+
+    this.isSubmittingComment$.next(true);
+
+    this.commentsService
+      .createComment({ post: this.postId, content: content.trim() })
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.isSubmittingComment$.next(false);
+          this.loadComments(this.postId, 1);
+          this.loadPost(this.postId);
+        },
+        error: (error) => {
+          console.error('Error creating comment:', error);
+          this.isSubmittingComment$.next(false);
+        },
+      });
+  }
+
+  onPageChange(page: number): void {
+    if (this.postId) {
+      this.loadComments(this.postId, page);
+    }
+  }
+
+  goBack(): void {
+    this.router.navigate(['/posts']);
+  }
+
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated();
+  }
+}
