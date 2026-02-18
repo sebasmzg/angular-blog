@@ -9,13 +9,18 @@ import { User } from '../../../core/models';
 })
 export class Navbar {
   @Input() user: User | null = null;
+  @Input() isLoggingOut = false;
   @Output() logout = new EventEmitter<void>();
+
+
 
   get isAuthenticated(): boolean {
     return this.user !== null;
   }
 
   onLogout(): void {
+    if(this.isLoggingOut) return;
+
     this.logout.emit();
   }
 }

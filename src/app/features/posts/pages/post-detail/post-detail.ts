@@ -1,12 +1,13 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { Post, Comment } from '../../../../core/models';
+import { Post, Comment, User } from '../../../../core/models';
 import { Posts } from '../../services/posts';
 import { CommentsService } from '../../../comments/services/comments';
 import { LikeService } from '../../../likes/services/likes';
 import { Auth } from '../../../../core/services';
+import { CommentForm } from '../../../comments/components/comment-form/comment-form';
 
 @Component({
   selector: 'app-post-detail',
@@ -16,7 +17,7 @@ import { Auth } from '../../../../core/services';
 })
 export class PostDetail implements OnInit, OnDestroy {
   post$ = new BehaviorSubject<Post | null>(null);
-  comments$ = new BehaviorSubject<Comment[]>([]);
+  comments$ = new BehaviorSubject<Comment[] | null>(null);
   isLoadingPost$ = new BehaviorSubject<boolean>(true);
   isLoadingComments$ = new BehaviorSubject<boolean>(false);
   isSubmittingComment$ = new BehaviorSubject<boolean>(false);
@@ -24,6 +25,7 @@ export class PostDetail implements OnInit, OnDestroy {
   totalPages$ = new BehaviorSubject<number>(1);
   totalComments$ = new BehaviorSubject<number>(0);
   error$ = new BehaviorSubject<string | null>(null);
+  currentUser$: Observable<User | null>;
 
   private destroy$ = new Subject<void>();
   private postId: number = 0;
@@ -34,8 +36,12 @@ export class PostDetail implements OnInit, OnDestroy {
     private postsService: Posts,
     private commentsService: CommentsService,
     private likeService: LikeService,
-    public authService: Auth
-  ) {}
+    public authService: Auth,
+  ) {
+    this.currentUser$ = this.authService.currentUser$;
+  }
+
+  @ViewChild(CommentForm) commentForm!: CommentForm;
 
   ngOnInit(): void {
     this.route.params.pipe(takeUntil(this.destroy$)).subscribe((params) => {
@@ -124,6 +130,10 @@ export class PostDetail implements OnInit, OnDestroy {
           this.isSubmittingComment$.next(false);
           this.loadComments(this.postId, 1);
           this.loadPost(this.postId);
+
+          if (this.commentForm) {
+            this.commentForm.resetForm();
+          }
         },
         error: (error) => {
           console.error('Error creating comment:', error);
@@ -142,7 +152,7 @@ export class PostDetail implements OnInit, OnDestroy {
     this.router.navigate(['/posts']);
   }
 
-  get isAuthenticated(): boolean {
-    return this.authService.isAuthenticated();
-  }
+  // get isAuthenticated(): boolean {
+  //   return this.authService.isAuthenticated();
+  // }
 }

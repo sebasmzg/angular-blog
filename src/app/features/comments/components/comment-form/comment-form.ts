@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild, viewChild } from '@angular/core';
 import { FieldConfig } from '../../../../shared/models';
 import { commentForm } from '../../../../shared/components/dynamic-form/form.config';
+import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
 
 @Component({
   selector: 'app-comment-form',
@@ -15,13 +16,13 @@ export class CommentForm {
 
   @Output() commentSubmitted = new EventEmitter<string>();
 
-  @ViewChild('dynamicForm') dynamicForm: any;
+  @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   commentFormFields = commentForm;
 
   onCommentSubmit(formValue: any): void {
     const content = formValue.content?.trim();
-    if(content){
+    if (content) {
       this.commentSubmitted.emit(content);
     }
   }

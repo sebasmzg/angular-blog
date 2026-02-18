@@ -3,6 +3,7 @@ import { Api } from './api';
 import { Storage } from './storage';
 import { LoginRequest, LoginResponse, RegisterRequest, User } from '../models';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +15,7 @@ export class Auth {
   constructor(
     private apiService: Api,
     private storageService: Storage,
+    private snackBar: MatSnackBar,
   ) {
     const storedUser = this.storageService.getUser();
     if (storedUser) {
@@ -54,9 +56,23 @@ export class Auth {
   logout(): Observable<void> {
     return this.apiService.post<void>('/logout/', {}).pipe(
       tap({
-        next: () => this.clearUserData(),
-        error: () => this.clearUserData()
-      })
+        next: () => {
+          this.clearUserData();
+          this.snackBar.open('Logged out successfully', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+        },
+        error: () => {
+          this.clearUserData();
+          this.snackBar.open('Logged out successfully', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+        },
+      }),
     );
   }
   private clearUserData(): void {

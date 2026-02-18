@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
    <!-- Título (opcional) -->
   <h2 *ngIf="title" class="form__title">{{ title }}</h2>
-  
+
   <!-- Slot para contenido adicional antes de los campos (proyección de contenido) -->
   <ng-content select="[beforeFields]"></ng-content>
 
@@ -119,10 +119,14 @@
       class="form__submit"
     >
       <mat-spinner *ngIf="isSubmitting" diameter="20" class="form__spinner"></mat-spinner>
-      <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+      <!-- <mat-icon *ngIf="!isSubmitting">send</mat-icon> -->
       <span>{{ isSubmitting ? 'Submitting...' : submitButtonText }}</span>
     </button>
   </div>
+
+  <!-- <div class="form__actions">
+    <button mat-button type="reset">Cancel</button>
+  </div> -->
   <!-- Slot para acciones personalizadas -->
   <ng-content select="[customActions]"></ng-content>
 </form>

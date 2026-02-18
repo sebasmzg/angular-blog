@@ -18,7 +18,7 @@
   </div>
 
   <!-- Post Content -->
-  <div *ngIf="(post$ | async) as post" class="post-detail__content">
+  <div *ngIf="post$ | async as post" class="post-detail__content">
     <!-- Post Header -->
     <div class="post-detail__header">
       <h1 class="post-detail__title">{{ post.title }}</h1>
@@ -46,7 +46,6 @@
 
     <!-- Comments Section -->
     <div class="post-detail__comments">
-      <h2 class="post-detail__comments-title">Comments</h2>
 
       <!-- Comments Loading -->
       <div *ngIf="isLoadingComments$ | async" class="post-detail__comments-loading">
@@ -56,20 +55,12 @@
 
       <!-- Comments List -->
       <div *ngIf="!(isLoadingComments$ | async)" class="post-detail__comments-list">
-        <!-- Empty State -->
-        <div *ngIf="(comments$ | async)?.length === 0" class="post-detail__comments-empty">
-          <mat-icon>comment</mat-icon>
-          <p>No comments yet. Be the first to comment!</p>
-        </div>
 
         <!-- Comment Items -->
-        <div *ngFor="let comment of (comments$ | async)" class="post-detail__comment">
-          <div class="post-detail__comment-header">
-            <span class="post-detail__comment-author">{{ comment.user.email }}</span>
-            <span class="post-detail__comment-date">{{ comment.created_at | date: 'short' }}</span>
-          </div>
-          <p class="post-detail__comment-content">{{ comment.content }}</p>
-        </div>
+        <app-comment-list
+        [comments]="(comments$ | async) || []"
+        [isLoading]="(isLoadingComments$ | async) || false">
+        </app-comment-list>
 
         <!-- Pagination -->
         <app-pagination
@@ -82,14 +73,14 @@
         ></app-pagination>
       </div>
     </div>
-    <app-comment-form
-      [postId]="post.id"
-      [isAuthenticated]="(authService.currentUser$ | async) !== null"
-      [isSubmitting]="(isSubmittingComment$ | async) || false"
-      (commentSubmitted)="onCommentSubmit($event)"
-    ></app-comment-form>
-    <div **ngIf="isAuthenticated" class="post-detail__comment-form">
+    <div class="post-detail__comment-form">
       <!-- Comment Form -->
+      <app-comment-form
+        [postId]="post.id"
+        [isAuthenticated]="(currentUser$ | async) !== null"
+        [isSubmitting]="(isSubmittingComment$ | async) || false"
+        (commentSubmitted)="onCommentSubmit($event)"
+      ></app-comment-form>
     </div>
   </div>
 </div>
