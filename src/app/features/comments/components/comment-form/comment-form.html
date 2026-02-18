@@ -13,7 +13,7 @@
       (formSubmit)="onCommentSubmit($event)"
     >
       <div customActions class="comment-form__actions">
-        <button mat-button type="reset">Cancel</button>
+        <button mat-button type="reset" [disabled]="isSubmitting">Cancel</button>
       </div>
     </app-dynamic-form>
   </div>

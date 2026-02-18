@@ -36,8 +36,17 @@ export class DynamicForm implements OnInit {
       if (field.validators) {
         validators.push(...field.validators!);
       }
-      group[field.name] = new FormControl('', validators);
+
+      let initialValue: any = '';
+      if (field.type === Fieldtype.Select && field.options) {
+        const selectedOption = field.options.find((option) => option.selected);
+        if (selectedOption) {
+          initialValue = selectedOption.value;
+        }
+      }
+      group[field.name] = new FormControl(initialValue, validators);
     });
+
     this.form = this.fb.group(group, { validators: this.formValidators });
   }
 

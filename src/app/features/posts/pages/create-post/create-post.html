@@ -1,2 +1,18 @@
-<p>create-post works!</p>
-<p>si?</p>
+<div class="create-post">
+  <div class="create-post__header">
+    <button mat-button (click)="goBack()" class="create-post__back">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Posts
+    </button>
+    <h1 class="create-post__title">Create New Post</h1>
+  </div>
+
+  <div class="create-post__content">
+    <app-post-form
+      [isAuthenticated]="(currentUser$ | async) !== null"
+      [isSubmitting]="(isSubmitting$ | async) || false"
+      (formSubmit)="onSubmit($event)"
+    >
+    </app-post-form>
+  </div>
+</div>

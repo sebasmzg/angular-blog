@@ -1,0 +1,12 @@
+.post-form {
+  max-width: 800px;
+  margin: 0 auto;
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+  }
+}

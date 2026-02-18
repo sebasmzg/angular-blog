@@ -77,7 +77,7 @@ export const postForm: FieldConfig[] = [
     type: Fieldtype.Select,
     required: true,
     options: [
-      { label: 'Public', value: 'public' },
+      { label: 'Public', value: 'public', selected: true },
       { label: 'Authenticated Users', value: 'authenticated' },
       { label: 'Team Members', value: 'team' },
       { label: 'Author Only', value: 'author' }
@@ -90,7 +90,7 @@ export const postForm: FieldConfig[] = [
     required: true,
     options: [
       { label: 'Author Only', value: 'author' },
-      { label: 'Team Members', value: 'team' }
+      { label: 'Team Members', value: 'team', selected: true }
     ]
   }
 ]

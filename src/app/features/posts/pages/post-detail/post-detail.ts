@@ -151,8 +151,4 @@ export class PostDetail implements OnInit, OnDestroy {
   goBack(): void {
     this.router.navigate(['/posts']);
   }
-
-  // get isAuthenticated(): boolean {
-  //   return this.authService.isAuthenticated();
-  // }
 }

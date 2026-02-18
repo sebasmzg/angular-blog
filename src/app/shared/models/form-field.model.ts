@@ -15,6 +15,7 @@ export enum Fieldtype {
 export interface Option {
   label: string;
   value: string | number;
+  selected?: boolean;
 }
 
 export interface FieldConfig {
