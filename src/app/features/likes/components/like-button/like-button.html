@@ -1,0 +1,20 @@
+<div class="like-button">
+  <button
+    class="like-button__btn"
+    [class.like-button__btn--active]="isLiked"
+    (click)="onLikeClick()"
+    type="button"
+    [attr.aria-label]="isLiked ? 'Unlike post' : 'Like post'"
+  >
+    <mat-icon>{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
+  </button>
+  <button
+    class="like-button__count"
+    (click)="onLikesCountClick()"
+    type="button"
+    [attr.aria-label]="'View ' + likesCount + ' likes'"
+  >
+    <span *ngIf="likesCount > 0">{{ likesCount }} Likes</span>
+    <span *ngIf="likesCount === 0">No Likes</span>
+  </button>
+</div>

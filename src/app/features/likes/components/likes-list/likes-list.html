@@ -1,0 +1,48 @@
+<div class="likes-list">
+  <div class="likes-list__header">
+    <h2 mat-dialog-title class="likes-list__title">Likes ({{ totalLikes }})</h2>
+    <button mat-icon-button class="likes-list__close" (click)="onClose()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <mat-dialog-content class="likes-list__content">
+    <div *ngIf="isLoading" class="likes-list__loading">
+      <mat-spinner diameter="40">
+        <p>loading likes</p>
+      </mat-spinner>
+    </div>
+    <div *ngIf="!isLoading && likes.length > 0" class="likes-list__items">
+      <div *ngFor="let like of likes" class="likes-list__item">
+        <div class="likes-list__user">
+          <mat-icon class="likes-list__avatar">account_circle</mat-icon>
+          <div class="likes-list__user-info">
+            <p class="likes-list__user-email">{{ like.user.email }}</p>
+            <p class="likes-list__user-team" *ngIf="like.user.team">
+              Team: {{ like.user.team.name }}
+            </p>
+          </div>
+        </div>
+        <p class="likes-list__date">{{ like.created_at | date: 'short' }}</p>
+      </div>
+    </div>
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && likes.length === 0" class="likes-list__empty">
+      <mat-icon>favorite_border</mat-icon>
+      <p>No likes yet</p>
+    </div>
+  </mat-dialog-content>
+  <!-- Pagination -->
+  <div  class="likes-list__pagination">
+    <app-pagination
+      [currentPage]="currentPage"
+      [totalItems]="totalLikes"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      [totalPages]="totalPages"
+    >
+    </app-pagination>
+  </div>
+  <mat-dialog-actions class="likes-list__actions">
+    <button mat-button (click)="onClose()">Close</button>
+  </mat-dialog-actions>
+</div>

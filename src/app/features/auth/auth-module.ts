@@ -2,13 +2,20 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { AuthRoutingModule } from './auth-routing-module';
+import { Login } from './login/login';
+import { SharedModule } from '../../shared/shared-module';
+import { Register } from './register/register';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    Login,
+    Register
+  ],
   imports: [
     CommonModule,
-    AuthRoutingModule
+    AuthRoutingModule,
+    SharedModule
   ]
 })
 export class AuthModule { }

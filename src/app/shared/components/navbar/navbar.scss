@@ -1,0 +1,26 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  &__brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+  &__spacer {
+    flex: 1 1 auto;
+  }
+  &__user {
+    margin-right: 1rem;
+    font-size: 0.875rem;
+  }
+  &__logout {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+}

@@ -1,14 +1,29 @@
 FROM node:20-alpine
+
 WORKDIR /app
+
+# Create group & user (Alpine)
+RUN addgroup -g 1003 appuser \
+ && adduser -D -u 1003 -G appuser appuser
+
+ # Install su-exec (needed to drop privileges)
+RUN apk add --no-cache su-exec
+
+# Create writable dirs
+RUN mkdir -p /tmp/.npm /app \
+ && chown -R 1003:1003 /tmp/.npm /app
+
 # Instalar Angular CLI localmente en el proyecto
 RUN npm install -g @angular/cli@latest
-# Copiar package files (se crearán después)
-COPY package*.json ./
-# Instalar dependencias
-RUN npm install
-# Copiar el resto del código
-COPY . .
+
+# Copy entrypoint
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
 # Exponer puerto
 EXPOSE 4200
+
+# Punto de entrada
+ENTRYPOINT ["docker-entrypoint.sh"]
 # Comando por defecto
-CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000", "--proxy-config", "proxy.config.json"]

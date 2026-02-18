@@ -1,0 +1,86 @@
+<div class="post-detail">
+  <!-- Back Button -->
+  <button class="post-detail__back" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    Back
+  </button>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoadingPost$ | async" class="post-detail__loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading post...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error$ | async as error" class="post-detail__error">
+    <mat-icon>error</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Post Content -->
+  <div *ngIf="post$ | async as post" class="post-detail__content">
+    <!-- Post Header -->
+    <div class="post-detail__header">
+      <h1 class="post-detail__title">{{ post.title }}</h1>
+      <div class="post-detail__meta">
+        <span class="post-detail__author">{{ post.author.email }}</span>
+        <span class="post-detail__date">{{ post.created_at | date: 'short' }}</span>
+      </div>
+    </div>
+
+    <!-- Post Body -->
+    <div class="post-detail__body">
+      <p>{{ post.content }}</p>
+    </div>
+
+    <!-- Post Actions (Like Button) -->
+    <div class="post-detail__actions">
+      <app-like-button
+        [postId]="post.id"
+        [likesCount]="post.likes_count"
+        [isLiked]="post.is_liked || false"
+        [isAuthenticated]="(authService.currentUser$ | async) !== null"
+        (likeToggled)="onLikeToggle()"
+      ></app-like-button>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="post-detail__comments">
+
+      <!-- Comments Loading -->
+      <div *ngIf="isLoadingComments$ | async" class="post-detail__comments-loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading comments...</p>
+      </div>
+
+      <!-- Comments List -->
+      <div *ngIf="!(isLoadingComments$ | async)" class="post-detail__comments-list">
+
+        <!-- Comment Items -->
+        <app-comment-list
+        [comments]="(comments$ | async) || []"
+        [isLoading]="(isLoadingComments$ | async) || false">
+        </app-comment-list>
+
+        <!-- Pagination -->
+        <app-pagination
+          *ngIf="((totalComments$ | async) || 0) > 5"
+          [currentPage]="(currentPage$ | async) || 1"
+          [totalPages]="(totalPages$ | async) || 1"
+          [pageSize]="5"
+          [totalItems]="(totalComments$ | async) || 0"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      </div>
+    </div>
+    <div class="post-detail__comment-form">
+      <!-- Comment Form -->
+      <app-comment-form
+        [postId]="post.id"
+        [isAuthenticated]="(currentUser$ | async) !== null"
+        [isSubmitting]="(isSubmittingComment$ | async) || false"
+        (commentSubmitted)="onCommentSubmit($event)"
+      ></app-comment-form>
+    </div>
+  </div>
+</div>

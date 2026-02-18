@@ -1,0 +1,23 @@
+<div class="login">
+  <div class="login__container">
+    <h1 class="login__title">Sign in</h1>
+
+    <div class="login__error" *ngIf="errorMessage">
+      <mat-error>{{ errorMessage }}</mat-error>
+    </div>
+
+    <app-dynamic-form
+      [fields]="formFields"
+      [title]="'Login'"
+      (formSubmit)="onFormSubmit($event)"
+    ></app-dynamic-form>
+
+    <div class="login__loading" *ngIf="loading">
+      <p>Signing in...</p>
+    </div>
+
+    <div class="login__footer">
+      <p>Don't have an account? <a routerLink="/auth/register">Sign Up</a></p>
+    </div>
+  </div>
+</div>

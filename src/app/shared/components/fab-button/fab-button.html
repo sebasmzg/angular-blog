@@ -1,0 +1,8 @@
+<button
+  *ngIf="isVisible"
+  class="fab-button"
+  (click)="onClick()"
+  matTooltip="{{ tooltip }}"
+  matTooltipPosition="left">
+  <mat-icon>{{ icon }}</mat-icon>
+</button>

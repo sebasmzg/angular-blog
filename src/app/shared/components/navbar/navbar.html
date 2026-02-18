@@ -1,0 +1,16 @@
+<mat-toolbar class="navbar" color="primary">
+  <a routerLink="/posts" class="navbar__brand">Blog</a>
+  <span class="navbar__spacer"></span>
+  <ng-container *ngIf="isAuthenticated; else guestLinks">
+    <span class="navbar__user">{{ user?.email }}</span>
+    <button mat-button class="navbar__logout" (click)="onLogout()" [disabled]="isLoggingOut" [attr.aria-busy]="isLoggingOut">
+      <mat-spinner *ngIf="isLoggingOut" diameter="16"></mat-spinner>
+      <mat-icon>logout</mat-icon>
+      <span>{{ isLoggingOut ? 'Logging out...' : 'Logout' }}</span>
+    </button>
+  </ng-container>
+  <ng-template #guestLinks>
+    <a mat-button routerLink="/auth/login">Login</a>
+    <a mat-button routerLink="/auth/register">Register</a>
+  </ng-template>
+</mat-toolbar>
