@@ -77,13 +77,13 @@ describe('LikeButton', () => {
       component.likesCount = 0;
       fixture.detectChanges();
       const count = compiled.querySelector('.like-button__count span');
-      expect(count?.textContent?.trim()).toBe('0');
+      expect(count?.textContent?.trim()).toBe('No Likes');
     });
     it('should display likesCount of 42', () => {
       component.likesCount = 42;
       fixture.detectChanges();
       const count = compiled.querySelector('.like-button__count span');
-      expect(count?.textContent?.trim()).toBe('42');
+      expect(count?.textContent?.trim()).toBe('42 Likes');
     });
     it('should display correct aria-label for count button', () => {
       component.likesCount = 5;

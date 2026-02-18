@@ -2,16 +2,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 
 import { Posts } from './posts';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { CreatePostDTO, Post, PostListResponse, Team, UpdatePostDTO, User } from '../../../core/models';
-import { HttpParams } from '@angular/common/http';
+import { CreatePostDTO, Post, PostListResponse, UpdatePostDTO } from '../../../core/models';
 import { of, throwError } from 'rxjs';
 import { Api } from '../../../core/services';
 import {
   mockPosts,
   mockUsers,
   createMockPostListResponse,
-  createMockPost,
 } from '../../../testing/fixtures';
 
 describe('Posts Service', () => {
@@ -51,7 +48,10 @@ describe('Posts Service', () => {
       });
 
       expect(response).toEqual(mockPostListResponse);
-      expect(apiService.get).toHaveBeenCalledWith('/posts/', expect.any(HttpParams));
+      expect(apiService.get).toHaveBeenCalledWith('/posts/', {
+        page: '1',
+        page_size: '10',
+      });
     });
 
     it('should handle API errors', async () => {
@@ -72,9 +72,9 @@ describe('Posts Service', () => {
 
       await new Promise<void>((resolve) => {
         service.getPosts(2, 20).subscribe(() => {
-          const params = apiService.get.mock.calls[0][1] as HttpParams;
-          expect(params.get('page')).toBe('2');
-          expect(params.get('page_size')).toBe('20');
+          const params = apiService.get.mock.calls[0][1];
+          expect(params.page).toBe('2');
+          expect(params.page_size).toBe('20');
           resolve();
         });
       });
@@ -85,8 +85,8 @@ describe('Posts Service', () => {
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '  angular  ').subscribe(() => {
-          const params = apiService.get.mock.calls[0][1] as HttpParams;
-          expect(params.get('search')).toBe('angular');
+          const params = apiService.get.mock.calls[0][1];
+          expect(params.search).toBe('angular');
           resolve();
         });
       });
@@ -97,8 +97,8 @@ describe('Posts Service', () => {
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '').subscribe(() => {
-          const params = apiService.get.mock.calls[0][1] as HttpParams;
-          expect(params.has('search')).toBe(false);
+          const params = apiService.get.mock.calls[0][1];
+          expect(params.search).toBeUndefined();
           resolve();
         });
       });
@@ -109,8 +109,8 @@ describe('Posts Service', () => {
 
       await new Promise<void>((resolve) => {
         service.getPosts(1, 10, '   ').subscribe(() => {
-          const params = apiService.get.mock.calls[0][1] as HttpParams;
-          expect(params.has('search')).toBe(false);
+          const params = apiService.get.mock.calls[0][1];
+          expect(params.search).toBeUndefined();
           resolve();
         });
       });
@@ -259,10 +259,10 @@ describe('Posts Service', () => {
 
       await new Promise<void>((resolve) => {
         service.searchPosts('typescript').subscribe(() => {
-          const params = apiService.get.mock.calls[0][1] as HttpParams;
-          expect(params.get('search')).toBe('typescript');
-          expect(params.get('page')).toBe('1');
-          expect(params.get('page_size')).toBe('10');
+          const params = apiService.get.mock.calls[0][1];
+          expect(params.search).toBe('typescript');
+          expect(params.page).toBe('1');
+          expect(params.page_size).toBe('10');
           resolve();
         });
       });

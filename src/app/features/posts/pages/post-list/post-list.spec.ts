@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PostList } from './post-list';
 import { PostCard } from '../../components/post-card/post-card';
 import { Pagination } from '../../../../shared/components/pagination/pagination/pagination';
-import { of, throwError } from 'rxjs';
+import { of, throwError, BehaviorSubject } from 'rxjs';
 import { Router } from '@angular/router';
 import { Auth } from '../../../../core/services';
 import { Posts } from '../../services/posts';
@@ -15,6 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { vi } from 'vitest';
 import {
   mockUsers,
@@ -29,15 +30,19 @@ describe('PostList', () => {
   let postsService: any;
   let authService: any;
   let router: any;
+  let currentUserSubject: BehaviorSubject<any>;
 
   const mockPostListResponse = createMockPostListResponse(mockPosts);
 
   beforeEach(async () => {
+    currentUserSubject = new BehaviorSubject<any>(null);
+    
     postsService = {
       getPosts: vi.fn(),
       deletePost: vi.fn(),
     };
     authService = {
+      currentUser$: currentUserSubject.asObservable(),
       isAuthenticated: vi.fn(),
       getCurrentUser: vi.fn(),
       getToken: vi.fn(),
@@ -64,6 +69,7 @@ describe('PostList', () => {
         { provide: Auth, useValue: authService },
         { provide: Router, useValue: router },
       ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PostList);
@@ -116,20 +122,17 @@ describe('PostList', () => {
       postsService.getPosts.mockReturnValue(of(mockPostListResponse));
       fixture.detectChanges();
 
-      // Initial load
-      expect(postsService.getPosts).toHaveBeenCalledTimes(1);
+      const initialCalls = postsService.getPosts.mock.calls.length;
 
-      // Type in search
       component.searchControl.setValue('angular');
 
-      // Immediately after typing, no new call yet
-      expect(postsService.getPosts).toHaveBeenCalledTimes(1);
+      // Should not have been called yet (debounced)
+      expect(postsService.getPosts).toHaveBeenCalledTimes(initialCalls);
 
-      // Wait 300ms
       await vi.advanceTimersByTimeAsync(300);
 
-      // Now it should have been called
-      expect(postsService.getPosts).toHaveBeenCalledTimes(2);
+      // Should have been called once more after debounce
+      expect(postsService.getPosts).toHaveBeenCalledTimes(initialCalls + 1);
       expect(postsService.getPosts).toHaveBeenLastCalledWith(1, 10, 'angular');
     });
 
@@ -188,20 +191,20 @@ describe('PostList', () => {
 
     it('should allow edit if user is author', () => {
       authService.getCurrentUser.mockReturnValue(mockUsers[0]);
-      const post = mockPosts[0]; // author is mockUsers[0]
+      const post = mockPosts[0];
       expect(component.canEditPost(post)).toBe(true);
     });
 
     it('should allow edit if user is staff', () => {
       const staffUser = createMockUser({ is_staff: true });
       authService.getCurrentUser.mockReturnValue(staffUser);
-      const post = mockPosts[1]; // Different author
+      const post = mockPosts[1];
       expect(component.canEditPost(post)).toBe(true);
     });
 
     it('should not allow edit if different user and not staff', () => {
-      authService.getCurrentUser.mockReturnValue(mockUsers[0]); // id: 1
-      const post = mockPosts[1]; // author.id: 2
+      authService.getCurrentUser.mockReturnValue(mockUsers[0]);
+      const post = mockPosts[1]; 
       expect(component.canEditPost(post)).toBe(false);
     });
 

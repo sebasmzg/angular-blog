@@ -6,6 +6,7 @@ import { LoginResponse, RegisterRequest, User } from '../models';
 import { Api } from './api';
 import { environment } from '../../../environments/enviroment';
 import { Storage } from './storage';
+import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 
 describe('Auth', () => {
   let service: Auth;
@@ -36,7 +37,7 @@ describe('Auth', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [HttpClientTestingModule, MatSnackBarModule],
       providers: [Auth, Api, Storage],
     });
     service = TestBed.inject(Auth);
@@ -184,10 +185,10 @@ describe('Auth', () => {
     it('should initialize with stored user from localStorage', () => {
       // Save user to localStorage
       storageService.saveUser(mockUser);
-      
+
       // Create a new service instance (simulates app restart)
-      const newService = new Auth(TestBed.inject(Api), storageService);
-      
+      const newService = new Auth(TestBed.inject(Api), storageService, TestBed.inject(MatSnackBar));
+
       expect(newService.getCurrentUser()).toEqual(mockUser);
     });
   });

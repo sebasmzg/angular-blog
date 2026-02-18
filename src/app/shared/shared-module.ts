@@ -16,12 +16,15 @@ import { MatIconModule } from '@angular/material/icon';
 import { Navbar } from './components/navbar/navbar';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { FabButton } from './components/fab-button/fab-button';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
     DynamicForm,
     Pagination,
-    Navbar
+    Navbar,
+    FabButton
   ],
   imports: [
     CommonModule,
@@ -37,7 +40,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatIconModule,
     MatToolbarModule,
     MatProgressSpinnerModule,
-    MatDialogModule
+    MatDialogModule,
+    MatTooltipModule,
   ],
   exports: [
     CommonModule,
@@ -47,6 +51,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     DynamicForm,
     Pagination,
     Navbar,
+    FabButton,
     MatInputModule,
     MatSelectModule,
     MatFormFieldModule,
@@ -55,7 +60,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatRadioModule,
     MatIconModule,
     MatDialogModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatTooltipModule
   ]
 })
 export class SharedModule { }

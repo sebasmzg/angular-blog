@@ -4,6 +4,7 @@ import {
   BehaviorSubject,
   debounceTime,
   distinctUntilChanged,
+  Observable,
   Subject,
   takeUntil,
   tap,
@@ -11,7 +12,7 @@ import {
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { Router } from '@angular/router';
-import { Post, PostListResponse } from '../../../../core/models';
+import { Post, PostListResponse, User } from '../../../../core/models';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services';
 import { LikeService } from '../../../likes/services/likes';
@@ -32,6 +33,8 @@ export class PostList implements OnInit, OnDestroy {
   pageSize = 10;
   error$ = new BehaviorSubject<string | null>(null);
 
+  currentUser$: Observable<User | null>;
+
   searchControl = new FormControl('');
   private destroy$ = new Subject<void>();
 
@@ -43,7 +46,9 @@ export class PostList implements OnInit, OnDestroy {
 
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
-  ) {}
+  ) {
+    this.currentUser$ = this.authService.currentUser$;
+  }
 
   ngOnInit(): void {
     this.setupSearch();
@@ -160,6 +165,10 @@ export class PostList implements OnInit, OnDestroy {
 
   onComment(postId: number): void {
     this.router.navigate(['/posts', postId]);
+  }
+
+  onCreatePost(): void {
+    this.router.navigate(['/posts/create']);
   }
 
   onEdit(postId: number): void {

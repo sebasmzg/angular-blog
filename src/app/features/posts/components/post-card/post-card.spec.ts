@@ -3,6 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { PostCard } from './post-card';
 import { createMockPost } from '../../../../testing/fixtures';
 
@@ -19,11 +20,12 @@ describe('PostCard', () => {
         MatIconModule,
         NoopAnimationsModule,
       ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PostCard);
     component = fixture.componentInstance;
-    component.post = createMockPost(); // Provide required @Input
+    component.post = createMockPost();
     fixture.detectChanges();
   });
 

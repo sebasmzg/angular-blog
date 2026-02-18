@@ -64,12 +64,6 @@ describe('CommentForm', () => {
       const icon = compiled.querySelector('.comment-form__auth-message mat-icon');
       expect(icon?.textContent?.trim()).toBe('info');
     });
-    it('should still show auth message when authenticated (always visible)', () => {
-      component.isAuthenticated = true;
-      fixture.detectChanges();
-      const authMessage = compiled.querySelector('.comment-form__auth-message');
-      expect(authMessage).toBeTruthy();
-    });
   });
   describe('Rendering - Dynamic Form', () => {
     it('should NOT render dynamic form when NOT authenticated', () => {

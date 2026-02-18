@@ -2,20 +2,6 @@ import { Validators } from "@angular/forms";
 import { FieldConfig, Fieldtype } from "../../models";
 
 export const registerForm: FieldConfig[] = [
-  // {
-  //   name: 'name',
-  //   label: 'Name',
-  //   type: Fieldtype.Text,
-  //   required: false,
-  //   placeholder: 'Enter your name',
-  // },
-  // {
-  //   name: 'lastName',
-  //   label: 'Last Name',
-  //   type: Fieldtype.Text,
-  //   required: false,
-  //   placeholder: 'Enter your last name'
-  // },
   {
     name: 'email',
     label: 'Email',
@@ -66,6 +52,45 @@ export const commentForm: FieldConfig[] = [
     validators: [
       Validators.minLength(1),
       Validators.maxLength(500)
+    ]
+  }
+]
+
+export const postForm: FieldConfig[] = [
+  {
+    name: 'title',
+    label: 'Title',
+    type: Fieldtype.Text,
+    required: true,
+    placeholder: 'Enter post title'
+  },
+  {
+    name: 'content',
+    label: 'Content',
+    type: Fieldtype.Textarea,
+    required: true,
+    placeholder: 'Write your post content here...'
+  },
+  {
+    name: 'read_permission',
+    label: 'Read Permission',
+    type: Fieldtype.Select,
+    required: true,
+    options: [
+      { label: 'Public', value: 'public' },
+      { label: 'Authenticated Users', value: 'authenticated' },
+      { label: 'Team Members', value: 'team' },
+      { label: 'Author Only', value: 'author' }
+    ]
+  },
+  {
+    name: 'write_permission',
+    label: 'Write Permission',
+    type: Fieldtype.Select,
+    required: true,
+    options: [
+      { label: 'Author Only', value: 'author' },
+      { label: 'Team Members', value: 'team' }
     ]
   }
 ]

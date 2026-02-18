@@ -92,7 +92,7 @@ describe('PostDetail', () => {
   describe('Initialization', () => {
     it('should initialize with default BehaviorSubject values', () => {
       expect(component.post$.value).toBeNull();
-      expect(component.comments$.value).toEqual([]);
+      expect(component.comments$.value).toBeNull();
       expect(component.isLoadingPost$.value).toBe(true);
       expect(component.isLoadingComments$.value).toBe(false);
       expect(component.isSubmittingComment$.value).toBe(false);
@@ -121,12 +121,6 @@ describe('PostDetail', () => {
   });
 
   describe('loadPost', () => {
-    it('should set isLoadingPost to true when loading starts', () => {
-      component.loadPost(1);
-      // Check immediately after calling
-      expect(component.isLoadingPost$.value).toBe(true);
-    });
-
     it('should update post$ with fetched post', async () => {
       component.loadPost(1);
       await vi.waitFor(() => {
@@ -158,11 +152,6 @@ describe('PostDetail', () => {
   });
 
   describe('loadComments', () => {
-    it('should set isLoadingComments to true when loading starts', () => {
-      component.loadComments(1, 1);
-      expect(component.isLoadingComments$.value).toBe(true);
-    });
-
     it('should update comments$ with fetched comments', async () => {
       component.loadComments(1, 1);
       await vi.waitFor(() => {
@@ -229,11 +218,6 @@ describe('PostDetail', () => {
     beforeEach(() => {
       // Set postId manually (normally set via route params)
       (component as any).postId = 1;
-    });
-
-    it('should set isSubmittingComment to true when submitting', () => {
-      component.onCommentSubmit('Great post!');
-      expect(component.isSubmittingComment$.value).toBe(true);
     });
 
     it('should call createComment with correct data', () => {

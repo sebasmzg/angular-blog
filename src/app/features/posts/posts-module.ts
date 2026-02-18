@@ -14,9 +14,12 @@ import { SharedModule } from '../../shared/shared-module';
 import { LikesModule } from '../likes/likes-module';
 import { CommentsModule } from '../comments/comments-module';
 import { PostDetail } from './pages/post-detail/post-detail';
+import { CreatePost } from './pages/create-post/create-post';
+import { EditPost } from './pages/edit-post/edit-post';
+import { FabButton } from '../../shared/components/fab-button/fab-button';
 
 @NgModule({
-  declarations: [PostCard, PostList, PostDetail],
+  declarations: [PostCard, PostList, PostDetail, CreatePost, EditPost],
   imports: [
     CommonModule,
     PostsRoutingModule,
@@ -28,7 +31,7 @@ import { PostDetail } from './pages/post-detail/post-detail';
     MatSnackBarModule,
     SharedModule,
     LikesModule,
-    CommentsModule
+    CommentsModule,
   ],
 })
 export class PostsModule {}

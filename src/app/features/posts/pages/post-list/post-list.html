@@ -54,4 +54,11 @@
     [pageSize]="pageSize"
     (pageChange)="onPageChange($event)">
   </app-pagination>
+
+  <app-fab-button
+    icon="add"
+    tooltip="Create New Post"
+    [isVisible]="(currentUser$ | async) !== null"
+    (buttonClick)="onCreatePost()">
+  </app-fab-button>
 </div>
