@@ -19,12 +19,13 @@ export class PostForm implements OnChanges {
   @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   postFormFields = postForm;
-
   submitButtonText = 'Publish';
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && this.initialData) {
       this.submitButtonText = 'Update Post';
+    } else {
+      this.submitButtonText = 'Publish';
     }
   }
 

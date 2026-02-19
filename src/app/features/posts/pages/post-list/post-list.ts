@@ -196,14 +196,22 @@ export class PostList implements OnInit, OnDestroy {
     const currentUser = this.authService.getCurrentUser();
     if (!currentUser) return false;
 
-    return post.author.id === currentUser.id || currentUser.is_staff;
+    if (post.author.id === currentUser.id || currentUser.is_staff) return true;
+
+    if(post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id) return true;
+
+    return false;
   }
 
   canDeletePost(post: Post): boolean {
     const currentUser = this.authService.getCurrentUser();
     if (!currentUser) return false;
 
-    return post.author.id === currentUser.id || currentUser.is_staff;
+    if (post.author.id === currentUser.id || currentUser.is_staff) return true;
+
+    if(post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id) return true;
+
+    return false;
   }
 
   get isAuthenticated(): boolean {

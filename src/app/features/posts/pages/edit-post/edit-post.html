@@ -1,1 +1,32 @@
-<p>edit-post works!</p>
+<div class="edit-post">
+  <!-- Loading State -->
+  <div *ngIf="isLoading$ | async" class="edit-post__loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading post...</p>
+  </div>
+  <!-- Error State -->
+  <div *ngIf="(error$ | async) && !(isLoading$ | async)" class="edit-post__error">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error$ | async }}</p>
+    <button mat-raised-button color="primary" (click)="goBack()">Back to Posts</button>
+  </div>
+  <!-- Edit Form -->
+  <ng-container *ngIf="!(isLoading$ | async) && !(error$ | async)">
+    <div class="edit-post__header">
+      <button mat-button (click)="goBack()" class="edit-post__back">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Post
+      </button>
+      <h1 class="edit-post__title">Edit Post</h1>
+    </div>
+    <div class="edit-post__content">
+      <app-post-form
+        [initialData]="initialFormData"
+        [isAuthenticated]="(currentUser$ | async) !== null"
+        [isSubmitting]="(isSubmitting$ | async) || false"
+        (formSubmit)="onSubmit($event)"
+        (cancel)="goBack()">
+      </app-post-form>
+    </div>
+  </ng-container>
+</div>

@@ -1,6 +1,7 @@
 <div class="post-form">
   <app-dynamic-form
     [fields]="postFormFields"
+    [initialData]="initialData"
     [submitButtonText]="submitButtonText"
     [isSubmitting]="isSubmitting"
     (formSubmit)="onSubmit($event)">

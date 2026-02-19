@@ -2,12 +2,8 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  EventEmitter,
   Inject,
-  inject,
-  Input,
   OnInit,
-  Output,
 } from '@angular/core';
 import { LikeService } from '../../services/likes';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';

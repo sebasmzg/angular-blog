@@ -19,7 +19,8 @@
       class="post-card__permission-badge"
       [ngClass]="'post-card__permission-badge--' + post.read_permission"
     >
-      {{ post.read_permission | titlecase }}
+      <span>Read: {{ post.read_permission | titlecase }}</span>
+      <span>Write: {{ post.write_permission | titlecase }}</span>
     </div>
     <span class="post-card__spacer"></span>
 

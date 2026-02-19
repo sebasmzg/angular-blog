@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { FieldConfig, Fieldtype } from '../../models';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { getFormError } from '../../utils/form-errors.util';
@@ -9,13 +9,15 @@ import { getFormError } from '../../utils/form-errors.util';
   templateUrl: './dynamic-form.html',
   styleUrl: './dynamic-form.scss',
 })
-export class DynamicForm implements OnInit {
+export class DynamicForm implements OnInit, OnChanges {
   @Input() fields: FieldConfig[] = [];
   @Input() title: string = '';
   @Input() formValidators: ValidatorFn[] = [];
   @Input() submitButtonText: string = 'Submit';
   @Input() isSubmitting: boolean = false;
   @Input() showSubmitButton: boolean = true;
+  @Input() initialData: any = null;
+
   @Output() formSubmit = new EventEmitter<any>();
 
   form!: FormGroup;
@@ -27,23 +29,36 @@ export class DynamicForm implements OnInit {
     this.buildForm();
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['initialData'] && this.initialData && this.form) {
+      this.form.patchValue(this.initialData);
+    }
+  }
+
   buildForm(): void {
     const group: any = {};
 
     this.fields.forEach((field) => {
       const validators = field.required ? [Validators.required] : [];
+
       if (field.type == 'email') validators.push(Validators.email);
+
       if (field.validators) {
         validators.push(...field.validators!);
       }
 
       let initialValue: any = '';
-      if (field.type === Fieldtype.Select && field.options) {
+
+      if (this.initialData && this.initialData[field.name] !== undefined) {
+        initialValue = this.initialData[field.name];
+      } else if (field.type === Fieldtype.Checkbox && field.options) {
         const selectedOption = field.options.find((option) => option.selected);
+
         if (selectedOption) {
           initialValue = selectedOption.value;
         }
       }
+
       group[field.name] = new FormControl(initialValue, validators);
     });
 
