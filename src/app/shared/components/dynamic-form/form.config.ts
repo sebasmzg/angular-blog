@@ -67,9 +67,8 @@ export const postForm: FieldConfig[] = [
   {
     name: 'content',
     label: 'Content',
-    type: Fieldtype.Textarea,
+    type: Fieldtype.Quill,
     required: true,
-    placeholder: 'Write your post content here...'
   },
   {
     name: 'read_permission',

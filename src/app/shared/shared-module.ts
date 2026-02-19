@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -18,14 +18,10 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FabButton } from './components/fab-button/fab-button';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { QuillModule } from 'ngx-quill';
 
 @NgModule({
-  declarations: [
-    DynamicForm,
-    Pagination,
-    Navbar,
-    FabButton
-  ],
+  declarations: [DynamicForm, Pagination, Navbar, FabButton],
   imports: [
     CommonModule,
     RouterModule,
@@ -42,6 +38,19 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatProgressSpinnerModule,
     MatDialogModule,
     MatTooltipModule,
+    QuillModule.forRoot({
+      modules: {
+        toolbar: [
+          ['bold', 'italic', 'underline', 'strike'],
+          ['blockquote', 'code-block'],
+          [{ header: [1, 2, 3, false] }],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          [{ color: [] }, { background: [] }],
+          ['link'],
+          ['clean'],
+        ],
+      },
+    }),
   ],
   exports: [
     CommonModule,
@@ -61,7 +70,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatIconModule,
     MatDialogModule,
     MatProgressSpinnerModule,
-    MatTooltipModule
-  ]
+    MatTooltipModule,
+    QuillModule
+  ],
 })
-export class SharedModule { }
+export class SharedModule {}

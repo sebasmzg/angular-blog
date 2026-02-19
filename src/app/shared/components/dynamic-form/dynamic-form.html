@@ -1,5 +1,5 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
-   <!-- Título (opcional) -->
+  <!-- Título (opcional) -->
   <h2 *ngIf="title" class="form__title">{{ title }}</h2>
 
   <!-- Slot para contenido adicional antes de los campos (proyección de contenido) -->
@@ -97,6 +97,12 @@
               {{ option.label }}
             </mat-radio-button>
           </mat-radio-group>
+        </div>
+
+        <div *ngSwitchCase="fieldTypes.Quill" class="quill-editor-wrapper">
+          <label class="quill-editor-wrapper__label">{{ field.label }}</label>
+          <quill-editor [formControl]="getFormControl(field.name)">
+          </quill-editor>
         </div>
       </ng-container>
 

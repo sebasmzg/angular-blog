@@ -10,6 +10,7 @@ export enum Fieldtype {
   Checkbox = 'checkbox',
   Radio = 'radio',
   Textarea = 'textarea',
+  Quill = 'quill'
 }
 
 export interface Option {

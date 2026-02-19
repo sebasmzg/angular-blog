@@ -20,6 +20,7 @@ import { PostDetail } from './pages/post-detail/post-detail';
 import { CreatePost } from './pages/create-post/create-post';
 import { EditPost } from './pages/edit-post/edit-post';
 import { PostForm } from './components/post-form/post-form';
+import { QuillModule } from 'ngx-quill'
 
 @NgModule({
   declarations: [PostCard, PostList, PostDetail, CreatePost, EditPost, PostForm],
@@ -38,6 +39,7 @@ import { PostForm } from './components/post-form/post-form';
     SharedModule,
     LikesModule,
     CommentsModule,
-  ],
+    QuillModule
+  ]
 })
 export class PostsModule {}

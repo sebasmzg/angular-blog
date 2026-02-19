@@ -7,17 +7,21 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@import 'quill/dist/quill.core.css';
+@import 'quill/dist/quill.snow.css';
 
 html {
   height: 100%;
-  @include mat.theme((
-    color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
 }
 
 body {
@@ -38,3 +42,59 @@ body {
   height: 100%;
 }
 
+.ql-editor {
+  padding: 0 !important;
+  font-size: 16px;
+  line-height: 1.6;
+
+  // Asegurar que los estilos se apliquen
+  strong {
+    font-weight: bold;
+  }
+  em {
+    font-style: italic;
+  }
+  u {
+    text-decoration: underline;
+  }
+  s {
+    text-decoration: line-through;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0.5em 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5em;
+  }
+
+  blockquote {
+    border-left: 4px solid #ccc;
+    margin: 0.5em 0;
+    padding-left: 1em;
+    color: #666;
+  }
+
+  pre {
+    background: #f4f4f4;
+    padding: 0.5em;
+    border-radius: 4px;
+    overflow-x: auto;
+  }
+}
+// Para el excerpt en PostCard (limitar altura)
+.post-card__excerpt {
+  .ql-container {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .ql-editor {
+    max-height: 100px;
+    overflow: hidden;
+  }
+}

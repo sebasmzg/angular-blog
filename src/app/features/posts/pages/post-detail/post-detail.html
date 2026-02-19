@@ -30,7 +30,7 @@
 
     <!-- Post Body -->
     <div class="post-detail__body">
-      <p>{{ post.content }}</p>
+      <quill-view [content]="post.content" format="html" theme="snow"></quill-view>
     </div>
 
     <!-- Post Actions (Like Button) -->
@@ -46,7 +46,6 @@
 
     <!-- Comments Section -->
     <div class="post-detail__comments">
-
       <!-- Comments Loading -->
       <div *ngIf="isLoadingComments$ | async" class="post-detail__comments-loading">
         <mat-spinner diameter="40"></mat-spinner>
@@ -55,11 +54,11 @@
 
       <!-- Comments List -->
       <div *ngIf="!(isLoadingComments$ | async)" class="post-detail__comments-list">
-
         <!-- Comment Items -->
         <app-comment-list
-        [comments]="(comments$ | async) || []"
-        [isLoading]="(isLoadingComments$ | async) || false">
+          [comments]="(comments$ | async) || []"
+          [isLoading]="(isLoadingComments$ | async) || false"
+        >
         </app-comment-list>
 
         <!-- Pagination -->
