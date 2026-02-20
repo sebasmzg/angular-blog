@@ -50,16 +50,16 @@
   <!-- Contenido -->
   <mat-card-content class="post-card__content">
     <div class="post-card__excerpt">
-      <quill-view [content]="post.excerpt" format="html" theme="snow"> </quill-view>
+      <quill-view [content]="post.excerpt" format="html" theme="snow"> </quill-view><span *ngIf="post.excerpt.length
+       < post.content.length">...</span><button
+         *ngIf="post.excerpt.length < post.content.length"
+         mat-button
+         class="post-card__show-more-btn"
+         (click)="onShowMore()"
+       >
+         Show more
+       </button>
     </div>
-    <button
-      *ngIf="post.excerpt.length < post.content.length"
-      mat-button
-      class="post-card__show-more-btn"
-      (click)="onShowMore()"
-    >
-      Show more
-    </button>
   </mat-card-content>
   <!-- Acciones -->
   <mat-card-actions class="post-card__actions" align="end">

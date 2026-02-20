@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services';
 import { CreatePostDTO, User } from '../../../../core/models';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { PostForm } from '../../components/post-form/post-form';
 
 @Component({
   selector: 'app-create-post',
@@ -15,6 +16,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 export class CreatePost {
   isSubmitting$ = new BehaviorSubject<boolean>(false);
   currentUser$: Observable<User | null>;
+
+  @ViewChild(PostForm) postForm!: PostForm;
 
   constructor(
     private postsService: Posts,
@@ -57,5 +60,9 @@ export class CreatePost {
 
   goBack(): void {
     this.router.navigate(['/posts']);
+  }
+
+  onReset(): void {
+    this.postForm.resetForm();
   }
 }

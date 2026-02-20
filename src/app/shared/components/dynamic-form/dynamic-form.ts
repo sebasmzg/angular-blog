@@ -51,7 +51,7 @@ export class DynamicForm implements OnInit, OnChanges {
 
       if (this.initialData && this.initialData[field.name] !== undefined) {
         initialValue = this.initialData[field.name];
-      } else if (field.type === Fieldtype.Checkbox && field.options) {
+      } else if (field.options) {
         const selectedOption = field.options.find((option) => option.selected);
 
         if (selectedOption) {

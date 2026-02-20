@@ -149,14 +149,14 @@ export class PostList implements OnInit, OnDestroy {
   }
 
   onLikesCountClick(postId: number): void {
-    if (!this.authService.isAuthenticated()) {
-      this.snackBar.open('You must be logged in to see likes list.', 'Close', {
-        duration: 3000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-      });
-      return;
-    }
+    // if (!this.authService.isAuthenticated()) {
+    //   this.snackBar.open('You must be logged in to see likes list.', 'Close', {
+    //     duration: 3000,
+    //     horizontalPosition: 'center',
+    //     verticalPosition: 'top',
+    //   });
+    //   return;
+    // }
     this.dialog.open(LikesList, {
       width: '500px',
       data: { postId },

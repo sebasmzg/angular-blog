@@ -14,5 +14,14 @@
       (formSubmit)="onSubmit($event)"
     >
     </app-post-form>
+    <div class="create-post__actions">
+      <button
+        mat-button
+        type="button"
+        (click)="onReset()"
+        [disabled]="(isSubmitting$ | async) || false">
+        Cancel
+      </button>
+    </div>
   </div>
 </div>

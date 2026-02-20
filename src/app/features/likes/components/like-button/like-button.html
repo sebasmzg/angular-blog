@@ -14,7 +14,7 @@
     type="button"
     [attr.aria-label]="'View ' + likesCount + ' likes'"
   >
-    <span *ngIf="likesCount > 0">{{ likesCount }} Likes</span>
-    <span *ngIf="likesCount === 0">No Likes</span>
+    <span *ngIf="likesCount > 0">{{ likesCount }}</span>
+    <span *ngIf="likesCount === 0"></span>
   </button>
 </div>
