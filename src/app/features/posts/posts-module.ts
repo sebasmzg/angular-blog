@@ -21,6 +21,7 @@ import { CreatePost } from './pages/create-post/create-post';
 import { EditPost } from './pages/edit-post/edit-post';
 import { PostForm } from './components/post-form/post-form';
 import { QuillModule } from 'ngx-quill'
+import {MatMenuModule} from '@angular/material/menu';
 
 @NgModule({
   declarations: [PostCard, PostList, PostDetail, CreatePost, EditPost, PostForm],
@@ -39,7 +40,8 @@ import { QuillModule } from 'ngx-quill'
     SharedModule,
     LikesModule,
     CommentsModule,
-    QuillModule
+    QuillModule,
+    MatMenuModule
   ]
 })
 export class PostsModule {}

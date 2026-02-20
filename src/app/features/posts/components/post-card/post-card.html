@@ -26,39 +26,46 @@
     </div>
     <span class="post-card__spacer"></span>
 
+    <button *ngIf="canEdit" matIconButton [matMenuTriggerFor]="menu" aria-label="Post options">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button
+        *ngIf="canEdit"
+        mat-menu-item
+        class="post-card__edit-btn"
+        (click)="onEdit()"
+        aria-label="Editar post"
+      >
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+      <!-- Eliminar (solo si canDelete) -->
+      <button
+        *ngIf="canDelete"
+        mat-menu-item
+        class="post-card__delete-btn"
+        (click)="onDelete()"
+        aria-label="Eliminar post"
+      >
+        <mat-icon>delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-menu>
     <!-- Editar (solo si canEdit) -->
-    <button
-      *ngIf="canEdit"
-      mat-icon-button
-      class="post-card__edit-btn"
-      (click)="onEdit()"
-      aria-label="Editar post"
-    >
-      <mat-icon>edit</mat-icon>
-    </button>
-    <!-- Eliminar (solo si canDelete) -->
-    <button
-      *ngIf="canDelete"
-      mat-icon-button
-      class="post-card__delete-btn"
-      (click)="onDelete()"
-      aria-label="Eliminar post"
-    >
-      <mat-icon>delete</mat-icon>
-    </button>
   </mat-card-header>
   <!-- Contenido -->
   <mat-card-content class="post-card__content">
     <div class="post-card__excerpt">
       <quill-view [content]="post.excerpt" format="html" theme="snow"> </quill-view><span *ngIf="post.excerpt.length
        < post.content.length">...</span><button
-         *ngIf="post.excerpt.length < post.content.length"
-         mat-button
-         class="post-card__show-more-btn"
-         (click)="onShowMore()"
-       >
-         Show more
-       </button>
+        *ngIf="post.excerpt.length < post.content.length"
+        mat-button
+        class="post-card__show-more-btn"
+        (click)="onShowMore()"
+      >
+        Show more
+      </button>
     </div>
   </mat-card-content>
   <!-- Acciones -->

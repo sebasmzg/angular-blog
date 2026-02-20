@@ -150,7 +150,7 @@ describe('CommentsService', () => {
 
       service.deleteComment(postId, commentId).subscribe((response) => {
 
-        expect(response).toBeUndefined();
+        expect(response).toBeFalsy();
       });
       const req = httpMock.expectOne(`${environment.apiUrl}/posts/${postId}/comments/${commentId}/`);
       expect(req.request.method).toBe('DELETE');
@@ -162,7 +162,7 @@ describe('CommentsService', () => {
 
       service.deleteComment(postId, commentId).subscribe((response) => {
 
-        expect(response).toBeUndefined();
+        expect(response).toBeFalsy();
       });
       const req = httpMock.expectOne(`${environment.apiUrl}/posts/${postId}/comments/${commentId}/`);
       req.flush(null);

@@ -23,6 +23,7 @@ import {
   createMockPostListResponse,
   createMockUser,
 } from '../../../../testing/fixtures';
+import { MatMenuModule } from '@angular/material/menu';
 
 describe('PostList', () => {
   let component: PostList;
@@ -36,7 +37,7 @@ describe('PostList', () => {
 
   beforeEach(async () => {
     currentUserSubject = new BehaviorSubject<any>(null);
-    
+
     postsService = {
       getPosts: vi.fn(),
       deletePost: vi.fn(),
@@ -63,6 +64,8 @@ describe('PostList', () => {
         MatButtonModule,
         MatSnackBarModule,
         MatCardModule,
+        MatButtonModule,
+        MatMenuModule
       ],
       providers: [
         { provide: Posts, useValue: postsService },
@@ -204,7 +207,7 @@ describe('PostList', () => {
 
     it('should not allow edit if different user and not staff', () => {
       authService.getCurrentUser.mockReturnValue(mockUsers[0]);
-      const post = mockPosts[1]; 
+      const post = mockPosts[1];
       expect(component.canEditPost(post)).toBe(false);
     });
 
