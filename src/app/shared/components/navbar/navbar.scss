@@ -1,26 +1,119 @@
 .navbar {
+  background-color: rgba(255, 255, 255, 0.9) !important; 
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eee;
   position: sticky;
   top: 0;
   z-index: 1000;
+  height: 64px;
+  color: #333 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+
+  &__container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+
   &__brand {
-    font-size: 1.25rem;
-    font-weight: 600;
     text-decoration: none;
-    color: inherit;
-    &:hover {
-      opacity: 0.9;
+    color: #1a1a1b;
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.8; }
+
+    mat-icon {
+      color: #3f51b5;
+      font-weight: bold;
+    }
+
+    span span {
+      color: #3f51b5;
     }
   }
+
   &__spacer {
     flex: 1 1 auto;
   }
-  &__user {
-    margin-right: 1rem;
-    font-size: 0.875rem;
-  }
-  &__logout {
+
+  &__actions {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 12px;
+  }
+
+  &__user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 8px;
+    padding: 4px 8px;
+    background: #f8f9fa;
+    border-radius: 20px;
+  }
+
+  &__user-email {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__user-avatar {
+    width: 28px;
+    height: 28px;
+    background: #3f51b5;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  &__logout {
+    border-radius: 8px !important;
+    font-size: 0.85rem;
+    height: 36px;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    mat-spinner {
+      margin-right: 8px;
+    }
+  }
+
+  &__login {
+    font-weight: 500;
+  }
+
+  &__register {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar__user-email {
+    display: none;
+  }
+  .navbar__brand span {
+    font-size: 1.1rem;
   }
 }
