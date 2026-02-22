@@ -22,6 +22,8 @@ import { EditPost } from './pages/edit-post/edit-post';
 import { PostForm } from './components/post-form/post-form';
 import { QuillModule } from 'ngx-quill'
 import {MatMenuModule} from '@angular/material/menu';
+import {MatChipsModule} from '@angular/material/chips';
+import { MatDividerModule } from '@angular/material/divider';
 
 @NgModule({
   declarations: [PostCard, PostList, PostDetail, CreatePost, EditPost, PostForm],
@@ -34,6 +36,9 @@ import {MatMenuModule} from '@angular/material/menu';
     MatProgressSpinnerModule,
     MatFormFieldModule,
     MatSnackBarModule,
+    MatChipsModule,
+    MatCardModule,
+    MatDividerModule,
     ReactiveFormsModule,
     MatInputModule,
     MatSelectModule,

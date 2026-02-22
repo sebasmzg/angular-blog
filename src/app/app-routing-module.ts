@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { NotFound } from './core/pages/not-found/not-found';
 
 const routes: Routes = [
   {
@@ -21,7 +22,7 @@ const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/posts',
+    component: NotFound,
   },
 ];
 

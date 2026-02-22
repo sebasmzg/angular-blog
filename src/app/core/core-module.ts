@@ -6,10 +6,14 @@ import { Api } from './services/api';
 import { Storage } from './services/storage';
 import { authInterceptor } from './interceptors/auth-interceptor';
 import { errorInterceptor } from './interceptors/error-interceptor';
+import { NotFound } from './pages/not-found/not-found';
+import { MatButtonModule } from '@angular/material/button';
 
 @NgModule({
-  declarations: [],
-  imports: [CommonModule],
+  declarations: [
+    NotFound
+  ],
+  imports: [CommonModule, MatButtonModule],
   providers: [
     Auth,
     Api,

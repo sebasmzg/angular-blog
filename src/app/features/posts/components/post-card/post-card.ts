@@ -23,7 +23,7 @@ export class PostCard {
   constructor(
     private router: Router
   ){}
-  
+
   onLikeToggled(postId:number):void {
     this.likeToggled.emit(postId);
   }
@@ -54,5 +54,18 @@ export class PostCard {
   }
   get isAuthor(): boolean {
     return this.post.read_permission === 'author';
+  }
+
+  get permissionColor(): string {
+    switch (this.post.read_permission) {
+      case 'public':
+        return 'primary';
+      case 'team':
+        return 'accent';
+      case 'author':
+        return 'warn';
+      default:
+        return 'primary';
+    }
   }
 }
