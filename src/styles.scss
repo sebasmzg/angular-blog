@@ -86,7 +86,7 @@ body {
     overflow-x: auto;
   }
 }
-// Para el excerpt en PostCard (limitar altura)
+// Para el excerpt en PostCard
 .post-card__excerpt {
   .ql-container {
     min-height: auto !important;
@@ -97,4 +97,13 @@ body {
     max-height: 100px;
     overflow: hidden;
   }
+}
+
+
+:root {
+  @include mat.snack-bar-overrides((
+    button-color: blue,
+    container-color: white,
+    supporting-text-color: black,
+  ));
 }

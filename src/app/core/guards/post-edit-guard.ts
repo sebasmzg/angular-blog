@@ -25,7 +25,7 @@ export const postEditGuard: CanActivateFn = (route, state) => {
 
   return postService.getPostById(postId).pipe(
     map((post)=> {
-      if(post.author.id !== currentUser?.id){
+      if(post.author.id === currentUser?.id){
         return true;
       }
 

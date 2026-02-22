@@ -101,12 +101,10 @@
 
         <div *ngSwitchCase="fieldTypes.Quill" class="quill-editor-wrapper">
           <label class="quill-editor-wrapper__label">{{ field.label }}</label>
-          <textarea
+          <quill-editor
             matInput
             [formControl]="getFormControl(field.name)"
-            [placeholder]="field.placeholder || ''"
-            rows="6"
-          ></textarea>
+          ></quill-editor>
         </div>
       </ng-container>
 

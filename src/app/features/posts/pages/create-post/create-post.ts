@@ -45,15 +45,15 @@ export class CreatePost {
       error: (error) => {
         this.isSubmitting$.next(false);
         console.error('Error creating post:', error);
-        this.snackBar.open(
-          error.error?.message || 'Failed to create post. Please try again.',
-          'Close',
-          {
-            duration: 5000,
-            horizontalPosition: 'center',
-            verticalPosition: 'top',
-          }
-        );
+        // this.snackBar.open(
+        //   error.error?.message || 'Failed to create post. Please try again.',
+        //   'Close',
+        //   {
+        //     duration: 5000,
+        //     horizontalPosition: 'center',
+        //     verticalPosition: 'top',
+        //   }
+        // );
       },
     });
   }
