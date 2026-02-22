@@ -85,7 +85,7 @@ export class PostList implements OnInit, OnDestroy {
   loadPosts(search?: string): void {
     this.loading$.next(true);
     this.error$.next(null);
-
+    setTimeout(() => {
     this.postsService
       .getPosts(this.currentPage$.value, this.pageSize, search)
       .pipe(takeUntil(this.destroy$))
@@ -101,6 +101,7 @@ export class PostList implements OnInit, OnDestroy {
           console.error('Error loading posts:', err);
         },
       });
+    }, 250);
   }
 
   onPageChange(page: number): void {
