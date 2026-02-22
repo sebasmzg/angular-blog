@@ -1,30 +1,24 @@
 .fab-button {
-  // Posicionamiento
   position: fixed;
   bottom: 2rem;
   right: 2rem;
   z-index: 1000;
 
-  // Tamaño y Forma
   width: 56px;
   height: 56px;
-  border-radius: 16px; // Esquinas redondeadas modernas (Squircle) en vez de círculo
+  border-radius: 16px;
 
-  // Estética
   background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
   color: white;
   border: none;
   cursor: pointer;
 
-  // Sombra y Elevación
   box-shadow: 0 4px 14px 0 rgba(63, 81, 181, 0.39);
 
-  // Centrado de contenido
   display: flex;
   align-items: center;
   justify-content: center;
 
-  // Transiciones
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
   mat-icon {
@@ -40,7 +34,7 @@
     background: linear-gradient(135deg, #303f9f 0%, #3f51b5 100%);
 
     mat-icon {
-      transform: rotate(90deg); // Efecto visual al pasar el mouse
+      transform: rotate(90deg);
     }
   }
 
@@ -48,14 +42,12 @@
     transform: translateY(0) scale(0.95);
   }
 
-  // Soporte para cuando el botón está oculto (si usas animaciones de entrada)
   &.ng-hide {
     opacity: 0;
     transform: scale(0);
   }
 }
 
-// Ajuste para dispositivos móviles
 @media (max-width: 600px) {
   .fab-button {
     bottom: 1.5rem;

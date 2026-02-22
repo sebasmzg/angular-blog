@@ -1,23 +1,37 @@
 <div class="pagination">
-  <button
-    mat-button
-    [disabled]="currentPage === 1"
-    (click)="onPageChange(currentPage - 1)">
-    <mat-icon>chevron_left</mat-icon>
-  </button>
+  <div class="pagination__info">
+    {{ startItem }} - {{ endItem }} of {{ totalItems }}
+    <span class="pagination__current-page">(Page {{ currentPage }})</span>
+  </div>
 
-  <button
-    mat-button
-    *ngFor="let page of pageNumbers"
-    [class.pagination__active]="page === currentPage"
-    (click)="onPageChange(page)">
-    {{ page }}
-  </button>
+  <span class="pagination__spacer"></span>
 
-  <button
-    mat-button
-    [disabled]="currentPage === totalPages"
-    (click)="onPageChange(currentPage + 1)">
-    <mat-icon>chevron_right</mat-icon>
-  </button>
+  <div class="pagination__controls">
+    <button
+      mat-stroked-button
+      class="pagination__nav-btn"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <div class="pagination__numbers" *ngIf="totalPages > 1">
+       <button
+        mat-button
+        *ngFor="let page of pageNumbers"
+        class="pagination__number-btn"
+        [class.pagination__active]="page === currentPage"
+        (click)="onPageChange(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button
+      mat-stroked-button
+      class="pagination__nav-btn"
+      [disabled]="currentPage === totalPages"
+      (click)="onPageChange(currentPage + 1)">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
 </div>
