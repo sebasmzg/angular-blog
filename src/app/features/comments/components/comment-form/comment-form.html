@@ -3,17 +3,19 @@
     <mat-icon>info</mat-icon>
     <p>You must be logged in to post a comment.</p>
   </div>
+
   <div *ngIf="isAuthenticated" class="comment-form__container">
-    <h3 class="comment-form__title">Add New Comment:</h3>
+    <div class="comment-form__avatar">A</div>
     <app-dynamic-form
-      *ngIf="isAuthenticated"
       [fields]="commentFormFields"
-      [submitButtonText]="'Post Comment'"
+      [submitButtonText]="'Comentar'"
       [isSubmitting]="isSubmitting"
       (formSubmit)="onCommentSubmit($event)"
     >
       <div customActions class="comment-form__actions">
-        <button mat-button type="reset" [disabled]="isSubmitting">Cancel</button>
+        <button mat-button type="reset" class="btn-cancel" [disabled]="isSubmitting">
+          Cancel
+        </button>
       </div>
     </app-dynamic-form>
   </div>

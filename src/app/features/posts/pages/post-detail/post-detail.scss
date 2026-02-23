@@ -1,0 +1,79 @@
+.post-detail {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  &__back {
+    margin-bottom: 1.5rem !important;
+    color: #3f51b5 !important;
+    font-weight: 600 !important;
+  }
+
+  &__card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid #eef0f2;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    margin-bottom: 2rem;
+  }
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__author-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    background: #e8eaf6;
+    color: #3f51b5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  &__author-name {
+    display: block;
+    font-weight: 600;
+    color: #1a1a1b;
+  }
+
+  &__date {
+    font-size: 0.8rem;
+    color: #65676b;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: #050505;
+  }
+
+  &__body {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  &__comments-count {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  &__form-box {
+    background: white;
+    border: 1px solid #eef0f2;
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+  }
+}

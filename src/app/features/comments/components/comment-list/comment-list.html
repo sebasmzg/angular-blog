@@ -1,26 +1,27 @@
 <div class="comment-list">
-  <h2 class="comment-list__title">Comments</h2>
-  <!-- Loading State -->
   <div *ngIf="isLoading" class="comment-list__loading">
-    <mat-spinner diameter="40"></mat-spinner>
+    <mat-spinner diameter="30"></mat-spinner>
   </div>
-  <!-- Comments -->
+
   <div *ngIf="!isLoading && comments.length > 0" class="comment-list__items">
     <div *ngFor="let comment of comments" class="comment-card">
-      <!-- Header: User and Date -->
-      <div class="comment-card__header">
-        <span class="comment-card__user">{{ comment.user.email }}</span>
-        <span class="comment-card__date">{{ comment.created_at | date: 'dd/MM/yyyy HH:mm:ss' }}</span>
+      <div class="comment-card__avatar">
+        {{ comment.user.email[0] | uppercase }}
       </div>
-      <!-- Content -->
-      <div class="comment-card__content">
-        {{ comment.content }}
+
+      <div class="comment-card__main">
+        <div class="comment-card__header">
+          <span class="comment-card__user">{{ comment.user.email.split('@')[0] }}</span>
+          <span class="comment-card__tag" *ngIf="comment.user.is_staff">Desarrollo</span>
+          <span class="comment-card__date">
+            <mat-icon>access_time</mat-icon>
+            {{ comment.created_at | date: 'short' }}
+          </span>
+        </div>
+        <div class="comment-card__content">
+          {{ comment.content }}
+        </div>
       </div>
     </div>
-  </div>
-  <!-- Empty State -->
-  <div *ngIf="!isLoading && comments.length === 0" class="comment-list__empty">
-    <mat-icon>comment</mat-icon>
-    <p>No comments yet. Be the first to comment!</p>
   </div>
 </div>

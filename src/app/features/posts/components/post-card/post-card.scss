@@ -5,6 +5,7 @@
   margin-bottom: 20px;
   overflow: hidden;
   font-family: 'Roboto', sans-serif;
+  background-color: white;
 
   &__header {
     padding: 16px;
@@ -165,7 +166,7 @@
   .post-card__excerpt {
   ::ng-deep {
     .ql-container.ql-snow {
-      border: none !important; 
+      border: none !important;
       background: transparent !important;
     }
 
