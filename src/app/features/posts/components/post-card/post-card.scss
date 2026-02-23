@@ -161,6 +161,30 @@
       background-color: rgba(0, 0, 0, 0.05);
     }
   }
+
+  .post-card__excerpt {
+  ::ng-deep {
+    .ql-container.ql-snow {
+      border: none !important; 
+      background: transparent !important;
+    }
+
+    .ql-editor {
+      padding: 0 !important;
+      min-height: auto !important;
+      max-height: 80px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+
+      p {
+        color: #4a4a4a;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
 }
 
 .text-danger {

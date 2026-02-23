@@ -42,61 +42,62 @@ body {
   height: 100%;
 }
 
+/* Estilos globales para Quill Editor */
+.ql-toolbar.ql-snow {
+  border: 1px solid #e0e0e0 !important;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background-color: #f8f9fa;
+  padding: 8px 12px !important;
+  width: 100%;
+}
+
+.ql-container.ql-snow {
+  border: 1px solid #e0e0e0 !important;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  font-family: 'Roboto', sans-serif !important;
+  background-color: #fff;
+}
+
 .ql-editor {
-  padding: 0 !important;
-  font-size: 16px;
+  padding: 16px !important;
+  font-size: 15px;
   line-height: 1.6;
+  color: #333;
+  min-height: 200px;
 
-  // Asegurar que los estilos se apliquen
-  strong {
-    font-weight: bold;
-  }
-  em {
-    font-style: italic;
-  }
-  u {
-    text-decoration: underline;
-  }
-  s {
-    text-decoration: line-through;
+  &.ql-blank::before {
+    color: #b0b3b8 !important;
+    font-style: normal !important;
+    left: 16px !important;
   }
 
-  h1,
-  h2,
-  h3 {
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+
+  h1, h2, h3 {
     margin: 0.5em 0;
-  }
-
-  ul,
-  ol {
-    padding-left: 1.5em;
+    font-weight: 700;
+    color: #1a1a1b;
   }
 
   blockquote {
-    border-left: 4px solid #ccc;
-    margin: 0.5em 0;
-    padding-left: 1em;
-    color: #666;
+    border-left: 4px solid #3f51b5;
+    background: #f0f2f5;
+    margin: 1em 0;
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+    color: #444;
   }
 
   pre {
-    background: #f4f4f4;
-    padding: 0.5em;
-    border-radius: 4px;
-    overflow-x: auto;
-  }
-}
-
-// Para el excerpt en PostCard
-.post-card__excerpt {
-  .ql-container {
-    min-height: auto !important;
-    height: auto !important;
-  }
-
-  .ql-editor {
-    max-height: 100px;
-    overflow: hidden;
+    background: #282c34;
+    color: #abb2bf;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
   }
 }
 

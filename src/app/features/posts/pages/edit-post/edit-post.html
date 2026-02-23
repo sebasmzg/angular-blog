@@ -24,9 +24,9 @@
         [initialData]="initialFormData"
         [isAuthenticated]="(currentUser$ | async) !== null"
         [isSubmitting]="(isSubmitting$ | async) || false"
-        (formSubmit)="onSubmit($event)">
+        (formSubmit)="onSubmit($event)"
+        (cancel)="goBack()">
       </app-post-form>
-      <button mat-raised-button color="warn" (click)="goBack()">Cancel</button>
     </div>
   </ng-container>
 </div>

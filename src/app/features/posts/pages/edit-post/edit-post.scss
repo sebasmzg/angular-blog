@@ -1,45 +1,93 @@
 .edit-post {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  animation: fadeIn 0.5s ease-in-out;
+
   &__header {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
+
   &__back {
-    margin-bottom: 1rem;
+    align-self: flex-start;
+    color: #3f51b5 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    margin-left: -8px !important;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background-color: rgba(63, 81, 181, 0.05) !important;
+    }
   }
+
   &__title {
-    font-size: 2rem;
-    font-weight: 500;
+    font-size: 2.5rem;
+    font-weight: 850;
+    color: #1a1a1b;
+    letter-spacing: -1.5px;
     margin: 0;
-    color: #333;
+    line-height: 1.1;
   }
-  &__content {
-    background: #fff;
-    border-radius: 8px;
-    padding: 2rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
+
+  // Estados de Carga y Error
   &__loading,
   &__error {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 300px;
-    gap: 1rem;
-    mat-icon {
-      font-size: 4rem;
-      width: 4rem;
-      height: 4rem;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    p {
+      margin: 1.5rem 0;
+      color: #65676b;
+      font-size: 1.1rem;
     }
   }
+
+  &__error {
+    border-color: #ffcdd2;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
 }
-@media (max-width: 768px) {
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
   .edit-post {
-    padding: 1rem;
-    &__content {
-      padding: 1rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+
+    &__title {
+      font-size: 1.85rem;
     }
   }
 }

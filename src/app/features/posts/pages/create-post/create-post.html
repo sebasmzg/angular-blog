@@ -12,16 +12,17 @@
       [isAuthenticated]="(currentUser$ | async) !== null"
       [isSubmitting]="(isSubmitting$ | async) || false"
       (formSubmit)="onSubmit($event)"
-    >
+      (cancel)="goBack()"> <div customActions>
+        <button
+          mat-button
+          type="button"
+          class="post-form__cancel-btn"
+          (click)="onReset()"
+          [disabled]="(isSubmitting$ | async) || false">
+          <mat-icon>delete_sweep</mat-icon>
+          Clear
+        </button>
+      </div>
     </app-post-form>
-    <div class="create-post__actions">
-      <button
-        mat-button
-        type="button"
-        (click)="onReset()"
-        [disabled]="(isSubmitting$ | async) || false">
-        Cancel
-      </button>
-    </div>
   </div>
 </div>

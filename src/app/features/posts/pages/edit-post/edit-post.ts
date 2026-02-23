@@ -1,10 +1,11 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BehaviorSubject, Observable, Subject, takeUntil } from 'rxjs';
 import { CreatePostDTO, Post, User } from '../../../../core/models';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { PostForm } from '../../components/post-form/post-form';
 
 @Component({
   selector: 'app-edit-post',
@@ -18,6 +19,8 @@ export class EditPost implements OnInit, OnDestroy {
   isSubmitting$ = new BehaviorSubject<boolean>(false);
   error$ = new BehaviorSubject<string | null>(null);
   currentUser$: Observable<User | null>;
+
+  @ViewChild(PostForm) postForm!: PostForm;
 
   private destroy$ = new Subject<void>();
   private postId: number = 0;
@@ -125,6 +128,16 @@ export class EditPost implements OnInit, OnDestroy {
           );
         },
       });
+  }
+
+  onReset(): void {
+    this.postForm.resetForm();
+    const post = this.post$.value;
+    if (post) {
+      this.router.navigate(['/posts', post.id]);
+    } else {
+      this.router.navigate(['/posts']);
+    }
   }
 
   goBack(): void {

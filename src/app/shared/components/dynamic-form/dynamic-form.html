@@ -130,11 +130,12 @@
       <!-- <mat-icon *ngIf="!isSubmitting">send</mat-icon> -->
       <span>{{ isSubmitting ? 'Submitting...' : submitButtonText }}</span>
     </button>
+    <ng-content select="[customActions]"></ng-content>
   </div>
 
   <!-- <div class="form__actions">
     <button mat-button type="reset">Cancel</button>
   </div> -->
   <!-- Slot para acciones personalizadas -->
-  <ng-content select="[customActions]"></ng-content>
+
 </form>

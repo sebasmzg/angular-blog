@@ -5,14 +5,29 @@
     [submitButtonText]="submitButtonText"
     [isSubmitting]="isSubmitting"
     (formSubmit)="onSubmit($event)">
-    <!-- <div customActions class="post-form__actions">
-    <button
-      mat-button
-      type="reset"
-      [disabled]="isSubmitting">
-      Cancel
-    </button>
-  </div> -->
-  </app-dynamic-form>
+    <ng-container customActions>
 
+      <button
+        *ngIf="!initialData"
+        mat-button
+        type="button"
+        class="post-form__cancel-btn"
+        (click)="resetForm()"
+        [disabled]="isSubmitting">
+        <mat-icon>delete_sweep</mat-icon>
+        Clear
+      </button>
+
+      <button
+        *ngIf="initialData"
+        mat-button
+        type="button"
+        class="post-form__cancel-btn"
+        (click)="onCancelEdit()"
+        [disabled]="isSubmitting">
+        <mat-icon>cancel</mat-icon>
+        Cancel
+      </button>
+    </ng-container>
+  </app-dynamic-form>
 </div>

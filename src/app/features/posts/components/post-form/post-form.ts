@@ -1,7 +1,16 @@
-import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  OnChanges,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { CreatePostDTO, PermissionLevel, WritePermission } from '../../../../core/models';
 import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
 import { postForm } from '../../../../shared/components/dynamic-form/form.config';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-post-form',
@@ -14,12 +23,16 @@ export class PostForm implements OnChanges {
   @Input() isAuthenticated: boolean = false;
   @Input() isSubmitting: boolean = false;
 
+  @Output() cancel = new EventEmitter<void>();
   @Output() formSubmit = new EventEmitter<CreatePostDTO>();
+  @Output() formReset = new EventEmitter<void>();
 
   @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   postFormFields = postForm;
   submitButtonText = 'Publish';
+
+  constructor(private router: Router){}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && this.initialData) {
@@ -43,6 +56,12 @@ export class PostForm implements OnChanges {
   }
 
   resetForm(): void {
-    this.dynamicForm.resetForm();
+    if (confirm('Are you sure you want to reset the form? All changes will be lost.')) {
+      this.dynamicForm.resetForm();
+    }
+  }
+
+  onCancelEdit(): void {
+    this.cancel.emit();
   }
 }
