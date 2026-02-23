@@ -109,7 +109,15 @@ export class PostDetail implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          this.loadPost(post.id);
+          // this.loadPost(post.id);
+          const currentPost = this.post$.value;
+          if (currentPost) {
+          this.post$.next({
+            ...currentPost,
+            is_liked: !currentPost.is_liked,
+            likes_count: currentPost.is_liked ? currentPost.likes_count - 1 : currentPost.likes_count + 1,
+          });
+        }
         },
         error: (error) => {
           console.error('Error toggling like:', error);
@@ -126,10 +134,21 @@ export class PostDetail implements OnInit, OnDestroy {
       .createComment({ post: this.postId, content: content.trim() })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
+        next: (newComment: Comment) => {
           this.isSubmittingComment$.next(false);
-          this.loadComments(this.postId, 1);
-          this.loadPost(this.postId);
+
+          const currentComments = this.comments$.value || [];
+          this.comments$.next([newComment, ...currentComments]);
+
+          const currentPost= this.post$.value;
+          if (currentPost) {
+            this.post$.next({
+              ...currentPost,
+              comments_count: currentPost.comments_count + 1,
+            });
+          }
+
+          this.totalComments$.next(this.totalComments$.value + 1);
 
           if (this.commentForm) {
             this.commentForm.resetForm();

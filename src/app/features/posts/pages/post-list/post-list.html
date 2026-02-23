@@ -1,12 +1,33 @@
 <div class="post-list">
   <div class="post-list__header">
-    <h1 class="post-list__title">Posts</h1>>
+    <h1 class="post-list__title">Posts</h1>
+    >
   </div>
 
-  <div *ngIf="loading$ | async" class="post-list__loading">
-    <mat-spinner diameter="40"></mat-spinner>
-    <p>Loading posts...</p>
+  <div *ngIf="loading$ | async" class="post-list__grid">
+    <div *ngFor="let i of [1, 2, 3]" class="post-skeleton">
+      <div class="post-skeleton__header">
+        <div class="post-skeleton__avatar skeleton-pulse"></div>
+        <div class="post-skeleton__meta">
+          <div class="post-skeleton__line skeleton-pulse" style="width: 40%"></div>
+          <div class="post-skeleton__line skeleton-pulse" style="width: 20%"></div>
+        </div>
+      </div>
+      <div class="post-skeleton__body">
+        <div class="post-skeleton__line skeleton-pulse" style="width: 90%"></div>
+        <div class="post-skeleton__line skeleton-pulse" style="width: 70%"></div>
+        <div class="post-skeleton__line skeleton-pulse" style="width: 80%"></div>
+      </div>
+      <div class="post-skeleton__footer">
+        <div class="post-skeleton__action skeleton-pulse"></div>
+        <div class="post-skeleton__action skeleton-pulse"></div>
+      </div>
+    </div>
   </div>
+
+  <div *ngIf="(error$ | async) && !(loading$ | async)" class="post-list__error"></div>
+
+  <div *ngIf="!(loading$ | async) && !(error$ | async)" class="post-list__grid"></div>
 
   <div *ngIf="(error$ | async) && !(loading$ | async)" class="post-list__error">
     <mat-icon color="warn">error</mat-icon>
@@ -25,11 +46,15 @@
       (likesCountClick)="onLikesCountClick($event)"
       (comment)="onComment($event)"
       (edit)="onEdit($event)"
-      (delete)="onDelete($event)">
+      (delete)="onDelete($event)"
+    >
     </app-post-card>
   </div>
 
-  <div *ngIf="!(loading$ | async) && !(error$ | async) && (posts$ | async)?.length === 0" class="post-list__empty">
+  <div
+    *ngIf="!(loading$ | async) && !(error$ | async) && (posts$ | async)?.length === 0"
+    class="post-list__empty"
+  >
     <mat-icon>article</mat-icon>
     <h2>No posts found</h2>
     <p>There are no posts matching your search.</p>
@@ -41,13 +66,15 @@
     [totalItems]="totalPosts"
     [totalPages]="totalPages"
     [pageSize]="pageSize"
-    (pageChange)="onPageChange($event)">
+    (pageChange)="onPageChange($event)"
+  >
   </app-pagination>
 
   <app-fab-button
     icon="add"
     tooltip="Create New Post"
     [isVisible]="(currentUser$ | async) !== null"
-    (buttonClick)="onCreatePost()">
+    (buttonClick)="onCreatePost()"
+  >
   </app-fab-button>
 </div>
