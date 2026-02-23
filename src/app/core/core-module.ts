@@ -8,12 +8,13 @@ import { authInterceptor } from './interceptors/auth-interceptor';
 import { errorInterceptor } from './interceptors/error-interceptor';
 import { NotFound } from './pages/not-found/not-found';
 import { MatButtonModule } from '@angular/material/button';
+import { SharedModule } from '../shared/shared-module';
 
 @NgModule({
   declarations: [
     NotFound
   ],
-  imports: [CommonModule, MatButtonModule],
+  imports: [CommonModule, MatButtonModule, SharedModule],
   providers: [
     Auth,
     Api,

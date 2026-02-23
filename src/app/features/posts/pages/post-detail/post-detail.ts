@@ -100,6 +100,13 @@ export class PostDetail implements OnInit, OnDestroy {
       });
   }
 
+  private scrollToBottom(): void {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: 'smooth',
+    });
+  }
+
   onLikeToggle(): void {
     const post = this.post$.value;
     if (!post) return;
@@ -109,15 +116,16 @@ export class PostDetail implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response) => {
-          // this.loadPost(post.id);
           const currentPost = this.post$.value;
           if (currentPost) {
-          this.post$.next({
-            ...currentPost,
-            is_liked: !currentPost.is_liked,
-            likes_count: currentPost.is_liked ? currentPost.likes_count - 1 : currentPost.likes_count + 1,
-          });
-        }
+            this.post$.next({
+              ...currentPost,
+              is_liked: !currentPost.is_liked,
+              likes_count: currentPost.is_liked
+                ? currentPost.likes_count - 1
+                : currentPost.likes_count + 1,
+            });
+          }
         },
         error: (error) => {
           console.error('Error toggling like:', error);
@@ -137,10 +145,26 @@ export class PostDetail implements OnInit, OnDestroy {
         next: (newComment: Comment) => {
           this.isSubmittingComment$.next(false);
 
-          const currentComments = this.comments$.value || [];
-          this.comments$.next([newComment, ...currentComments]);
+          const currentTotal = this.totalComments$.value;
+          const newTotal = currentTotal + 1;
+          const pageSize = 5;
+          const lastPage = Math.ceil(newTotal / pageSize) || 1;
 
-          const currentPost= this.post$.value;
+          this.totalComments$.next(newTotal);
+          this.totalPages$.next(lastPage);
+
+          if (this.currentPage$.value === lastPage) {
+            const currentComments = this.comments$.value || [];
+            if (currentComments.length >= pageSize) {
+              this.loadComments(this.postId, lastPage);
+            } else {
+              this.comments$.next([...currentComments, newComment]);
+            }
+          } else {
+            this.loadComments(this.postId, lastPage);
+          }
+
+          const currentPost = this.post$.value;
           if (currentPost) {
             this.post$.next({
               ...currentPost,
@@ -159,12 +183,15 @@ export class PostDetail implements OnInit, OnDestroy {
           this.isSubmittingComment$.next(false);
         },
       });
+
   }
 
   onPageChange(page: number): void {
     if (this.postId) {
       this.loadComments(this.postId, page);
     }
+    const commentSection = document.getElementById('comments-start');
+    commentSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   goBack(): void {

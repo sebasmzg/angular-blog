@@ -13,7 +13,7 @@
       (formSubmit)="onCommentSubmit($event)"
     >
       <div customActions class="comment-form__actions">
-        <button mat-button type="reset" class="btn-cancel" [disabled]="isSubmitting">
+        <button mat-button type="button" (click)="onResetForm()" class="btn-cancel" [disabled]="isSubmitting">
           Cancel
         </button>
       </div>

@@ -22,6 +22,13 @@
     text-transform: uppercase;
   }
 
+  &__auth-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
   ::ng-deep {
     app-dynamic-form {
       flex: 1;
@@ -38,18 +45,17 @@
     .form__actions {
       margin-top: 12px;
       display: flex;
-      flex-direction: row-reverse; // Submit a la derecha
+      flex-direction: row-reverse;
       justify-content: flex-start;
       width: 100%;
       gap: 12px;
     }
 
-    // Estilo fiel a la imagen de referencia
     button[type="submit"].form__submit {
       height: 38px !important;
       padding: 0 20px !important;
       border-radius: 10px !important;
-      background-color: #3f51b5 !important; // Color lavanda de la referencia
+      background-color: #3f51b5 !important;
       color: white !important;
       font-weight: 500 !important;
       box-shadow: none !important;
@@ -76,7 +82,7 @@
     }
 
     .btn-cancel {
-      color: #3f51b5 !important; // Azul para que parezca un link/botón plano
+      color: #3f51b5 !important;
       font-size: 14px;
       font-weight: 500 !important;
       order: 2;
@@ -86,7 +92,6 @@
       }
     }
 
-    // Ajuste del textarea para que no tenga fondo gris
     .mat-mdc-form-field-focus-overlay {
       background-color: transparent !important;
     }

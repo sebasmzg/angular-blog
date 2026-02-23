@@ -6,7 +6,7 @@
 
   <div *ngIf="isLoadingPost$ | async" class="post-detail__state">
     <mat-spinner diameter="50"></mat-spinner>
-    <p>Cargando publicación...</p>
+    <p>Loading post...</p>
   </div>
 
   <div *ngIf="post$ | async as post" class="post-detail__container">
@@ -17,7 +17,7 @@
           <div class="post-detail__avatar">{{ post.author.email[0] | uppercase }}</div>
           <div class="post-detail__meta">
             <span class="post-detail__author-name">{{ post.author.email }}</span>
-            <span class="post-detail__date">hace {{ post.created_at | date: 'short' }}</span>
+            <span class="post-detail__date">{{ post.created_at | date: 'short' }}</span>
           </div>
         </div>
       </div>
@@ -39,9 +39,9 @@
       </div>
     </article>
 
-    <div class="post-detail__comments-section">
+    <div class="post-detail__comments-section" id="comments-start">
       <h3 class="post-detail__comments-count">
-        Comentarios ({{ (totalComments$ | async) || 0 }})
+        Coments ({{ (totalComments$ | async) || 0 }})
       </h3>
 
       <div class="post-detail__form-box">
@@ -54,9 +54,9 @@
       </div>
 
       <div class="post-detail__list-container">
+        <mat-progress-bar mode="indeterminate" *ngIf="isLoadingComments$ | async"></mat-progress-bar>
         <app-comment-list
-          [comments]="(comments$ | async) || []"
-          [isLoading]="(isLoadingComments$ | async) || false">
+          [comments]="(comments$ | async) || []">
         </app-comment-list>
 
         <app-pagination

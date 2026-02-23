@@ -10,4 +10,8 @@ import { Comment } from '../../../../core/models';
 export class CommentList {
   @Input() comments: Comment[] = [];
   @Input() isLoading: boolean = false;
+
+  trackByCommentId(index: number, comment: Comment): number {
+  return comment.id;
+}
 }

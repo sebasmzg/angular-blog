@@ -64,7 +64,6 @@ export class DynamicForm implements OnInit, OnChanges {
         initialValue = this.initialData[field.name];
       } else if (field.options) {
         const selectedOption = field.options.find((option) => option.selected);
-
         if (selectedOption) {
           initialValue = selectedOption.value;
         }

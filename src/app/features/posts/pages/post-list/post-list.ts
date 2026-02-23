@@ -1,4 +1,4 @@
-import {  Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import {
   BehaviorSubject,
@@ -18,6 +18,7 @@ import { Auth } from '../../../../core/services';
 import { LikeService } from '../../../likes/services/likes';
 import { MatDialog } from '@angular/material/dialog';
 import { LikesList } from '../../../likes/components/likes-list/likes-list';
+import { Notification } from '../../../../core/services/notification';
 
 @Component({
   selector: 'app-post-list',
@@ -46,6 +47,7 @@ export class PostList implements OnInit, OnDestroy {
 
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
+    private notification: Notification,
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
@@ -62,15 +64,17 @@ export class PostList implements OnInit, OnDestroy {
   }
 
   private setupAuthListener(): void {
-    this.authService.currentUser$.pipe(
-      distinctUntilChanged((prev, curr)=>{
-        return (prev == null && curr == null) || (prev !== null && curr !== null);
-      }),
-      takeUntil(this.destroy$)
-    ).subscribe(()=>{
-      this.currentPage$.next(1);
-      this.loadPosts(this.searchControl.value || undefined);
-    })
+    this.authService.currentUser$
+      .pipe(
+        distinctUntilChanged((prev, curr) => {
+          return (prev == null && curr == null) || (prev !== null && curr !== null);
+        }),
+        takeUntil(this.destroy$),
+      )
+      .subscribe(() => {
+        this.currentPage$.next(1);
+        this.loadPosts(this.searchControl.value || undefined);
+      });
   }
 
   private setupSearch(): void {
@@ -86,21 +90,21 @@ export class PostList implements OnInit, OnDestroy {
     this.loading$.next(true);
     this.error$.next(null);
     setTimeout(() => {
-    this.postsService
-      .getPosts(this.currentPage$.value, this.pageSize, search)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (response: PostListResponse) => {
-          this.posts$.next(response.results);
-          this.totalPosts$.next(response.count);
-          this.loading$.next(false);
-        },
-        error: (err) => {
-          this.error$.next('Error loading posts. Please try again.');
-          this.loading$.next(false);
-          console.error('Error loading posts:', err);
-        },
-      });
+      this.postsService
+        .getPosts(this.currentPage$.value, this.pageSize, search)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (response: PostListResponse) => {
+            this.posts$.next(response.results);
+            this.totalPosts$.next(response.count);
+            this.loading$.next(false);
+          },
+          error: (err) => {
+            this.error$.next('Error loading posts. Please try again.');
+            this.loading$.next(false);
+            console.error('Error loading posts:', err);
+          },
+        });
     }, 250);
   }
 
@@ -150,14 +154,6 @@ export class PostList implements OnInit, OnDestroy {
   }
 
   onLikesCountClick(postId: number): void {
-    // if (!this.authService.isAuthenticated()) {
-    //   this.snackBar.open('You must be logged in to see likes list.', 'Close', {
-    //     duration: 3000,
-    //     horizontalPosition: 'center',
-    //     verticalPosition: 'top',
-    //   });
-    //   return;
-    // }
     this.dialog.open(LikesList, {
       width: '500px',
       data: { postId },
@@ -177,20 +173,24 @@ export class PostList implements OnInit, OnDestroy {
   }
 
   onDelete(postId: number): void {
-    if (confirm('¿Are you sure you want to delete this post?')) {
-      this.postsService
-        .deletePost(postId)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: () => {
-            this.loadPosts(this.searchControl.value || undefined);
-          },
-          error: (err) => {
-            this.error$.next('Error deleting post. Please try again.');
-            console.error('Error deleting post:', err);
-          },
-        });
-    }
+    this.notification
+      .confirm('Are you sure you want to delete this post?', 'This action cannot be undone.')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.postsService
+            .deletePost(postId)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: () => {
+                this.loadPosts(this.searchControl.value || undefined);
+              },
+              error: (err) => {
+                this.error$.next('Error deleting post. Please try again.');
+                console.error('Error deleting post:', err);
+              },
+            });
+        }
+      });
   }
 
   canEditPost(post: Post): boolean {
@@ -199,7 +199,8 @@ export class PostList implements OnInit, OnDestroy {
 
     if (post.author.id === currentUser.id || currentUser.is_staff) return true;
 
-    if(post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id) return true;
+    if (post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id)
+      return true;
 
     return false;
   }
@@ -210,7 +211,8 @@ export class PostList implements OnInit, OnDestroy {
 
     if (post.author.id === currentUser.id || currentUser.is_staff) return true;
 
-    if(post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id) return true;
+    if (post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id)
+      return true;
 
     return false;
   }

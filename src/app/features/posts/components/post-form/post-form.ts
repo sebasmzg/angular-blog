@@ -11,6 +11,7 @@ import { CreatePostDTO, PermissionLevel, WritePermission } from '../../../../cor
 import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
 import { postForm } from '../../../../shared/components/dynamic-form/form.config';
 import { Router } from '@angular/router';
+import { Notification } from '../../../../core/services/notification';
 
 @Component({
   selector: 'app-post-form',
@@ -32,7 +33,10 @@ export class PostForm implements OnChanges {
   postFormFields = postForm;
   submitButtonText = 'Publish';
 
-  constructor(private router: Router){}
+  constructor(
+    private router: Router,
+    private notification: Notification,
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['initialData'] && this.initialData) {
@@ -56,12 +60,21 @@ export class PostForm implements OnChanges {
   }
 
   resetForm(): void {
-    if (confirm('Are you sure you want to reset the form? All changes will be lost.')) {
-      this.dynamicForm.resetForm();
-    }
+    this.notification
+      .confirm('Reset Form', 'Are you sure you want to reset the form? All changes will be lost.')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.dynamicForm.resetForm();
+        }
+      });
   }
-
   onCancelEdit(): void {
-    this.cancel.emit();
+    this.notification
+      .confirm('Cancel Edit', 'Are you sure you want to cancel? All changes will be lost.')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.cancel.emit();
+        }
+      });
   }
 }

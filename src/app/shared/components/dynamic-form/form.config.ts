@@ -1,5 +1,6 @@
 import { Validators } from "@angular/forms";
 import { FieldConfig, Fieldtype } from "../../models";
+import { min } from "rxjs";
 
 export const registerForm: FieldConfig[] = [
   {
@@ -21,7 +22,10 @@ export const registerForm: FieldConfig[] = [
     label: 'Confirm Password',
     type: Fieldtype.Password,
     required: true,
-    placeholder: 'Confirm your password'
+    placeholder: 'Confirm your password',
+    validators: [
+      Validators.minLength(8)
+    ]
   }
 ]
 
@@ -38,7 +42,10 @@ export const loginForm: FieldConfig[] = [
     label: 'Password',
     type: Fieldtype.Password,
     required: true,
-    placeholder: 'Enter your password'
+    placeholder: 'Enter your password',
+    validators: [
+      Validators.minLength(8)
+    ]
   }
 ]
 
@@ -62,7 +69,11 @@ export const postForm: FieldConfig[] = [
     label: 'Title',
     type: Fieldtype.Text,
     required: true,
-    placeholder: 'Enter post title'
+    placeholder: 'Enter post title',
+    validators: [
+      Validators.minLength(1),
+      Validators.maxLength(100)
+    ]
   },
   {
     name: 'content',

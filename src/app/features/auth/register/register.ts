@@ -7,6 +7,7 @@ import { RegisterRequest } from '../../../core/models';
 import { ValidatorFn } from '@angular/forms';
 import { passwordMatchValidator } from '../../../shared/validators/password-match.validator';
 import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-register',
@@ -25,6 +26,7 @@ export class Register implements AfterViewInit {
   constructor(
     private authService: Auth,
     private router: Router,
+    private snackBar: MatSnackBar
   ) {}
 
   ngAfterViewInit(): void {
@@ -44,6 +46,11 @@ export class Register implements AfterViewInit {
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.loading = false;
+        this.snackBar.open('Registration successful!' ,'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
         this.router.navigate(['/auth/login']);
       },
       error: (error) => {

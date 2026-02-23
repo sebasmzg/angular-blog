@@ -24,6 +24,7 @@ import { QuillModule } from 'ngx-quill'
 import {MatMenuModule} from '@angular/material/menu';
 import {MatChipsModule} from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @NgModule({
   declarations: [PostCard, PostList, PostDetail, CreatePost, EditPost, PostForm],
@@ -39,6 +40,7 @@ import { MatDividerModule } from '@angular/material/divider';
     MatChipsModule,
     MatCardModule,
     MatDividerModule,
+    MatProgressBarModule,
     ReactiveFormsModule,
     MatInputModule,
     MatSelectModule,

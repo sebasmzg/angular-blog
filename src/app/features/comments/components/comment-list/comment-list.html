@@ -4,7 +4,7 @@
   </div>
 
   <div *ngIf="!isLoading && comments.length > 0" class="comment-list__items">
-    <div *ngFor="let comment of comments" class="comment-card">
+    <div *ngFor="let comment of comments; trackBy: trackByCommentId" class="comment-card">
       <div class="comment-card__avatar">
         {{ comment.user.email[0] | uppercase }}
       </div>
@@ -12,7 +12,6 @@
       <div class="comment-card__main">
         <div class="comment-card__header">
           <span class="comment-card__user">{{ comment.user.email.split('@')[0] }}</span>
-          <span class="comment-card__tag" *ngIf="comment.user.is_staff">Desarrollo</span>
           <span class="comment-card__date">
             <mat-icon>access_time</mat-icon>
             {{ comment.created_at | date: 'short' }}

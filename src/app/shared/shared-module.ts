@@ -19,9 +19,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FabButton } from './components/fab-button/fab-button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { QuillModule } from 'ngx-quill';
+import { ConfirmDialog } from './components/confirm-dialog/confirm-dialog';
 
 @NgModule({
-  declarations: [DynamicForm, Pagination, Navbar, FabButton],
+  declarations: [DynamicForm, Pagination, Navbar, FabButton, ConfirmDialog],
   imports: [
     CommonModule,
     RouterModule,
@@ -71,7 +72,8 @@ import { QuillModule } from 'ngx-quill';
     MatDialogModule,
     MatProgressSpinnerModule,
     MatTooltipModule,
-    QuillModule
+    QuillModule,
+    ConfirmDialog
   ],
 })
 export class SharedModule {}

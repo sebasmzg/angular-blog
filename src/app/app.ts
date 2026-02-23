@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { Auth } from './core/services';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { finalize, Observable } from 'rxjs';
 import { User } from './core/models';
+import { Notification } from './core/services/notification';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +18,7 @@ export class App {
   constructor(
     private authService: Auth,
     private router: Router,
-    private snackBar: MatSnackBar,
+    private notification: Notification,
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
@@ -26,23 +26,26 @@ export class App {
   onLogout(): void {
     if (this.isLoggingOut) return;
 
-    const snackBarRef = this.snackBar.open('Are you sure you want to logout?', 'Confirm', {
-      duration: 5000,
-      horizontalPosition: 'center',
-      verticalPosition: 'top',
-    });
-    snackBarRef.onAction().subscribe(() => {
-      this.authService
-        .logout()
-        .pipe(finalize(() => (this.isLoggingOut = false)))
-        .subscribe({
-          next: () => {
-            this.router.navigate(['/posts']);
-          },
-          error: () => {
-            this.router.navigate(['/posts']);
-          },
-        });
-    });
+    this.notification
+      .confirm('Logout', 'Are you sure you want to logout?')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.executeLogout();
+        }
+      });
+  }
+
+  private executeLogout(): void {
+    this.authService
+      .logout()
+      .pipe(finalize(() => (this.isLoggingOut = false)))
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/posts']);
+        },
+        error: () => {
+          this.router.navigate(['/posts']);
+        },
+      });
   }
 }

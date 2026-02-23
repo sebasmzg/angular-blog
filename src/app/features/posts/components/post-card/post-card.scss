@@ -37,7 +37,7 @@
   }
 
   &__author-name {
-    font-weight: 600;
+    font-weight: 500;
     color: #1a1a1b;
     font-size: 1.3rem;
   }
@@ -79,7 +79,6 @@
       height: 24px !important;
       min-height: 20px !important;
       padding: 0 6px !important;
-      border-radius: 4px !important;
       border: none !important;
 
       mat-icon {
@@ -98,16 +97,13 @@
       }
     }
     &--public {
-      background-color: #e6f4ea !important;
-      color: #1e8e3e !important;
+      background-color: #1e8e3e20 !important;
     }
     &--team {
-      background-color: #f3e5f5 !important;
-      color: #7b1fa2 !important;
+      background-color: #7b1fa220 !important;
     }
     &--author {
-      background-color: #feefe3 !important;
-      color: #d93025 !important;
+      background-color: #d9302520 !important;
     }
   }
 
@@ -143,6 +139,11 @@
     ::ng-deep .ql-editor {
       padding: 0;
     }
+  }
+
+  &__show-more-btn {
+    margin-top: 8px;
+    color: #1976d2;
   }
 
   &__actions {

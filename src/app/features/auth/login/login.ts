@@ -4,6 +4,7 @@ import { loginForm } from '../../../shared/components/dynamic-form/form.config';
 import { Auth } from '../../../core/services';
 import { Router } from '@angular/router';
 import { LoginRequest } from '../../../core/models';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +19,8 @@ export class Login {
 
   constructor(
     private authService: Auth,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar
   ) { }
 
   onFormSubmit(formData: any): void {
@@ -33,7 +35,13 @@ export class Login {
     this.authService.login(loginData).subscribe({
       next: (response)=> {
         this.loading = false;
+        this.snackBar.open(`Welcome ${response.user.email.slice(0, response.user.email.indexOf('@'))}!` ,'Close', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
         this.router.navigate(['/posts']);
+
       },
       error: (error) => {
         console.error('Login failed:', error);

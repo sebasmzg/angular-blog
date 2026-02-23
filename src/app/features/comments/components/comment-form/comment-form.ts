@@ -1,10 +1,19 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild, viewChild } from '@angular/core';
-import { FieldConfig } from '../../../../shared/models';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  ViewChild,
+  viewChild,
+} from '@angular/core';
 import { commentForm } from '../../../../shared/components/dynamic-form/form.config';
 import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
 import { Observable } from 'rxjs';
 import { User } from '../../../../core/models';
 import { Auth } from '../../../../core/services';
+import { Notification } from '../../../../core/services/notification';
 
 @Component({
   selector: 'app-comment-form',
@@ -12,7 +21,7 @@ import { Auth } from '../../../../core/services';
   templateUrl: './comment-form.html',
   styleUrl: './comment-form.scss',
 })
-export class CommentForm implements OnChanges{
+export class CommentForm implements OnChanges {
   @Input() postId!: number;
   @Input() isAuthenticated: boolean = false;
   @Input() isSubmitting: boolean = false;
@@ -26,6 +35,7 @@ export class CommentForm implements OnChanges{
 
   constructor(
     private authService: Auth,
+    private notification: Notification,
   ) {
     this.currentUser$ = new Observable<User | null>();
   }
@@ -35,7 +45,11 @@ export class CommentForm implements OnChanges{
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['isSubmitting'] && !changes['isSubmitting'].currentValue && changes['isSubmitting'].previousValue) {
+    if (
+      changes['isSubmitting'] &&
+      !changes['isSubmitting'].currentValue &&
+      changes['isSubmitting'].previousValue
+    ) {
       this.resetForm();
     }
   }
@@ -44,10 +58,30 @@ export class CommentForm implements OnChanges{
     const content = formValue.content?.trim();
     if (content) {
       this.commentSubmitted.emit(content);
+      this.notification.show('Comment submitted successfully!', 'success');
     }
   }
 
   resetForm(): void {
     this.dynamicForm.resetForm();
+  }
+
+  onResetForm(): void {
+    const commentContent = this.dynamicForm.form.get('content')?.value;
+    const isFormEmpty = !commentContent || commentContent.trim().length === 0;
+    if (isFormEmpty) {
+      this.resetForm();
+
+    } else {
+      this.notification
+      .confirm('Are you sure you want to clear the comment?', 'This action cannot be undone.')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.resetForm();
+        }
+      });
+    }
+
+
   }
 }
