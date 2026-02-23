@@ -5,10 +5,10 @@
   </div>
 
   <div *ngIf="isAuthenticated" class="comment-form__container">
-    <div class="comment-form__avatar">A</div>
+    <div class="comment-form__avatar">{{ currentUser?.email?.charAt(0)?.toUpperCase() || 'U' }}</div>
     <app-dynamic-form
       [fields]="commentFormFields"
-      [submitButtonText]="'Comentar'"
+      [submitButtonText]="'Comment'"
       [isSubmitting]="isSubmitting"
       (formSubmit)="onCommentSubmit($event)"
     >

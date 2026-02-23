@@ -9,7 +9,7 @@ import { LoginRequest } from '../../../core/models';
   selector: 'app-login',
   standalone: false,
   templateUrl: './login.html',
-  styleUrl: './login.scss',
+  styleUrl: './../auth.scss',
 })
 export class Login {
   formFields: FieldConfig[] = loginForm;

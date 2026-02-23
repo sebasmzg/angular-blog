@@ -1,5 +1,5 @@
 <mat-card class="post-card" [ngClass]="'post-card--' + post.read_permission">
-  <!-- Header: Autor y Fecha -->
+  
   <mat-card-header class="post-card__header">
     <div mat-card-avatar class="post-card__avatar">
       {{ post.author.email | slice: 0 : 1 | uppercase }}
@@ -17,27 +17,9 @@
         </div>
       </div>
     </div>
-    <!-- <mat-card-title class="post-card__title" (click)="onShowMore()">{{
-      post.title
-    }}</mat-card-title>
-    <mat-card-subtitle class="post-card__subtitle">
-      <span class="post-card__author">{{ post.author.email }}</span>
-      <span class="post-card__separator">•</span>
-      <span class="post-card__team">{{ post.author.team.name }}</span>
-      <span class="post-card__separator">•</span>
-      <span class="post-card__date">{{ post.created_at | date: 'short' }}</span>
-    </mat-card-subtitle> -->
-    <!-- Spacer -->
+
     <span class="post-card__spacer"></span>
 
-    <!-- Badge de Permisos -->
-    <!-- <div
-      class="post-card__permission-badge"
-      [ngClass]="'post-card__permission-badge--' + post.read_permission"
-    >
-      <span>Read: {{ post.read_permission | titlecase }}</span>
-      <span>Write: {{ post.write_permission | titlecase }}</span>
-    </div> -->
     <span class="post-card__spacer"></span>
 
     <button *ngIf="canEdit" mat-icon-button [matMenuTriggerFor]="menu" class="post-card__menu-trigger" aria-label="Post options">

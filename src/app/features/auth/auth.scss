@@ -1,0 +1,85 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px); // Ajusta según el alto de tu navbar
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef0f2;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1a1a1b;
+    margin-bottom: 0.5rem;
+  }
+
+  &__subtitle {
+    color: #65676b;
+    font-size: 0.9rem;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff1f0;
+    border: 1px solid #ffccc7;
+    color: #f5222d;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #65676b;
+
+    a {
+      color: #3f51b5;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // Ajustes específicos para el dynamic form dentro de auth
+  ::ng-deep {
+    .form__submit {
+      width: 100% !important; // Botón de ancho completo para auth
+      height: 48px !important;
+      margin-top: 1rem;
+      font-size: 1rem !important;
+    }
+
+    .form__actions {
+      flex-direction: column; // Apila botones si hubiera más
+    }
+  }
+}

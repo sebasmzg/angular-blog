@@ -1,25 +1,26 @@
-<div class="register">
-  <div class="register__container">
-    <h1 class="register__title">Sign up</h1>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-card__header">
+      <h1 class="auth-card__title">Sign up</h1>
+      <p class="auth-card__subtitle">Join the best Avanzatech blog</p>
+    </div>
 
-    <div class="register__error" *ngIf="errorMessage">
-      <mat-error>{{ errorMessage }}</mat-error>
+    <div class="auth-card__error" *ngIf="errorMessage">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
     </div>
 
     <app-dynamic-form
       #dynamicForm
       [fields]="formFields"
-      [title]="'register'"
       [formValidators]="formValidators"
+      [submitButtonText]="'Create Account'"
+      [isSubmitting]="loading"
       (formSubmit)="onFormSubmit($event)"
     ></app-dynamic-form>
 
-    <div class="register__loading" *ngIf="loading">
-      <p>Signing up...</p>
-    </div>
-
-    <div class="register__footer">
-      <p>Already have an account? <a routerLink="/auth/login">Sign In</a></p>
+    <div class="auth-card__footer">
+      <p>Already have an account? <a routerLink="/auth/login">Sign in</a></p>
     </div>
   </div>
 </div>

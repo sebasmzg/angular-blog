@@ -1,28 +1,19 @@
 <div class="post-list">
   <div class="post-list__header">
-    <h1 class="post-list__title">Posts</h1>
-    <!-- Search -->
-    <!-- <mat-form-field appearance="outline" class="post-list__search">
-      <mat-label>Search posts...</mat-label>
-      <input matInput [formControl]="searchControl" placeholder="Type to search...">
-      <mat-icon matPrefix>search</mat-icon>
-    </mat-form-field> -->
+    <h1 class="post-list__title">Posts</h1>>
   </div>
 
-  <!-- Loading State -->
   <div *ngIf="loading$ | async" class="post-list__loading">
     <mat-spinner diameter="40"></mat-spinner>
     <p>Loading posts...</p>
   </div>
 
-  <!---Error State -->
   <div *ngIf="(error$ | async) && !(loading$ | async)" class="post-list__error">
     <mat-icon color="warn">error</mat-icon>
     <p>{{ error$ | async }}</p>
     <button (click)="loadPosts()">Retry</button>
   </div>
 
-  <!-- Posts Grid -->
   <div *ngIf="!(loading$ | async) && !(error$ | async)" class="post-list__grid">
     <app-post-card
       *ngFor="let post of posts$ | async"
@@ -38,14 +29,12 @@
     </app-post-card>
   </div>
 
-  <!-- Empty State -->
   <div *ngIf="!(loading$ | async) && !(error$ | async) && (posts$ | async)?.length === 0" class="post-list__empty">
     <mat-icon>article</mat-icon>
     <h2>No posts found</h2>
     <p>There are no posts matching your search.</p>
   </div>
 
-  <!-- Pagination -->
   <app-pagination
     *ngIf="totalPosts > pageSize"
     [currentPage]="currentPage"

@@ -1,5 +1,5 @@
 .navbar {
-  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.5) !important;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #eee;
   position: sticky;
@@ -33,7 +33,6 @@
 
     mat-icon {
       color: #3f51b5;
-      font-weight: bold;
     }
 
     span span {

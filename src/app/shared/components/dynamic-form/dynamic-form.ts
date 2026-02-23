@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  OnChanges,
+  SimpleChanges,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { FieldConfig, Fieldtype } from '../../models';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { getFormError } from '../../utils/form-errors.util';
@@ -19,6 +28,8 @@ export class DynamicForm implements OnInit, OnChanges {
   @Input() initialData: any = null;
 
   @Output() formSubmit = new EventEmitter<any>();
+
+  passwordVisible: { [key: string]: boolean } = {};
 
   form!: FormGroup;
   fieldTypes = Fieldtype;
@@ -41,7 +52,7 @@ export class DynamicForm implements OnInit, OnChanges {
     this.fields.forEach((field) => {
       const validators = field.required ? [Validators.required] : [];
 
-      if (field.type == 'email') validators.push(Validators.email);
+      if (field.type == Fieldtype.Email) validators.push(Validators.email);
 
       if (field.validators) {
         validators.push(...field.validators!);
@@ -84,5 +95,15 @@ export class DynamicForm implements OnInit, OnChanges {
 
   resetForm(): void {
     this.form.reset();
+  }
+
+  togglePasswordVisibility(fieldName: string, event: MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.passwordVisible[fieldName] = !this.passwordVisible[fieldName];
+  }
+
+  getPasswordType(fieldName: string): string {
+    return this.passwordVisible[fieldName] ? 'text' : 'password';
   }
 }

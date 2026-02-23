@@ -2,6 +2,9 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewC
 import { FieldConfig } from '../../../../shared/models';
 import { commentForm } from '../../../../shared/components/dynamic-form/form.config';
 import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
+import { Observable } from 'rxjs';
+import { User } from '../../../../core/models';
+import { Auth } from '../../../../core/services';
 
 @Component({
   selector: 'app-comment-form',
@@ -13,13 +16,23 @@ export class CommentForm implements OnChanges{
   @Input() postId!: number;
   @Input() isAuthenticated: boolean = false;
   @Input() isSubmitting: boolean = false;
-  @Input() userEmail: string = '';
+  currentUser$: Observable<User | null>;
 
   @Output() commentSubmitted = new EventEmitter<string>();
 
   @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
 
   commentFormFields = commentForm;
+
+  constructor(
+    private authService: Auth,
+  ) {
+    this.currentUser$ = new Observable<User | null>();
+  }
+
+  get currentUser(): User | null {
+    return this.authService.getCurrentUser();
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isSubmitting'] && !changes['isSubmitting'].currentValue && changes['isSubmitting'].previousValue) {

@@ -12,7 +12,7 @@ import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-for
   selector: 'app-register',
   standalone: false,
   templateUrl: './register.html',
-  styleUrl: './register.scss',
+  styleUrl: './../auth.scss',
 })
 export class Register implements AfterViewInit {
   @ViewChild('dynamicForm') dynamicForm!: DynamicForm;
