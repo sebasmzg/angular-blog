@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { FieldConfig } from '../../../shared/models';
 import { loginForm } from '../../../shared/components/dynamic-form/form.config';
 import { Auth } from '../../../core/services';
 import { Router } from '@angular/router';
 import { LoginRequest } from '../../../core/models';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
 
 @Component({
   selector: 'app-login',
@@ -17,11 +18,13 @@ export class Login {
   loading = false;
   errorMessage = '';
 
+  @ViewChild(DynamicForm) dynamicForm!: DynamicForm;
+
   constructor(
     private authService: Auth,
     private router: Router,
-    private snackBar: MatSnackBar
-  ) { }
+    private snackBar: MatSnackBar,
+  ) {}
 
   onFormSubmit(formData: any): void {
     this.loading = true;
@@ -29,25 +32,40 @@ export class Login {
 
     const loginData: LoginRequest = {
       email: formData.email,
-      password: formData.password
+      password: formData.password,
     };
 
     this.authService.login(loginData).subscribe({
-      next: (response)=> {
+      next: (response) => {
         this.loading = false;
-        this.snackBar.open(`Welcome ${response.user.email.slice(0, response.user.email.indexOf('@'))}!` ,'Close', {
-          duration: 5000,
-          horizontalPosition: 'center',
-          verticalPosition: 'top',
-        });
+        this.snackBar.open(
+          `Welcome ${response.user.email.slice(0, response.user.email.indexOf('@'))}!`,
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          },
+        );
         this.router.navigate(['/posts']);
-
       },
       error: (error) => {
         console.error('Login failed:', error);
         this.loading = false;
-        this.errorMessage =  error.error?.message || 'Login failed. Please check your credentials and try again.';
-      }
-    })
+        if (error.status === 400 && typeof error.error === 'object') {
+          this.mapServerErrors(error.error);
+        }
+      },
+    });
+  }
+
+  private mapServerErrors(errors: any) {
+    const errorMap: Record<string, string> = {};
+
+    Object.keys(errors).forEach((key) => {
+      errorMap[key] = Array.isArray(errors[key]) ? errors[key][0] : errors[key];
+    });
+
+    this.dynamicForm.setExternalErrors(errorMap);
   }
 }

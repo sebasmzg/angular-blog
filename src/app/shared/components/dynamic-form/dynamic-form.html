@@ -31,7 +31,11 @@
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field *ngIf="field.type === fieldTypes.Password" appearance="outline" class="full-width">
+      <mat-form-field
+        *ngIf="field.type === fieldTypes.Password"
+        appearance="outline"
+        class="full-width"
+      >
         <mat-label>{{ field.label }}</mat-label>
         <input
           matInput
@@ -117,5 +121,11 @@
       <span>{{ isSubmitting ? '' : submitButtonText }}</span>
     </button>
     <ng-content select="[customActions]"></ng-content>
+  </div>
+
+  <div class="form__global-error" *ngIf="form.invalid && form.errors">
+    <mat-error>
+      {{ getFormGroupError() }}
+    </mat-error>
   </div>
 </form>

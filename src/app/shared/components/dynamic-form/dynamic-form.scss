@@ -47,7 +47,7 @@
       width: 32px;
       height: 32px;
       padding: 4px;
-      color: #65676b; 
+      color: #65676b;
     }
   }
   }
@@ -96,6 +96,22 @@
   &__spinner {
     margin-right: 8px;
   }
+}
+
+.form__global-error {
+  margin-top: 1rem;
+  padding: 10px;
+  background-color: #fff1f0;
+  border: 1px solid #ffccc7;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.error-text {
+  color: #f44336;
+  font-size: 12px;
+  margin-top: -10px; 
+  margin-bottom: 10px;
 }
 
 :host-context(.comment-form) {

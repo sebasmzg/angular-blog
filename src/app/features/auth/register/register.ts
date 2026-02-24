@@ -56,9 +56,20 @@ export class Register implements AfterViewInit {
       error: (error) => {
         console.error('Registration failed:', error);
         this.loading = false;
-        this.errorMessage =
-          error.error?.message || 'Registration failed. Please check your details and try again.';
+        if (error.status === 400 && typeof error.error === 'object') {
+          this.mapServerErrors(error.error);
+        }
       }
     });
+  }
+
+  private mapServerErrors(errors: any) {
+    const errorMap: Record<string, string> = {};
+
+    Object.keys(errors).forEach((key) => {
+      errorMap[key] = Array.isArray(errors[key]) ? errors[key][0] : errors[key];
+    });
+
+    this.dynamicForm.setExternalErrors(errorMap);
   }
 }

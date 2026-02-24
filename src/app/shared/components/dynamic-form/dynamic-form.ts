@@ -92,6 +92,25 @@ export class DynamicForm implements OnInit, OnChanges {
     return getFormError(control);
   }
 
+  getFormGroupError(): string {
+    if (!this.form || !this.form.errors) return '';
+    return getFormError(this.form);
+  }
+
+  /**
+   *Allows setting external errors on form controls, such as those returned from an API after submission.
+   * @param errorMap Example input: { email: 'Email already in use', password: 'Password is too weak' }
+   */
+  setExternalErrors(errorMap: { [key: string]: string }): void {
+    Object.keys(errorMap).forEach((fieldName) => {
+      const control = this.form.get(fieldName);
+      if (control) {
+        control.setErrors({ serverError: errorMap[fieldName] });
+        control.markAsTouched();
+      }
+    });
+  }
+
   resetForm(): void {
     this.form.reset();
   }
