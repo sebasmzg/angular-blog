@@ -13,7 +13,9 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       let errorMessage = 'An unexpected error ocurred.';
-
+      if (error.status === 400 && req.url.includes('/login')) {
+        return throwError(() => error);
+      }
       if (error.error instanceof ErrorEvent) {
         errorMessage = `Network error: ${error.error.message}`;
       } else {

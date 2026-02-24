@@ -99,7 +99,7 @@
         <quill-editor [formControlName]="field.name"></quill-editor>
         <div
           class="error-text"
-          *ngIf="form.get(field.name)?.invalid && form.get(field.name)?.touched"
+          *ngIf="form.get(field.name)?.invalid && (form.get(field.name)?.touched || form.get(field.name)?.dirty)"
         >
           {{ getErrorMessage(field.name) }}
         </div>
@@ -114,11 +114,11 @@
       mat-raised-button
       color="primary"
       type="submit"
-      [disabled]="form.invalid || isSubmitting"
+      [disabled]="isSubmitting || form.invalid"
       class="form__submit"
     >
       <mat-spinner *ngIf="isSubmitting" diameter="20" class="form__spinner"></mat-spinner>
-      <span>{{ isSubmitting ? '' : submitButtonText }}</span>
+      <span *ngIf="!isSubmitting">{{ submitButtonText }}</span>
     </button>
     <ng-content select="[customActions]"></ng-content>
   </div>

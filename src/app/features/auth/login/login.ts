@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { FieldConfig } from '../../../shared/models';
 import { loginForm } from '../../../shared/components/dynamic-form/form.config';
 import { Auth } from '../../../core/services';
@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { LoginRequest } from '../../../core/models';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
+import { mapServerErrors } from '../../../shared/utils/form-errors.util';
 
 @Component({
   selector: 'app-login',
@@ -24,6 +25,7 @@ export class Login {
     private authService: Auth,
     private router: Router,
     private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   onFormSubmit(formData: any): void {
@@ -50,22 +52,23 @@ export class Login {
         this.router.navigate(['/posts']);
       },
       error: (error) => {
-        console.error('Login failed:', error);
         this.loading = false;
-        if (error.status === 400 && typeof error.error === 'object') {
-          this.mapServerErrors(error.error);
-        }
+        setTimeout(() => {
+          if (error.status === 400 && typeof error.error === 'object') {
+            // Si el error es "non_field_errors", lo asignamos a errorMessage
+            if (error.error.non_field_errors) {
+              this.errorMessage = error.error.non_field_errors[0];
+            } else {
+              mapServerErrors(error.error, this.dynamicForm.form);
+            }
+          } else {
+            this.errorMessage = 'Invalid email or password';
+          }
+
+          // Forzamos la detección de cambios para que el error aparezca sin hacer click
+          this.cdr.detectChanges();
+        });
       },
     });
-  }
-
-  private mapServerErrors(errors: any) {
-    const errorMap: Record<string, string> = {};
-
-    Object.keys(errors).forEach((key) => {
-      errorMap[key] = Array.isArray(errors[key]) ? errors[key][0] : errors[key];
-    });
-
-    this.dynamicForm.setExternalErrors(errorMap);
   }
 }

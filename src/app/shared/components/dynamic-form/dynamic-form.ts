@@ -11,6 +11,7 @@ import {
 import { FieldConfig, Fieldtype } from '../../models';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { getFormError } from '../../utils/form-errors.util';
+import { noWhitespaceValidator } from '../../validators/no-white-spaces.validators';
 
 @Component({
   selector: 'app-dynamic-form',
@@ -52,6 +53,10 @@ export class DynamicForm implements OnInit, OnChanges {
     this.fields.forEach((field) => {
       const validators = field.required ? [Validators.required] : [];
 
+      if (field.required) {
+        validators.push(noWhitespaceValidator);
+      }
+
       if (field.type == Fieldtype.Email) validators.push(Validators.email);
 
       if (field.validators) {
@@ -81,9 +86,17 @@ export class DynamicForm implements OnInit, OnChanges {
 
   onSubmit(): void {
     if (this.form.valid) {
-      this.formSubmit.emit(this.form.value);
+      const cleanValue = { ...this.form.value };
+      Object.keys(cleanValue).forEach((key) => {
+        if (typeof cleanValue[key] === 'string') {
+          cleanValue[key] = cleanValue[key].trim();
+        }
+      });
+      this.formSubmit.emit(cleanValue);
     } else {
       this.form.markAllAsTouched();
+      this.form.updateValueAndValidity();
+      this.isSubmitting = false;
     }
   }
 

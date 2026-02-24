@@ -1,4 +1,4 @@
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { FormErrors } from '../models/form-errors.enum';
 
 export function getFormError(control: AbstractControl | null): string {
@@ -9,7 +9,8 @@ export function getFormError(control: AbstractControl | null): string {
   const errors = control.errors;
 
   if (errors['serverError']) {
-    return errors['serverError'];
+    const msg = errors['serverError'];
+    return msg === true ? 'Error de validación' : String(msg);
   }
 
   if (errors['required']) return FormErrors.Required;
@@ -26,4 +27,24 @@ export function getFormError(control: AbstractControl | null): string {
   if (errors['pattern']) return FormErrors.Pattern;
 
   return 'Invalid input';
+}
+
+/**
+ * Mapea errores de la API (400 Bad Request) directamente a los controles del formulario.
+ * @param errors Objeto de errores del servidor (ej: { email: ['Already exists'] })
+ * @param form El FormGroup donde se aplicarán los errores
+ */
+export function mapServerErrors(errors: any, form: FormGroup): void {
+  if (!errors || typeof errors !== 'object') return;
+
+  Object.keys(errors).forEach((key) => {
+    const control = form.get(key);
+    if (control) {
+      const message = Array.isArray(errors[key]) ? errors[key][0] : errors[key];
+
+      control.setErrors({ serverError: message });
+      control.markAsTouched();
+      control.markAsDirty();
+    }
+  });
 }

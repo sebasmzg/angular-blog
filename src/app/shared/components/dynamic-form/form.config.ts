@@ -80,6 +80,9 @@ export const postForm: FieldConfig[] = [
     label: 'Content',
     type: Fieldtype.Quill,
     required: true,
+    validators: [
+      Validators.minLength(1)
+    ]
   },
   {
     name: 'read_permission',

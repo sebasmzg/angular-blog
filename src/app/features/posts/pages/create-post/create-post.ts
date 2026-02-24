@@ -7,6 +7,7 @@ import { CreatePostDTO, User } from '../../../../core/models';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { PostForm } from '../../components/post-form/post-form';
 import { Notification } from '../../../../core/services/notification';
+import { mapServerErrors } from '../../../../shared/utils/form-errors.util';
 
 @Component({
   selector: 'app-create-post',
@@ -42,9 +43,14 @@ export class CreatePost {
       error: (error) => {
         this.isSubmitting$.next(false);
         console.error('Error creating post:', error);
+        if (error.status === 400 && typeof error.error === 'object') {
+          mapServerErrors(error.error, this.postForm.dynamicForm.form);
+        }
       },
     });
   }
+
+
 
   goBack(): void {
     this.router.navigate(['/posts']);

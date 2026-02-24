@@ -8,6 +8,7 @@ import { ValidatorFn } from '@angular/forms';
 import { passwordMatchValidator } from '../../../shared/validators/password-match.validator';
 import { DynamicForm } from '../../../shared/components/dynamic-form/dynamic-form';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { mapServerErrors } from '../../../shared/utils/form-errors.util';
 
 @Component({
   selector: 'app-register',
@@ -54,22 +55,12 @@ export class Register implements AfterViewInit {
         this.router.navigate(['/auth/login']);
       },
       error: (error) => {
-        console.error('Registration failed:', error);
         this.loading = false;
         if (error.status === 400 && typeof error.error === 'object') {
-          this.mapServerErrors(error.error);
+          mapServerErrors(error.error, this.dynamicForm.form);
         }
+        this.errorMessage = error.error?.detail || error.error?.message || 'Registration failed';
       }
     });
-  }
-
-  private mapServerErrors(errors: any) {
-    const errorMap: Record<string, string> = {};
-
-    Object.keys(errors).forEach((key) => {
-      errorMap[key] = Array.isArray(errors[key]) ? errors[key][0] : errors[key];
-    });
-
-    this.dynamicForm.setExternalErrors(errorMap);
   }
 }

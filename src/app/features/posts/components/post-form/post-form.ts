@@ -47,15 +47,21 @@ export class PostForm implements OnChanges {
   }
 
   onSubmit(formValue: any): void {
-    const post: CreatePostDTO = {
-      title: formValue.title?.trim() || '',
-      content: formValue.content?.trim() || '',
-      read_permission: formValue.read_permission as PermissionLevel,
-      write_permission: formValue.write_permission as WritePermission,
-    };
+    const rawContent = formValue.content || '';
+    const strippedContent = rawContent.replace(/<[^>]*>/g, '').trim();
 
-    if (post.title && post.content) {
+    if (formValue.title?.trim() && strippedContent.length > 0) {
+      const post: CreatePostDTO = {
+        title: formValue.title.trim(),
+        content: rawContent, // Aquí sí enviamos el HTML
+        read_permission: formValue.read_permission,
+        write_permission: formValue.write_permission,
+      };
       this.formSubmit.emit(post);
+    } else {
+      this.dynamicForm.form.markAllAsTouched();
+      // Opcional: mostrar un aviso rápido
+      // this.notification.show('Please fill in all required fields', 'error');
     }
   }
 
