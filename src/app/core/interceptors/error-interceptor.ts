@@ -8,7 +8,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const storageService = inject(Storage);
-  const snackBar = inject(MatSnackBar);
+  const notifications = inject(MatSnackBar);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -42,7 +42,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         }
       }
 
-      snackBar.open(errorMessage, 'Close', {
+      notifications.open(errorMessage, 'Close', {
         duration: 6000,
         horizontalPosition: 'center',
         verticalPosition: 'top',

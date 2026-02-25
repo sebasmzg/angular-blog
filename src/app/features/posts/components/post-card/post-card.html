@@ -1,5 +1,4 @@
 <mat-card class="post-card" [ngClass]="'post-card--' + post.read_permission">
-  
   <mat-card-header class="post-card__header">
     <div mat-card-avatar class="post-card__avatar">
       {{ post.author.email | slice: 0 : 1 | uppercase }}
@@ -20,65 +19,85 @@
 
     <span class="post-card__spacer"></span>
 
-    <span class="post-card__spacer"></span>
+    <div class="post-card__status-chips">
+      <span
+        class="status-dot"
+        [ngClass]="'status-dot--' + post.read_permission"
+        [matTooltip]="'Reading: ' + post.read_permission"
+      ></span>
+    </div>
 
-    <button *ngIf="canEdit" mat-icon-button [matMenuTriggerFor]="menu" class="post-card__menu-trigger" aria-label="Post options">
+    <button
+      *ngIf="canEdit"
+      mat-icon-button
+      [matMenuTriggerFor]="menu"
+      class="post-card__menu-trigger"
+      aria-label="Post options"
+    >
       <mat-icon>more_vert</mat-icon>
     </button>
 
     <mat-menu #menu="matMenu" class="custom-post-menu" xPosition="before">
       <button mat-menu-item (click)="onEdit()">
         <mat-icon class="menu-icon-edit">edit</mat-icon>
-        <span>Editar publicación</span>
+        <span>Edit post</span>
       </button>
       <mat-divider></mat-divider>
       <button mat-menu-item (click)="onDelete()">
         <mat-icon class="menu-icon-delete">delete_outline</mat-icon>
-        <span class="text-danger">Eliminar</span>
+        <span class="text-danger">Delete post</span>
       </button>
     </mat-menu>
-
   </mat-card-header>
 
   <mat-card-content class="post-card__content">
-    <div class="post-card__badges">
-      <mat-chip-set>
-        <mat-chip
-          class="post-card__chip post-card__chip--small"
-          [ngClass]="'post-card__chip--' + post.read_permission"
-        >
-          <mat-icon matChipAvatar>visibility</mat-icon>
-          {{ post.read_permission | titlecase }}
-        </mat-chip>
-
-        <mat-chip
-          class="post-card__chip post-card__chip--small"
-          [ngClass]="'post-card__chip--' + post.write_permission"
-        >
-          <mat-icon matChipAvatar>edit</mat-icon>
-          {{ post.write_permission | titlecase }}
-        </mat-chip>
-      </mat-chip-set>
-    </div>
-
     <h2 class="post-card__title" (click)="onShowMore()">{{ post.title }}</h2>
-
     <div class="post-card__excerpt">
       <quill-view [content]="post.excerpt" format="html" theme="snow"> </quill-view>
-      <button
-        *ngIf="post.excerpt.length < post.content.length"
-        mat-button
-        class="post-card__show-more-btn"
-        (click)="onShowMore()"
-      >
-        Show more
-      </button>
+      <div class="post-card__footer-meta">
+        <button
+          *ngIf="post.excerpt.length < post.content.length"
+          mat-button
+          class="post-card__read-more"
+          class="post-card__show-more-btn"
+          (click)="onShowMore()"
+        >
+          Show more
+        </button>
+
+      </div>
+      <!-- <div class="post-card__badges">
+        <mat-chip-set>
+          <mat-chip
+            class="post-card__chip post-card__chip--small"
+            [ngClass]="'post-card__chip--' + post.read_permission"
+          >
+            <mat-icon matChipAvatar>visibility</mat-icon>
+            {{ post.read_permission | titlecase }}
+          </mat-chip>
+
+          <mat-chip
+            class="post-card__chip post-card__chip--small"
+            [ngClass]="'post-card__chip--' + post.write_permission"
+          >
+            <mat-icon matChipAvatar>edit</mat-icon>
+            {{ post.write_permission | titlecase }}
+          </mat-chip>
+        </mat-chip-set>
+      </div> -->
     </div>
   </mat-card-content>
 
   <mat-divider></mat-divider>
 
   <mat-card-actions class="post-card__actions" align="end">
+    <div class="post-card__permissions">
+          <mat-icon [inline]="true" color="disabled">visibility</mat-icon>
+          <span>{{ post.read_permission }}</span>
+          <mat-icon [inline]="true" color="disabled">edit</mat-icon>
+          <span>{{ post.write_permission }}</span>
+        </div>
+        <span class="post-card__spacer"></span>
     <app-like-button
       [postId]="post.id"
       [likesCount]="post.likes_count"
@@ -90,8 +109,12 @@
     </app-like-button>
 
     <button mat-button class="post-card__action-btn" (click)="onComment()">
-      <mat-icon>comment</mat-icon>
-      <span class="post-card__count">{{ post.comments_count }}</span>
+      <mat-icon *ngIf="isAuthenticated">comment</mat-icon>
+      <span *ngIf="post.comments_count === 0" class="post-card__count">No comments</span>
+      <span *ngIf="post.comments_count === 1" class="post-card__count">1 comment</span>
+      <span *ngIf="post.comments_count > 1" class="post-card__count"
+        >{{ post.comments_count }} comments</span
+      >
     </button>
   </mat-card-actions>
 </mat-card>

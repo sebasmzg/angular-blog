@@ -29,6 +29,7 @@ export class LikesList implements OnInit {
   pageSize: number = 15;
   hasNext: boolean = false;
   hasPrevious: boolean = false;
+  currentOrder: 'asc' | 'desc' = 'asc';
 
   constructor(
     private likeService: LikeService,
@@ -43,7 +44,7 @@ export class LikesList implements OnInit {
 
   loadLikes(): void {
     this.isLoading = true;
-    this.likeService.getLikes(this.data.postId, this.currentPage, this.pageSize).subscribe({
+    this.likeService.getLikes(this.data.postId, this.currentPage, this.pageSize, this.currentOrder).subscribe({
       next: (response) => {
         console.log(response);
 
@@ -59,7 +60,6 @@ export class LikesList implements OnInit {
       error: (error) => {
         this.isLoading = false;
         this.cdr.markForCheck();
-        console.error('Error loading likes:', error);
       },
     });
   }

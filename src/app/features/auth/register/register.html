@@ -17,7 +17,17 @@
       [submitButtonText]="'Create Account'"
       [isSubmitting]="loading"
       (formSubmit)="onFormSubmit($event)"
-    ></app-dynamic-form>
+    >
+  <ng-container customActions>
+      <button
+        mat-button
+        type="button"
+        class="post-form__cancel-btn"
+        (click)="onCancel()">
+        <mat-icon>cancel</mat-icon>
+        Cancel
+      </button>
+    </ng-container></app-dynamic-form>
 
     <div class="auth-card__footer">
       <p>Already have an account? <a routerLink="/auth/login">Sign in</a></p>

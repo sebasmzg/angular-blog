@@ -8,6 +8,7 @@ import { CommentsService } from '../../../comments/services/comments';
 import { LikeService } from '../../../likes/services/likes';
 import { Auth } from '../../../../core/services';
 import { CommentForm } from '../../../comments/components/comment-form/comment-form';
+import { Notification } from '../../../../core/services/notification';
 
 @Component({
   selector: 'app-post-detail',
@@ -37,6 +38,7 @@ export class PostDetail implements OnInit, OnDestroy {
     private commentsService: CommentsService,
     private likeService: LikeService,
     public authService: Auth,
+    private notification: Notification,
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
@@ -57,6 +59,55 @@ export class PostDetail implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  onEdit(postId: number): void {
+    this.router.navigate(['/posts', postId, 'edit']);
+  }
+
+  canEditPost(post: Post): boolean {
+    const currentUser = this.authService.getCurrentUser();
+    if (!currentUser) return false;
+
+    if (post.author.id === currentUser.id || currentUser.is_staff) return true;
+
+    if (post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id)
+      return true;
+
+    return false;
+  }
+
+  canDeletePost(post: Post): boolean {
+    const currentUser = this.authService.getCurrentUser();
+    if (!currentUser) return false;
+
+    if (post.author.id === currentUser.id || currentUser.is_staff) return true;
+
+    if (post.write_permission === 'team' && post.author.team?.id === currentUser.team?.id)
+      return true;
+
+    return false;
+  }
+
+  onDelete(postId: number): void {
+    this.notification
+      .confirm('Are you sure you want to delete this post?', 'This action cannot be undone.')
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.postsService
+            .deletePost(postId)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: () => {
+                this.router.navigate(['/posts']);
+              },
+              error: (err) => {
+                this.error$.next('Error deleting post. Please try again.');
+                console.error('Error deleting post:', err);
+              },
+            });
+        }
+      });
   }
 
   loadPost(id: number): void {

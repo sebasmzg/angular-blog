@@ -63,6 +63,8 @@ export class PostList implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  
+
   private setupAuthListener(): void {
     this.authService.currentUser$
       .pipe(

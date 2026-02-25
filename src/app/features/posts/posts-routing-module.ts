@@ -9,10 +9,12 @@ import { authGuard, postEditGuard } from '../../core/guards';
 
 const routes: Routes = [
   { path: '', component: PostList },
-  { path: 'create', component: CreatePost, canActivate: [
-    authGuard
-  ] },
-  { path: ':id/edit', component: EditPost, canActivate: [
+  { path: 'create', component: CreatePost,
+    canActivate: [
+    authGuard]
+},
+  { path: ':id/edit', component: EditPost,
+    canActivate: [
     postEditGuard
   ] },
   { path: ':id', component: PostDetail },

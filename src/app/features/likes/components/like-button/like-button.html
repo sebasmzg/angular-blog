@@ -6,7 +6,7 @@
     type="button"
     [attr.aria-label]="isLiked ? 'Unlike post' : 'Like post'"
   >
-    <mat-icon>{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
+    <mat-icon *ngIf="isAuthenticated">{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
   </button>
   <button
     class="like-button__count"
@@ -14,7 +14,8 @@
     type="button"
     [attr.aria-label]="'View ' + likesCount + ' likes'"
   >
-    <span *ngIf="likesCount > 0">{{ likesCount }}</span>
-    <span *ngIf="likesCount === 0"></span>
+    <span *ngIf="likesCount > 1">{{ likesCount }} Likes</span>
+    <span *ngIf="likesCount === 1">1 Like</span>
+    <span *ngIf="likesCount === 0">No likes</span>
   </button>
 </div>

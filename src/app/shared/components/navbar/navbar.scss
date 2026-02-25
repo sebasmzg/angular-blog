@@ -132,4 +132,10 @@
   .navbar__brand span {
     font-size: 1.1rem;
   }
+
+  .navbar__logout {
+    span {
+      display: none;
+    }
+  }
 }

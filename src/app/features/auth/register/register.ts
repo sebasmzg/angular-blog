@@ -63,4 +63,8 @@ export class Register implements AfterViewInit {
       }
     });
   }
+
+  onCancel(): void {
+    this.router.navigate(['/posts']);
+  }
 }

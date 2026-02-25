@@ -58,5 +58,6 @@ export class CreatePost {
 
   onReset(): void {
     this.postForm.resetForm();
+    this.router.navigate(['/posts']);
   }
 }

@@ -10,19 +10,42 @@
   </div>
 
   <div *ngIf="post$ | async as post" class="post-detail__container">
-
     <article class="post-detail__card">
-      <div class="post-detail__header">
+
+
+      <div class="post-detail__author-row">
         <div class="post-detail__author-info">
           <div class="post-detail__avatar">{{ post.author.email[0] | uppercase }}</div>
           <div class="post-detail__meta">
-            <span class="post-detail__author-name">{{ post.author.email }}</span>
-            <span class="post-detail__date">{{ post.created_at | date: 'short' }}</span>
+            <span class="post-detail__author-name">{{ post.author.email.split('@')[0] }}</span>
+            <span class="post-detail__date">
+              <mat-icon>calendar_today</mat-icon>
+              {{ post.created_at | date: 'mediumDate' }}
+            </span>
           </div>
+        </div>
+
+        <div class="post-detail__actions">
+          <button *ngIf="canEditPost(post)" mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu" class="custom-post-menu" xPosition="before">
+            <button mat-menu-item (click)="onEdit(post.id)">
+              <mat-icon class="menu-icon-edit" >edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="onDelete(post.id)">
+              <mat-icon class="menu-icon-delete" color="warn">delete_outline</mat-icon>
+              <span class="text-danger">Delete</span>
+            </button>
+          </mat-menu>
         </div>
       </div>
 
       <h1 class="post-detail__title">{{ post.title }}</h1>
+
+      <mat-divider class="post-detail__divider"></mat-divider>
 
       <div class="post-detail__body">
         <quill-view [content]="post.content" format="html" theme="snow"></quill-view>
@@ -39,9 +62,10 @@
       </div>
     </article>
 
-    <div class="post-detail__comments-section" id="comments-start">
+    <section class="post-detail__comments">
       <h3 class="post-detail__comments-count">
-        Coments ({{ (totalComments$ | async) || 0 }})
+        <mat-icon>comment</mat-icon>
+        Comments ({{ (totalComments$ | async) || 0 }})
       </h3>
 
       <div class="post-detail__form-box">
@@ -53,21 +77,21 @@
         </app-comment-form>
       </div>
 
-      <div class="post-detail__list-container">
+      <div class="post-detail__list">
         <mat-progress-bar mode="indeterminate" *ngIf="isLoadingComments$ | async"></mat-progress-bar>
-        <app-comment-list
-          [comments]="(comments$ | async) || []">
-        </app-comment-list>
+        <app-comment-list [comments]="(comments$ | async) || []"></app-comment-list>
 
-        <app-pagination
-          *ngIf="((totalComments$ | async) || 0) > 5"
-          [currentPage]="(currentPage$ | async) || 1"
-          [totalPages]="(totalPages$ | async) || 1"
-          [pageSize]="5"
-          [totalItems]="(totalComments$ | async) || 0"
-          (pageChange)="onPageChange($event)">
-        </app-pagination>
+        <div class="post-detail__pagination">
+            <app-pagination
+              *ngIf="((totalComments$ | async) || 0) > 5"
+              [currentPage]="(currentPage$ | async) || 1"
+              [totalPages]="(totalPages$ | async) || 1"
+              [pageSize]="5"
+              [totalItems]="(totalComments$ | async) || 0"
+              (pageChange)="onPageChange($event)">
+            </app-pagination>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 </div>

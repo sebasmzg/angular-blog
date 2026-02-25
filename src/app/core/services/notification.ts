@@ -16,8 +16,8 @@ export class Notification {
   show(message: string, type: 'success' | 'error' | 'info' = 'success') {
     this.snackBar.open(message, 'Close', {
       duration: 4000,
-      horizontalPosition: 'end',
-      verticalPosition: 'bottom',
+      horizontalPosition: 'center',
+      verticalPosition: 'top',
       panelClass: [`snackbar-${type}`]
     });
   }

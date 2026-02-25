@@ -7,11 +7,11 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { CreatePostDTO, PermissionLevel, WritePermission } from '../../../../core/models';
+import { CreatePostDTO } from '../../../../core/models';
 import { DynamicForm } from '../../../../shared/components/dynamic-form/dynamic-form';
 import { postForm } from '../../../../shared/components/dynamic-form/form.config';
-import { Router } from '@angular/router';
 import { Notification } from '../../../../core/services/notification';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-post-form',
@@ -34,8 +34,8 @@ export class PostForm implements OnChanges {
   submitButtonText = 'Publish';
 
   constructor(
-    private router: Router,
     private notification: Notification,
+    private location: Location
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -71,6 +71,8 @@ export class PostForm implements OnChanges {
       .subscribe((confirmed) => {
         if (confirmed) {
           this.dynamicForm.resetForm();
+          // this.router.navigate(['/posts']);
+          this.location.back();
         }
       });
   }

@@ -4,11 +4,13 @@ import { inject } from '@angular/core/primitives/di';
 import { Posts } from '../../features/posts/services/posts';
 import { map } from 'rxjs/internal/operators/map';
 import { catchError, of } from 'rxjs';
+import { Notification } from '../services/notification';
 
 export const postEditGuard: CanActivateFn = (route, state) => {
   const authService = inject(Auth);
   const router = inject(Router);
   const postService = inject(Posts);
+  const snack = inject(Notification);
 
   if(!authService.isAuthenticated()){
     router.navigate(['/auth/login'])
@@ -36,6 +38,8 @@ export const postEditGuard: CanActivateFn = (route, state) => {
       if(post.write_permission === 'team' && post.author.team?.id === currentUser?.team?.id){
         return true;
       }
+
+      snack.show('You do not have permission to edit this post.', 'error' );
 
       router.navigate(['/posts', postId]);
       return false;
