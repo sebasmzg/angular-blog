@@ -69,7 +69,7 @@ describe('Navbar', () => {
     });
 
     it('should show user email', () => {
-      const userEmail = fixture.debugElement.query(By.css('.navbar__user'));
+      const userEmail = fixture.debugElement.query(By.css('.navbar__user-email'));
       expect(userEmail).toBeTruthy();
       expect(userEmail.nativeElement.textContent.trim()).toBe('test@example.com');
     });
@@ -107,7 +107,7 @@ describe('Navbar', () => {
       const brandLink = fixture.debugElement.query(By.css('.navbar__brand'));
 
       expect(brandLink).toBeTruthy();
-      expect(brandLink.nativeElement.textContent.trim()).toBe('Blog');
+      expect(brandLink.nativeElement.textContent.trim()).toBe('terminalAvanzatechBlog');
       expect(brandLink.nativeElement.getAttribute('href')).toBe('/posts');
     });
   });

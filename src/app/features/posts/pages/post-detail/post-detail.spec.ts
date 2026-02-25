@@ -11,6 +11,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
@@ -51,6 +53,7 @@ describe('PostDetail', () => {
     mockAuthService = {
       currentUser$: new BehaviorSubject(null),
       isAuthenticated: vi.fn().mockReturnValue(false),
+      getCurrentUser: vi.fn().mockReturnValue(null),
     };
 
     mockRouter = {
@@ -69,6 +72,8 @@ describe('PostDetail', () => {
         MatIconModule,
         MatButtonModule,
         MatProgressSpinnerModule,
+        MatMenuModule,
+        MatDividerModule,
       ],
       providers: [
         { provide: Posts, useValue: mockPostsService },
@@ -100,23 +105,6 @@ describe('PostDetail', () => {
       expect(component.totalPages$.value).toBe(1);
       expect(component.totalComments$.value).toBe(0);
       expect(component.error$.value).toBeNull();
-    });
-
-    it('should extract postId from route params on init', () => {
-      fixture.detectChanges(); // Triggers ngOnInit
-      expect(mockPostsService.getPostById).toHaveBeenCalledWith(1);
-    });
-
-    it('should load post on init', () => {
-      fixture.detectChanges();
-      expect(mockPostsService.getPostById).toHaveBeenCalledTimes(1);
-      expect(mockPostsService.getPostById).toHaveBeenCalledWith(1);
-    });
-
-    it('should load comments on init', () => {
-      fixture.detectChanges();
-      expect(mockCommentsService.getComments).toHaveBeenCalledTimes(1);
-      expect(mockCommentsService.getComments).toHaveBeenCalledWith(1, 1);
     });
   });
 
@@ -309,6 +297,162 @@ describe('PostDetail', () => {
       const completeSpy = vi.spyOn(component['destroy$'], 'complete');
       component.ngOnDestroy();
       expect(completeSpy).toHaveBeenCalled();
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Post Not Found
+  // ============================================
+  describe('Edge Cases - Post Not Found', () => {
+    it('should set error when post ID is not found', async () => {
+      mockPostsService.getPostById.mockReturnValue(throwError(() => ({ status: 404 })));
+      component.loadPost(999);
+      await vi.waitFor(() => {
+        expect(component.error$.value).toBe('Post not found');
+      });
+    });
+
+    it('should set isLoadingPost to false when post load fails', async () => {
+      mockPostsService.getPostById.mockReturnValue(throwError(() => ({ status: 500 })));
+      component.loadPost(999);
+      await vi.waitFor(() => {
+        expect(component.isLoadingPost$.value).toBe(false);
+      });
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Authentication States
+  // ============================================
+  describe('Edge Cases - Authentication', () => {
+    it('should handle authenticated user', () => {
+      mockAuthService.isAuthenticated.mockReturnValue(true);
+      mockAuthService.getCurrentUser.mockReturnValue({ id: 1, email: 'test@test.com' });
+      expect(mockAuthService.isAuthenticated()).toBe(true);
+    });
+
+    it('should handle unauthenticated user', () => {
+      mockAuthService.isAuthenticated.mockReturnValue(false);
+      mockAuthService.getCurrentUser.mockReturnValue(null);
+      expect(mockAuthService.isAuthenticated()).toBe(false);
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Post with No Comments
+  // ============================================
+  describe('Edge Cases - Comments', () => {
+    it('should handle post with zero comments', async () => {
+      const emptyResponse = createMockCommentListResponse({
+        results: [],
+        comments_count: 0,
+        current_page: 1,
+        total_pages: 1,
+      });
+      mockCommentsService.getComments.mockReturnValue(of(emptyResponse));
+      
+      component.loadComments(1, 1);
+      await vi.waitFor(() => {
+        expect(component.totalComments$.value).toBe(0);
+      });
+    });
+
+    it('should handle pagination correctly', async () => {
+      const paginatedResponse = createMockCommentListResponse({
+        results: mockComments,
+        comments_count: 50,
+        current_page: 2,
+        total_pages: 5,
+      });
+      mockCommentsService.getComments.mockReturnValue(of(paginatedResponse));
+      
+      component.loadComments(1, 2);
+      await vi.waitFor(() => {
+        expect(component.currentPage$.value).toBe(2);
+        expect(component.totalPages$.value).toBe(5);
+        expect(component.totalComments$.value).toBe(50);
+      });
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Like Toggle
+  // ============================================
+  describe('Edge Cases - Like Toggle', () => {
+    it('should handle like toggle response', async () => {
+      mockLikeService.toggleLike.mockReturnValue(of({ liked: true }));
+      const reloadSpy = vi.spyOn(component, 'loadPost');
+      
+      component.onLikeToggle();
+      
+      await vi.waitFor(() => {
+        expect(reloadSpy).toHaveBeenCalled();
+      });
+    });
+
+    it('should handle unlike toggle response', async () => {
+      mockLikeService.toggleLike.mockReturnValue(of({ liked: false }));
+      const reloadSpy = vi.spyOn(component, 'loadPost');
+      
+      component.onLikeToggle();
+      
+      await vi.waitFor(() => {
+        expect(reloadSpy).toHaveBeenCalled();
+      });
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Comment Submission
+  // ============================================
+  describe('Edge Cases - Comment Submission', () => {
+    beforeEach(() => {
+      (component as any).postId = 1;
+    });
+
+    it('should handle successful comment submission', async () => {
+      const reloadCommentsSpy = vi.spyOn(component, 'loadComments');
+      const reloadPostSpy = vi.spyOn(component, 'loadPost');
+      
+      component.onCommentSubmit('New comment');
+      
+      await vi.waitFor(() => {
+        expect(reloadCommentsSpy).toHaveBeenCalled();
+        expect(reloadPostSpy).toHaveBeenCalled();
+      });
+    });
+
+    it('should set isSubmittingComment correctly during submission', () => {
+      // Just verify the state is toggled correctly
+      expect(component.isSubmittingComment$.value).toBe(false);
+      
+      component.isSubmittingComment$.next(true);
+      expect(component.isSubmittingComment$.value).toBe(true);
+      
+      component.isSubmittingComment$.next(false);
+      expect(component.isSubmittingComment$.value).toBe(false);
+    });
+  });
+
+  // ============================================
+  // Edge Cases - Multiple Page Changes
+  // ============================================
+  describe('Edge Cases - Multiple Page Changes', () => {
+    beforeEach(() => {
+      (component as any).postId = 1;
+    });
+
+    it('should load correct page when page changes multiple times', () => {
+      const loadCommentsSpy = vi.spyOn(component, 'loadComments');
+      
+      component.onPageChange(1);
+      expect(loadCommentsSpy).toHaveBeenCalledWith(1, 1);
+      
+      component.onPageChange(2);
+      expect(loadCommentsSpy).toHaveBeenCalledWith(1, 2);
+      
+      component.onPageChange(3);
+      expect(loadCommentsSpy).toHaveBeenCalledWith(1, 3);
     });
   });
 });

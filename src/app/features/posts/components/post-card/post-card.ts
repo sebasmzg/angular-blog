@@ -56,16 +56,16 @@ export class PostCard {
     return this.post.read_permission === 'author';
   }
 
-  get permissionColor(): string {
-    switch (this.post.read_permission) {
-      case 'public':
-        return 'primary';
-      case 'team':
-        return 'accent';
-      case 'author':
-        return 'warn';
-      default:
-        return 'primary';
-    }
-  }
+  // get permissionColor(): string {
+  //   switch (this.post.read_permission) {
+  //     case 'public':
+  //       return 'primary';
+  //     case 'team':
+  //       return 'accent';
+  //     case 'author':
+  //       return 'warn';
+  //     default:
+  //       return 'primary';
+  //   }
+  // }
 }

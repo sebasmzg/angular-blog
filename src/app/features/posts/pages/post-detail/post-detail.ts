@@ -113,21 +113,23 @@ export class PostDetail implements OnInit, OnDestroy {
   loadPost(id: number): void {
     this.isLoadingPost$.next(true);
     this.error$.next(null);
+    setTimeout(() => {
+      this.postsService
+        .getPostById(id)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (post) => {
+            this.post$.next(post);
 
-    this.postsService
-      .getPostById(id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (post) => {
-          this.post$.next(post);
-          this.isLoadingPost$.next(false);
-        },
-        error: (error) => {
-          console.error('Error loading post:', error);
-          this.error$.next('Post not found');
-          this.isLoadingPost$.next(false);
-        },
-      });
+            this.isLoadingPost$.next(false);
+          },
+          error: (error) => {
+            console.error('Error loading post:', error);
+            this.error$.next('Post not found');
+            this.isLoadingPost$.next(false);
+          },
+        });
+    }, 250);
   }
 
   loadComments(postId: number, page: number): void {
@@ -166,7 +168,7 @@ export class PostDetail implements OnInit, OnDestroy {
       .toggleLike(post.id)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response) => {
+        next: () => {
           const currentPost = this.post$.value;
           if (currentPost) {
             this.post$.next({
@@ -179,7 +181,7 @@ export class PostDetail implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          console.error('Error toggling like:', error);
+          this.notification.show(`${error}`, 'error');
         },
       });
   }
@@ -234,7 +236,6 @@ export class PostDetail implements OnInit, OnDestroy {
           this.isSubmittingComment$.next(false);
         },
       });
-
   }
 
   onPageChange(page: number): void {

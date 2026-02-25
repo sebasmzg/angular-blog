@@ -1,12 +1,13 @@
 <div class="like-button">
   <button
+    *ngIf="isAuthenticated"
     class="like-button__btn"
     [class.like-button__btn--active]="isLiked"
     (click)="onLikeClick()"
     type="button"
     [attr.aria-label]="isLiked ? 'Unlike post' : 'Like post'"
   >
-    <mat-icon *ngIf="isAuthenticated">{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
+    <mat-icon >{{ isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
   </button>
   <button
     class="like-button__count"

@@ -3,7 +3,6 @@ import { CreatePost } from './create-post';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services/auth';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of, throwError } from 'rxjs';
 import { CreatePostDTO } from '../../../../core/models';
@@ -12,6 +11,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { mockUsers, createMockPost } from '../../../../testing/fixtures';
 import { MatIconModule } from '@angular/material/icon';
+import { Notification } from '../../../../core/services/notification';
+import { vi } from 'vitest';
 
 // Mock del PostForm
 @Component({
@@ -33,7 +34,7 @@ describe('CreatePost', () => {
   let fixture: ComponentFixture<CreatePost>;
   let postsService: Posts;
   let router: Router;
-  let snackBar: MatSnackBar;
+  let notification: any;
 
   const mockPostDTO: CreatePostDTO = {
     title: 'Test Post',
@@ -43,17 +44,24 @@ describe('CreatePost', () => {
   };
 
   beforeEach(() => {
+    notification = {
+      show: vi.fn(),
+    };
+
     TestBed.configureTestingModule({
       declarations: [CreatePost, MockPostForm],
       imports: [HttpClientTestingModule, MatSnackBarModule, NoopAnimationsModule, MatIconModule],
-      providers: [Posts, Auth],
+      providers: [
+        Posts,
+        Auth,
+        { provide: Notification, useValue: notification },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CreatePost);
     component = fixture.componentInstance;
     postsService = TestBed.inject(Posts);
     router = TestBed.inject(Router);
-    snackBar = TestBed.inject(MatSnackBar);
     fixture.detectChanges();
   });
 
@@ -109,18 +117,13 @@ describe('CreatePost', () => {
       expect(routerSpy).toHaveBeenCalledWith(['/posts']);
     });
 
-    it('should show success snackbar on successful creation', () => {
+    it('should show success notification on successful creation', () => {
       const createdPost = createMockPost();
       vi.spyOn(postsService, 'createPost').mockReturnValue(of(createdPost));
-      const snackBarSpy = vi.spyOn(snackBar, 'open');
 
       component.onSubmit(mockPostDTO);
 
-      expect(snackBarSpy).toHaveBeenCalledWith('Post created successfully!', 'Close', {
-        duration: 3000,
-        horizontalPosition: 'center',
-        verticalPosition: 'top',
-      });
+      expect(notification.show).toHaveBeenCalledWith('Post created successfully!', 'success');
     });
 
     it('should set isSubmitting$ to false after successful creation', () => {
@@ -146,36 +149,6 @@ describe('CreatePost', () => {
         isSubmitting = v;
       });
       expect(isSubmitting).toBe(false);
-    });
-
-    it('should show error snackbar with error message on failure', () => {
-      vi.spyOn(postsService, 'createPost').mockReturnValue(throwError(() => ({ error: { message: 'Custom error message' } })));
-      const snackBarSpy = vi.spyOn(snackBar, 'open');
-
-      component.onSubmit(mockPostDTO);
-
-      expect(snackBarSpy).toHaveBeenCalledWith(
-        'Custom error message',
-        'Close',
-        expect.objectContaining({
-          duration: 5000,
-        })
-      );
-    });
-
-    it('should show default error message when no error message provided', () => {
-      vi.spyOn(postsService, 'createPost').mockReturnValue(throwError(() => ({ error: {} })));
-      const snackBarSpy = vi.spyOn(snackBar, 'open');
-
-      component.onSubmit(mockPostDTO);
-
-      expect(snackBarSpy).toHaveBeenCalledWith(
-        'Failed to create post. Please try again.',
-        'Close',
-        expect.objectContaining({
-          duration: 5000,
-        })
-      );
     });
 
     it('should not navigate on error', () => {

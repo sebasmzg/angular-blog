@@ -4,15 +4,30 @@
     Back to Posts
   </button>
 
-  <div *ngIf="isLoadingPost$ | async" class="post-detail__state">
-    <mat-spinner diameter="50"></mat-spinner>
-    <p>Loading post...</p>
+  <div *ngIf="isLoadingPost$ | async" class="post-detail__skeleton">
+    <div class="skeleton-card">
+      <div class="skeleton-author-row">
+        <div class="skeleton-avatar"></div>
+        <div class="skeleton-meta">
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line x-short"></div>
+        </div>
+      </div>
+      <div class="skeleton-title"></div>
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line medium"></div>
+    </div>
+  </div>
+
+  <div *ngIf="error$ | async as error" class="post-detail__error-container">
+    <mat-icon>error_outline</mat-icon>
+    <h2>Oops! Something went wrong</h2>
+    <p>{{ error }}</p>
   </div>
 
   <div *ngIf="post$ | async as post" class="post-detail__container">
     <article class="post-detail__card">
-
-
       <div class="post-detail__author-row">
         <div class="post-detail__author-info">
           <div class="post-detail__avatar">{{ post.author.email[0] | uppercase }}</div>
@@ -31,7 +46,7 @@
           </button>
           <mat-menu #menu="matMenu" class="custom-post-menu" xPosition="before">
             <button mat-menu-item (click)="onEdit(post.id)">
-              <mat-icon class="menu-icon-edit" >edit</mat-icon>
+              <mat-icon class="menu-icon-edit">edit</mat-icon>
               <span>Edit</span>
             </button>
             <mat-divider></mat-divider>
@@ -57,10 +72,13 @@
           [likesCount]="post.likes_count"
           [isLiked]="post.is_liked || false"
           [isAuthenticated]="(authService.currentUser$ | async) !== null"
-          (likeToggled)="onLikeToggle()">
+          (likeToggled)="onLikeToggle()"
+        >
         </app-like-button>
       </div>
     </article>
+
+    <mat-divider class="post-detail__divider"></mat-divider>
 
     <section class="post-detail__comments">
       <h3 class="post-detail__comments-count">
@@ -73,23 +91,30 @@
           [postId]="post.id"
           [isAuthenticated]="(currentUser$ | async) !== null"
           [isSubmitting]="(isSubmittingComment$ | async) || false"
-          (commentSubmitted)="onCommentSubmit($event)">
+          (commentSubmitted)="onCommentSubmit($event)"
+        >
         </app-comment-form>
       </div>
+            <mat-divider class="post-detail__divider"></mat-divider>
+
 
       <div class="post-detail__list">
-        <mat-progress-bar mode="indeterminate" *ngIf="isLoadingComments$ | async"></mat-progress-bar>
+        <mat-progress-bar
+          mode="indeterminate"
+          *ngIf="isLoadingComments$ | async"
+        ></mat-progress-bar>
         <app-comment-list [comments]="(comments$ | async) || []"></app-comment-list>
 
         <div class="post-detail__pagination">
-            <app-pagination
-              *ngIf="((totalComments$ | async) || 0) > 5"
-              [currentPage]="(currentPage$ | async) || 1"
-              [totalPages]="(totalPages$ | async) || 1"
-              [pageSize]="5"
-              [totalItems]="(totalComments$ | async) || 0"
-              (pageChange)="onPageChange($event)">
-            </app-pagination>
+          <app-pagination
+            *ngIf="((totalComments$ | async) || 0) > 5"
+            [currentPage]="(currentPage$ | async) || 1"
+            [totalPages]="(totalPages$ | async) || 1"
+            [pageSize]="5"
+            [totalItems]="(totalComments$ | async) || 0"
+            (pageChange)="onPageChange($event)"
+          >
+          </app-pagination>
         </div>
       </div>
     </section>

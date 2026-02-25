@@ -85,12 +85,13 @@ describe('CommentForm', () => {
       const formComponent = formDebug?.componentInstance as DynamicForm;
       expect(formComponent.fields).toBe(component.commentFormFields);
     });
-    it('should pass "Post Comment" as submit button text', () => {
+    it('should pass submit button text to dynamic form', () => {
       component.isAuthenticated = true;
       fixture.detectChanges();
       const formDebug: DebugElement = fixture.debugElement.query(By.directive(DynamicForm));
       const formComponent = formDebug?.componentInstance as DynamicForm;
-      expect(formComponent.submitButtonText).toBe('Post Comment');
+      // Template uses 'Comment' as submit button text
+      expect(formComponent.submitButtonText).toBe('Comment');
     });
     it('should pass isSubmitting to dynamic form', () => {
       component.isAuthenticated = true;
