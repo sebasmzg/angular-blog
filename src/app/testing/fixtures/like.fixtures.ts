@@ -19,7 +19,7 @@ export function creatMockLikedPost(overrides?: LikedPost): LikedPost {
   }
 }
 
-export function createMockLikes(count: number = 5): Like[] {
+export function createMockLikes(count = 5): Like[] {
   return Array.from({ length: count }, (_, index) =>
     createMockLike({
       id: index + 1,

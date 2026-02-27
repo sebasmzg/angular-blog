@@ -22,8 +22,8 @@ import { vi } from 'vitest';
 class MockDynamicForm {
   @Input() fields: any[] = [];
   @Input() initialData: any = null;
-  @Input() submitButtonText: string = 'Submit';
-  @Input() isSubmitting: boolean = false;
+  @Input() submitButtonText = 'Submit';
+  @Input() isSubmitting = false;
   @Output() formSubmit = new EventEmitter<any>();
   
   get form() {

@@ -29,7 +29,7 @@ export class PostDetail implements OnInit, OnDestroy {
   currentUser$: Observable<User | null>;
 
   private destroy$ = new Subject<void>();
-  private postId: number = 0;
+  private postId = 0;
 
   constructor(
     private route: ActivatedRoute,

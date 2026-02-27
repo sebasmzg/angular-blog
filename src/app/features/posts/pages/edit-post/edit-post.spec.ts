@@ -29,8 +29,8 @@ import {
 })
 class MockPostForm {
   @Input() initialData: any = null;
-  @Input() isAuthenticated: boolean = false;
-  @Input() isSubmitting: boolean = false;
+  @Input() isAuthenticated = false;
+  @Input() isSubmitting = false;
   @Output() formSubmit = new EventEmitter<CreatePostDTO>();
 }
 
@@ -49,7 +49,7 @@ describe('EditPost', () => {
     write_permission: 'team',
   };
 
-  const createRouteMock = (id: string = '1') => ({
+  const createRouteMock = (id = '1') => ({
     params: of({ id }),
   });
 
@@ -336,7 +336,7 @@ describe('EditPost', () => {
         expect(component.initialFormData).not.toBeNull();
         expect(component.initialFormData?.title).toBe(post.title);
 
-        let isLoading: boolean = true;
+        let isLoading = true;
         component.isLoading$.subscribe((v) => (isLoading = v));
         expect(isLoading).toBe(false);
 

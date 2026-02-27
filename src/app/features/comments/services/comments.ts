@@ -16,7 +16,7 @@ export class CommentsService {
    * @param pageSize - Number of items per page (default: 5)
    * @returns Observable with paginated comments
    */
-  getComments(postId: number, page: number = 1, pageSize: number = 5): Observable<CommentListResponse> {
+  getComments(postId: number, page = 1, pageSize = 5): Observable<CommentListResponse> {
     return this.apiService.get(`/posts/${postId}/comments/`, {
       page: page.toString(),
       page_size: pageSize.toString(),

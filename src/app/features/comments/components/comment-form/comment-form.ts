@@ -23,8 +23,8 @@ import { Notification } from '../../../../core/services/notification';
 })
 export class CommentForm implements OnChanges {
   @Input() postId!: number;
-  @Input() isAuthenticated: boolean = false;
-  @Input() isSubmitting: boolean = false;
+  @Input() isAuthenticated = false;
+  @Input() isSubmitting = false;
   currentUser$: Observable<User | null>;
 
   @Output() commentSubmitted = new EventEmitter<string>();

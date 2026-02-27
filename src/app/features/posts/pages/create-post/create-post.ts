@@ -1,6 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Posts } from '../../services/posts';
 import { Auth } from '../../../../core/services';
 import { CreatePostDTO, User } from '../../../../core/models';
@@ -25,17 +24,16 @@ export class CreatePost {
     private postsService: Posts,
     private router: Router,
     private notification: Notification,
-    private authService: Auth
+    private authService: Auth,
   ) {
     this.currentUser$ = this.authService.currentUser$;
   }
 
   onSubmit(post: CreatePostDTO): void {
-
     this.isSubmitting$.next(true);
 
     this.postsService.createPost(post).subscribe({
-      next: (createdPost) => {
+      next: () => {
         this.isSubmitting$.next(false);
         this.notification.show('Post created successfully!', 'success');
         this.router.navigate(['/posts']);
@@ -49,8 +47,6 @@ export class CreatePost {
       },
     });
   }
-
-
 
   goBack(): void {
     this.router.navigate(['/posts']);

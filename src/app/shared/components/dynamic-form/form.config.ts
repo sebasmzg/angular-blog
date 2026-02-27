@@ -1,6 +1,5 @@
-import { Validators } from "@angular/forms";
-import { FieldConfig, Fieldtype } from "../../models";
-import { min } from "rxjs";
+import { Validators } from '@angular/forms';
+import { FieldConfig, Fieldtype } from '../../models';
 
 export const registerForm: FieldConfig[] = [
   {
@@ -8,34 +7,7 @@ export const registerForm: FieldConfig[] = [
     label: 'Email',
     type: Fieldtype.Email,
     required: true,
-    placeholder: 'Enter your email'
-  },
-  {
-    name: 'password',
-    label: 'Password',
-    type: Fieldtype.Password,
-    required: true,
-    placeholder: 'Enter your password'
-  },
-  {
-    name: 'confirmPassword',
-    label: 'Confirm Password',
-    type: Fieldtype.Password,
-    required: true,
-    placeholder: 'Confirm your password',
-    validators: [
-      Validators.minLength(8)
-    ]
-  }
-]
-
-export const loginForm: FieldConfig[] = [
-  {
-    name: 'email',
-    label: 'Email',
-    type: Fieldtype.Email,
-    required: true,
-    placeholder: 'Enter your email'
+    placeholder: 'Enter your email',
   },
   {
     name: 'password',
@@ -43,11 +15,34 @@ export const loginForm: FieldConfig[] = [
     type: Fieldtype.Password,
     required: true,
     placeholder: 'Enter your password',
-    validators: [
-      Validators.minLength(8)
-    ]
-  }
-]
+  },
+  {
+    name: 'confirmPassword',
+    label: 'Confirm Password',
+    type: Fieldtype.Password,
+    required: true,
+    placeholder: 'Confirm your password',
+    validators: [Validators.minLength(8)],
+  },
+];
+
+export const loginForm: FieldConfig[] = [
+  {
+    name: 'email',
+    label: 'Email',
+    type: Fieldtype.Email,
+    required: true,
+    placeholder: 'Enter your email',
+  },
+  {
+    name: 'password',
+    label: 'Password',
+    type: Fieldtype.Password,
+    required: true,
+    placeholder: 'Enter your password',
+    validators: [Validators.minLength(8)],
+  },
+];
 
 export const commentForm: FieldConfig[] = [
   {
@@ -56,12 +51,9 @@ export const commentForm: FieldConfig[] = [
     type: Fieldtype.Textarea,
     required: true,
     placeholder: 'Write your comment here...',
-    validators: [
-      Validators.minLength(1),
-      Validators.maxLength(500)
-    ]
-  }
-]
+    validators: [Validators.minLength(1), Validators.maxLength(500)],
+  },
+];
 
 export const postForm: FieldConfig[] = [
   {
@@ -70,19 +62,14 @@ export const postForm: FieldConfig[] = [
     type: Fieldtype.Text,
     required: true,
     placeholder: 'Enter post title',
-    validators: [
-      Validators.minLength(1),
-      Validators.maxLength(100)
-    ]
+    validators: [Validators.minLength(1), Validators.maxLength(100)],
   },
   {
     name: 'content',
     label: 'Content',
     type: Fieldtype.Quill,
     required: true,
-    validators: [
-      Validators.minLength(1)
-    ]
+    validators: [Validators.minLength(1)],
   },
   {
     name: 'read_permission',
@@ -93,8 +80,8 @@ export const postForm: FieldConfig[] = [
       { label: 'Public', value: 'public', selected: true },
       { label: 'Authenticated Users', value: 'authenticated' },
       { label: 'Team Members', value: 'team' },
-      { label: 'Author Only', value: 'author' }
-    ]
+      { label: 'Author Only', value: 'author' },
+    ],
   },
   {
     name: 'write_permission',
@@ -103,7 +90,7 @@ export const postForm: FieldConfig[] = [
     required: true,
     options: [
       { label: 'Author Only', value: 'author' },
-      { label: 'Team Members', value: 'team', selected: true }
-    ]
-  }
-]
+      { label: 'Team Members', value: 'team', selected: true },
+    ],
+  },
+];

@@ -66,7 +66,7 @@ export class Auth {
         },
         error: () => {
           this.clearUserData();
-          this.snackBar.open('Logged out successfully', 'Close', {
+          this.snackBar.open('Error logging out', 'Close', {
             duration: 3000,
             horizontalPosition: 'center',
             verticalPosition: 'top',

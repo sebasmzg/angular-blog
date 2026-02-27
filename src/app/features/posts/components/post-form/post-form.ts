@@ -21,8 +21,8 @@ import { Location } from '@angular/common';
 })
 export class PostForm implements OnChanges {
   @Input() initialData: CreatePostDTO | null = null;
-  @Input() isAuthenticated: boolean = false;
-  @Input() isSubmitting: boolean = false;
+  @Input() isAuthenticated = false;
+  @Input() isSubmitting = false;
 
   @Output() cancel = new EventEmitter<void>();
   @Output() formSubmit = new EventEmitter<CreatePostDTO>();
@@ -35,7 +35,7 @@ export class PostForm implements OnChanges {
 
   constructor(
     private notification: Notification,
-    private location: Location
+    private location: Location,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {

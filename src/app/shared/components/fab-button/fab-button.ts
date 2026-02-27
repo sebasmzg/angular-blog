@@ -7,9 +7,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './fab-button.scss',
 })
 export class FabButton {
-  @Input() icon: string = 'add';
-  @Input() tooltip: string = 'Create';
-  @Input() isVisible: boolean = true;
+  @Input() icon = 'add';
+  @Input() tooltip = 'Create';
+  @Input() isVisible = true;
 
   @Output() buttonClick = new EventEmitter<void>();
 

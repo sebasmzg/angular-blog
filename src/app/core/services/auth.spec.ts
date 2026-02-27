@@ -211,7 +211,7 @@ describe('Auth', () => {
     });
 
     it('should emit user after login', () => {
-      let emissions: any[] = [];
+      const emissions: any[] = [];
 
       service.currentUser$.subscribe(user => {
         emissions.push(user);
@@ -228,7 +228,7 @@ describe('Auth', () => {
     });
 
     it('should emit null after logout', () => {
-      let emissions: any[] = [];
+      const emissions: any[] = [];
 
       service.currentUser$.subscribe(user => {
         emissions.push(user);

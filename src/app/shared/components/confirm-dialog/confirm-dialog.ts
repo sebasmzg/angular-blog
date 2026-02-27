@@ -18,11 +18,10 @@ export interface ConfirmDialogData {
 export class ConfirmDialog {
   constructor(
     public dialogRef: MatDialogRef<ConfirmDialog>,
-    @Inject(MAT_DIALOG_DATA) public data: ConfirmDialogData
+    @Inject(MAT_DIALOG_DATA) public data: ConfirmDialogData,
   ) {
     this.data.confirmText = data.confirmText || 'Confirm';
     this.data.cancelText = data.cancelText || 'Cancel';
     this.data.color = data.color || 'warn';
   }
-
 }

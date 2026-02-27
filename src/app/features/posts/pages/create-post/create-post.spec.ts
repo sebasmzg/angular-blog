@@ -21,9 +21,9 @@ import { vi } from 'vitest';
   standalone: false,
 })
 class MockPostForm {
-  @Input() initialData: any = null;
-  @Input() isAuthenticated: boolean = false;
-  @Input() isSubmitting: boolean = false;
+  @Input() initialData = null;
+  @Input() isAuthenticated = false;
+  @Input() isSubmitting = false;
   @Output() formSubmit = new EventEmitter<CreatePostDTO>();
 
   resetForm = vi.fn();
@@ -71,7 +71,7 @@ describe('CreatePost', () => {
 
   describe('Inicialización', () => {
     it('should have isSubmitting$ as BehaviorSubject with false', () => {
-      let isSubmitting: boolean = true;
+      let isSubmitting = true;
       component.isSubmitting$.subscribe((value) => {
         isSubmitting = value;
       });
@@ -132,7 +132,7 @@ describe('CreatePost', () => {
 
       component.onSubmit(mockPostDTO);
 
-      let isSubmitting: boolean = true;
+      let isSubmitting = true;
       component.isSubmitting$.subscribe((v) => {
         isSubmitting = v;
       });
@@ -144,7 +144,7 @@ describe('CreatePost', () => {
 
       component.onSubmit(mockPostDTO);
 
-      let isSubmitting: boolean = true;
+      let isSubmitting = true;
       component.isSubmitting$.subscribe((v) => {
         isSubmitting = v;
       });

@@ -3,8 +3,6 @@ import { Api } from '../../../core/services';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CreatePostDTO, Post, PostListResponse, UpdatePostDTO } from '../../../core/models';
-import { HttpParams } from '@angular/common/http';
-
 
 @Injectable({
   providedIn: 'root',
@@ -12,31 +10,27 @@ import { HttpParams } from '@angular/common/http';
 export class Posts {
   private readonly endpoint = '/posts/';
 
-  constructor(
-    private apiService: Api
-  ){ }
+  constructor(private apiService: Api) {}
 
-
-  getPosts(page: number = 1, page_size= 10, search?: string): Observable<PostListResponse>{
-
-    return this.apiService.get<PostListResponse>(this.endpoint, {
-      page: page.toString(),
-      page_size: page_size.toString(),
-      ...(search && search.trim() ? { search: search.trim() } : {}),
-    }).pipe(
-      map((responses) => responses)
-    );
+  getPosts(page = 1, page_size = 10, search?: string): Observable<PostListResponse> {
+    return this.apiService
+      .get<PostListResponse>(this.endpoint, {
+        page: page.toString(),
+        page_size: page_size.toString(),
+        ...(search && search.trim() ? { search: search.trim() } : {}),
+      })
+      .pipe(map((responses) => responses));
   }
 
-  getPostById(id: number): Observable<Post>{
-    return this.apiService.getById<Post>(this.endpoint, id)
+  getPostById(id: number): Observable<Post> {
+    return this.apiService.getById<Post>(this.endpoint, id);
   }
 
-  createPost(post: CreatePostDTO): Observable<Post>{
-    return this.apiService.post<Post>(this.endpoint, post)
+  createPost(post: CreatePostDTO): Observable<Post> {
+    return this.apiService.post<Post>(this.endpoint, post);
   }
 
-  updatePost(id: number, post: UpdatePostDTO):Observable<Post>{
+  updatePost(id: number, post: UpdatePostDTO): Observable<Post> {
     return this.apiService.put<Post>(`${this.endpoint}${id}/`, post);
   }
 
@@ -48,5 +42,3 @@ export class Posts {
     return this.getPosts(1, 10, query);
   }
 }
-
-

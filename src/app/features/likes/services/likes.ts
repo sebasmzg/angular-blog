@@ -25,7 +25,7 @@ export class LikeService {
    * @param pageSize - Number of items per page (default: 15)
    * @returns Observable with paginated likes
    */
-  getLikes(postId: number, page: number = 1, pageSize: number = 15, order : 'asc' | 'desc' = 'asc'): Observable<LikeListResponse> {
+  getLikes(postId: number, page = 1, pageSize = 15, order : 'asc' | 'desc' = 'asc'): Observable<LikeListResponse> {
     // const ordering = order === 'desc' ? '-created_at' : 'created_at';
 
     return this.apiService.get<LikeListResponse>(`/posts/${postId}/likes/`, {

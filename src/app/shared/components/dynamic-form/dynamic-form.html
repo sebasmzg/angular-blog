@@ -97,6 +97,9 @@
       <div *ngIf="field.type === fieldTypes.Quill" class="quill-editor-wrapper">
         <label class="quill-editor-wrapper__label">{{ field.label }}</label>
         <quill-editor [formControlName]="field.name"></quill-editor>
+        <mat-hint align="end" *ngIf="field.name === 'content'">
+          {{ form.get(field.name)?.value?.length || 0 }}/500
+        </mat-hint>
         <div
           class="error-text"
           *ngIf="form.get(field.name)?.invalid && (form.get(field.name)?.touched || form.get(field.name)?.dirty)"

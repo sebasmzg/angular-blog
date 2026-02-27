@@ -6,7 +6,6 @@ import {
   Output,
   OnChanges,
   SimpleChanges,
-  CUSTOM_ELEMENTS_SCHEMA,
 } from '@angular/core';
 import { FieldConfig, Fieldtype } from '../../models';
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
@@ -21,16 +20,16 @@ import { noWhitespaceValidator } from '../../validators/no-white-spaces.validato
 })
 export class DynamicForm implements OnInit, OnChanges {
   @Input() fields: FieldConfig[] = [];
-  @Input() title: string = '';
+  @Input() title = '';
   @Input() formValidators: ValidatorFn[] = [];
-  @Input() submitButtonText: string = 'Submit';
-  @Input() isSubmitting: boolean = false;
-  @Input() showSubmitButton: boolean = true;
+  @Input() submitButtonText = 'Submit';
+  @Input() isSubmitting = false;
+  @Input() showSubmitButton = true;
   @Input() initialData: any = null;
 
   @Output() formSubmit = new EventEmitter<any>();
 
-  passwordVisible: { [key: string]: boolean } = {};
+  passwordVisible: Record<string, boolean> = {};
 
   form!: FormGroup;
   fieldTypes = Fieldtype;
@@ -114,7 +113,7 @@ export class DynamicForm implements OnInit, OnChanges {
    *Allows setting external errors on form controls, such as those returned from an API after submission.
    * @param errorMap Example input: { email: 'Email already in use', password: 'Password is too weak' }
    */
-  setExternalErrors(errorMap: { [key: string]: string }): void {
+  setExternalErrors(errorMap: Record<string, string>): void {
     Object.keys(errorMap).forEach((fieldName) => {
       const control = this.form.get(fieldName);
       if (control) {

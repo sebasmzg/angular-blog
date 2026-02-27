@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-pagination',
@@ -7,10 +7,10 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, EventEmitter, Input, Output } from '
   styleUrl: './pagination.scss',
 })
 export class Pagination {
-  @Input() currentPage: number = 1;
-  @Input() totalPages: number = 1;
-  @Input() pageSize: number = 10;
-  @Input() totalItems: number = 0;
+  @Input() currentPage = 1;
+  @Input() totalPages = 1;
+  @Input() pageSize = 10;
+  @Input() totalItems = 0;
 
   @Output() pageChange = new EventEmitter<number>();
 
@@ -19,7 +19,7 @@ export class Pagination {
     const showPages = 5;
 
     let start = Math.max(1, this.currentPage - 2);
-    let end = Math.min(this.totalPages, start + showPages - 1);
+    const end = Math.min(this.totalPages, start + showPages - 1);
 
     if (end - start < showPages - 1) {
       start = Math.max(1, end - showPages + 1);

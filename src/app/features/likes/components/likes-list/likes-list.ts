@@ -22,13 +22,13 @@ interface LikesListDialogData {
 })
 export class LikesList implements OnInit {
   likes: Like[] = [];
-  isLoading: boolean = true;
-  currentPage: number = 1;
-  totalPages: number = 1;
-  totalLikes: number = 0;
-  pageSize: number = 15;
-  hasNext: boolean = false;
-  hasPrevious: boolean = false;
+  isLoading = true;
+  currentPage = 1;
+  totalPages = 1;
+  totalLikes = 0;
+  pageSize = 15;
+  hasNext = false;
+  hasPrevious = false;
   currentOrder: 'asc' | 'desc' = 'asc';
 
   constructor(

@@ -15,7 +15,7 @@ export function createMockComment(overrides?: Partial<Comment>): Comment {
   }
 }
 
-export function createMockComments(count: number = 3): Comment[] {
+export function createMockComments(count = 3): Comment[] {
   return Array.from({ length: count }, (_, index) =>
     createMockComment({
       id: index + 1,

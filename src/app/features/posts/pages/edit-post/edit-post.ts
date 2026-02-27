@@ -23,7 +23,7 @@ export class EditPost implements OnInit, OnDestroy {
   @ViewChild(PostForm) postForm!: PostForm;
 
   private destroy$ = new Subject<void>();
-  private postId: number = 0;
+  private postId = 0;
 
   initialFormData: CreatePostDTO | null = null;
 

@@ -1,4 +1,4 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { User } from '../../../core/models';
 
 @Component({
@@ -12,14 +12,12 @@ export class Navbar {
   @Input() isLoggingOut = false;
   @Output() logout = new EventEmitter<void>();
 
-
-
   get isAuthenticated(): boolean {
     return this.user !== null;
   }
 
   onLogout(): void {
-    if(this.isLoggingOut) return;
+    if (this.isLoggingOut) return;
 
     this.logout.emit();
   }

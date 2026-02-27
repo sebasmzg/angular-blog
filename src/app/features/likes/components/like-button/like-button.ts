@@ -8,9 +8,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 export class LikeButton {
   @Input() postId!: number;
-  @Input() likesCount: number = 0;
-  @Input() isLiked: boolean = false;
-  @Input() isAuthenticated: boolean = false;
+  @Input() likesCount = 0;
+  @Input() isLiked = false;
+  @Input() isAuthenticated = false;
 
   @Output() likeToggled: EventEmitter<number> = new EventEmitter<number>();
   @Output() likesCountClick: EventEmitter<number> = new EventEmitter<number>();

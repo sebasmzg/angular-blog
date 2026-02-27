@@ -8,7 +8,8 @@
     "start:proxy": "ng serve --proxy-config proxy.config.json",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "seed": "tsx scripts/seed-data.ts"
+    "seed": "tsx scripts/seed-data.ts",
+    "lint": "ng lint"
   },
   "prettier": {
     "printWidth": 100,
@@ -46,9 +47,12 @@
     "@angular/compiler-cli": "^21.1.0",
     "@types/quill": "^2.0.14",
     "@vitest/coverage-v8": "^4.0.18",
+    "angular-eslint": "21.2.0",
+    "eslint": "^9.39.2",
     "jsdom": "^27.1.0",
     "tsx": "^4.21.0",
     "typescript": "~5.9.2",
+    "typescript-eslint": "8.50.1",
     "vitest": "^4.0.8"
   }
 }
